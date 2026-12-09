@@ -49,6 +49,7 @@ const PAGES = [
   { id: 'sla', path: '/claude/sla-operaciones/', offline: '/claude/sla-operaciones/dashboard-offline.html' },
   { id: 'pulso', path: '/claude/pulso-financiero/', offline: '/claude/pulso-financiero/dashboard-offline.html' },
   { id: 'desempeno', path: '/claude/desempeno-comercial/', offline: '/claude/desempeno-comercial/dashboard-offline.html' },
+  { id: 'multipais', path: '/claude/desempeno-comercial/multipais/' },
   { id: 'costo-vida', path: '/claude/costo-vida-colombia/' },
   { id: 'grafo', path: '/claude/grafo-conocimiento/', en: false },
   { id: 'ia-compute', path: '/ia-compute/' },

@@ -1,0 +1,17 @@
+﻿columna,tipo,descripcion
+id_oportunidad,texto,Identificador único de la oportunidad (OP-0001…)
+cliente_id,texto,Identificador anónimo del cliente (CLI-0001…)
+fecha_creacion,fecha AAAA-MM-DD,Fecha de creación de la oportunidad
+vendedor,texto,Responsable de la oportunidad (8 vendedores)
+pais,texto,País del cliente (8 países)
+sector,texto,Sector del cliente
+segmento,texto,B2B o B2C
+tipo_venta,texto,"Consultiva, Compleja o Transaccional"
+canal_origen,texto,"Referido, WhatsApp, Web / formulario, Prospección directa, Evento, LinkedIn"
+etapa,texto,"Prospecto, Calificado, Propuesta, Negociación, Ganada, Perdida"
+probabilidad_crm,decimal,"Probabilidad del CRM por etapa: 0.10, 0.25, 0.50, 0.75; Ganada 1; Perdida 0"
+valor_usd,entero,Valor estimado de la oportunidad en USD
+fecha_cierre_estimada,fecha AAAA-MM-DD,Fecha de cierre esperada por el vendedor
+fecha_ultima_actividad,fecha AAAA-MM-DD,Último contacto registrado
+fecha_cierre_real,fecha AAAA-MM-DD,Fecha real de cierre; vacía si sigue abierta
+motivo_perdida,texto,"Solo perdidas: Precio, Eligió competidor, Sin presupuesto, Sin respuesta del cliente, Timing / postergó"
