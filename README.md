@@ -15,12 +15,14 @@ Todo el sitio es **bilingüe ES/EN** con un selector único en la barra superior
 /claude/sla-operaciones/     → Cumplimiento de SLA · Operaciones B2B
 /claude/pulso-financiero/    → Pulso Financiero · Finanzas Corporativas
 /claude/desempeno-comercial/ → Desempeño Comercial · Dirección B2B
+/claude/desempeno-comercial/multipais/ → Variante multipaís · 1.150 oportunidades en 8 países (datos de demostración)
 /claude/grafo-conocimiento/  → Grafo de conocimiento · notas Markdown como red navegable (GitHub, WordPress o carpeta local)
 /claude/costo-vida-colombia/ → Divulgación · Costo de vida por ciudad en Colombia (DANE 2025)
 /ia-compute/                 → Divulgación · La aceleración del cómputo en IA (1958–2026)
 /tasas-cambio/               → Divulgación · Tasas de cambio oficiales de bancos centrales (México, Colombia, Argentina, Brasil, Chile, Uruguay, Perú)
 /poblacion-latam/            → Divulgación · Población oficial de América Latina (20 países, series y proyecciones)
 /adopcion-ia/                → Plantilla · Adopción de IA en la empresa: cuatro preguntas, ocho indicadores (caso ilustrativo con datos hipotéticos)
+/longevidad/                 → Herramienta personal · Calculadora de edad biológica y fisiológica (página de entrada con GA4 solo por consentimiento; la calculadora en /longevidad/calculadora/ no mide)
 ```
 El portafolio de **ChatGPT Work** vive en un sitio externo: `https://javier-dashboards.jforero.chatgpt.site/` (su versión inglesa, en `/en`).
 
@@ -47,6 +49,7 @@ Datos de demostración, salvo donde se declara lo contrario. Ninguna cifra corre
 | **Cumplimiento de SLA · Operaciones B2B** | 8 capas, alertas, diagnóstico del quiebre, gobernanza, Q&A conversacional y brief exportable. **Sube tu propio SLA (CSV/XLSX)**: detección automática del quiebre, validación de continuidad mensual y recálculo completo en el navegador. | [`/claude/sla-operaciones/`](./claude/sla-operaciones/) |
 | **Pulso Financiero · Finanzas Corporativas** | Crecimiento, margen, caja y liquidez con puente precio-volumen. **Cuatro modelos predictivos comparados a ciegas** (descomposición, Holt-Winters, regresión de Fourier y SARIMA) con validación de origen móvil y benchmark ingenuo. KPIs Inteligentes, gobernanza y brief exportable. **Tres orígenes de datos** (demo simulado · empresa real · tus propios datos), soporte **mensual y trimestral**, y exportación de resultados a Excel/CSV. | [`/claude/pulso-financiero/`](./claude/pulso-financiero/) |
 | **Desempeño Comercial · Dirección B2B** | Ventas vs. meta por vendedor y región, diagnóstico del embudo que aísla el cuello de botella en Propuesta, pipeline ponderado por probabilidad empírica de cierre, predicción con backtest y Q&A conversacional determinista, con gobernanza de la decisión. | [`/claude/desempeno-comercial/`](./claude/desempeno-comercial/) |
+| **Pipeline multipaís · cuánto es real y dónde se gana** | Variante de Desempeño Comercial con otro conjunto de datos: **1.150 oportunidades en 8 países** (ene-2025 a nov-2026). Separa 33 oportunidades estancadas para dar un rango honesto del pipeline y compara el win rate por canal, país, vendedor y sector con intervalos de Wilson al 95 % y χ². Acepta tu propio CSV (16 columnas), procesado solo en el navegador. | [`/claude/desempeno-comercial/multipais/`](./claude/desempeno-comercial/multipais/) |
 | **Grafo de conocimiento · notas como red navegable** | Pega un repositorio de GitHub, escribe la dirección de un blog en WordPress o elige una carpeta: cada nota Markdown es un nodo y cada enlace una relación (texto, wikilinks, `prerequisites`, `related_chapters`). Backlinks con la frase que los conecta, grafo local a 2 saltos, filtros por tipo de enlace, estado, etiqueta e idioma, y diagnóstico de enlaces rotos y notas huérfanas. **Demo en vivo con el Health Insurance Reserving Handbook**, actualizada a diario por una GitHub Action; los archivos de una carpeta local no salen del navegador. | [`/claude/grafo-conocimiento/`](./claude/grafo-conocimiento/) |
 
 ## Divulgación · datos públicos verificables
