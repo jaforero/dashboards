@@ -39,18 +39,21 @@
 
   /* ---------- gráficos SVG ---------- */
   const SVGNS = 'xmlns="http://www.w3.org/2000/svg"';
+  /* Ancho útil del gráfico: en pantallas angostas las etiquetas van encima de la barra para no exigir scroll lateral. */
+  function chartW() { const el = document.querySelector('.wrap'); const w = (el ? el.clientWidth : 700) - 90; return Math.max(220, Math.min(620, w)); }
   function niceMax(v) { const steps = [0.1, 0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 1]; for (const s of steps) if (v <= s) return s; return 1; }
   /* puntos con intervalo: filas = [{label, v, lo, hi, hit, note}] */
   function dotCI(rows, avg, aria) {
-    const W = 620, lw = 176, rw = 64, rh = 30, top = 22, H = top + rows.length * rh + 26;
+    const W = chartW(), nar = W < 480, lw = nar ? 8 : 176, rw = nar ? 56 : 64, rh = nar ? 46 : 30, top = 22, H = top + rows.length * rh + 26;
     const mx = niceMax(Math.max.apply(null, rows.map(r => r.hi).concat([avg || 0])) * 1.05), x = v => lw + (W - lw - rw) * v / mx;
     let g = '';
     const ticks = []; for (let t = 0; t <= mx + 1e-9; t += mx <= 0.4 ? 0.1 : 0.2) ticks.push(t);
     ticks.forEach(t => { g += `<line class="gl" x1="${x(t)}" x2="${x(t)}" y1="${top - 6}" y2="${H - 22}"/><text class="ax" x="${x(t)}" y="${H - 6}" text-anchor="middle">${pct(t, 0)}</text>`; });
     if (avg != null) g += `<line x1="${x(avg)}" x2="${x(avg)}" y1="${top - 10}" y2="${H - 22}" stroke="var(--text-muted)" stroke-width="1.5" stroke-dasharray="4 3"/><text class="ax" x="${x(avg)}" y="${top - 12}" text-anchor="middle">${pct(avg)}</text>`;
     rows.forEach((r, i) => {
-      const y = top + i * rh + rh / 2, cl = r.hit ? 's-ia' : 's-cmp';
-      g += `<text x="${lw - 10}" y="${y + 4}" text-anchor="end" class="lab${r.hit ? ' s-ia' : ''}" style="font-weight:${r.hit ? 700 : 600}">${esc(r.label)}</text>`;
+      const y = top + i * rh + (nar ? 30 : rh / 2), cl = r.hit ? 's-ia' : 's-cmp';
+      g += nar ? `<text x="${lw}" y="${y - 12}" class="lab${r.hit ? ' s-ia' : ''}" style="font-weight:${r.hit ? 700 : 600}">${esc(r.label)}</text>`
+        : `<text x="${lw - 10}" y="${y + 4}" text-anchor="end" class="lab${r.hit ? ' s-ia' : ''}" style="font-weight:${r.hit ? 700 : 600}">${esc(r.label)}</text>`;
       g += `<line class="${cl}" x1="${x(r.lo)}" x2="${x(r.hi)}" y1="${y}" y2="${y}" stroke-width="3" stroke-linecap="round" style="opacity:${r.hit ? 1 : .55}"/>`;
       g += `<circle class="${cl}" cx="${x(r.v)}" cy="${y}" r="6"/>`;
       g += `<text x="${x(r.hi) + 8}" y="${y + 4}" class="ax" style="font-size:12px;fill:var(--text)">${pct(r.v)}</text>`;
@@ -59,14 +62,15 @@
   }
   /* barras horizontales: [{label, v, txt, hit}] */
   function hbars(rows, aria, o) {
-    o = o || {}; const W = 620, lw = o.lw || 200, rw = o.rw || 150, rh = 32, H = rows.length * rh + 8;
+    o = o || {}; const W = chartW(), nar = W < 480, lw = nar ? 0 : (o.lw || 200), rw = nar ? 134 : (o.rw || 150), rh = nar ? 48 : 32, H = rows.length * rh + 8;
     const mx = Math.max.apply(null, rows.map(r => r.v)) || 1, x = v => (W - lw - rw) * v / mx;
     let g = '';
     rows.forEach((r, i) => {
-      const y = 4 + i * rh;
-      g += `<text x="${lw - 10}" y="${y + 20}" text-anchor="end" class="lab" style="font-weight:600">${esc(r.label)}</text>`;
-      g += `<rect x="${lw}" y="${y + 5}" width="${Math.max(2, x(r.v))}" height="${rh - 12}" rx="4" fill="${r.hit ? 'var(--primary)' : r.muted ? 'var(--border)' : 'var(--l1)'}"/>`;
-      g += `<text x="${lw + Math.max(2, x(r.v)) + 8}" y="${y + 20}" class="ax" style="font-size:12px;fill:var(--text)">${esc(r.txt)}</text>`;
+      const y = 4 + i * rh, by = nar ? y + 20 : y + 5, bh = nar ? 20 : rh - 12;
+      g += nar ? `<text x="0" y="${y + 13}" class="lab" style="font-weight:600;font-size:11px">${esc(r.label)}</text>`
+        : `<text x="${lw - 10}" y="${y + 20}" text-anchor="end" class="lab" style="font-weight:600">${esc(r.label)}</text>`;
+      g += `<rect x="${lw}" y="${by}" width="${Math.max(2, x(r.v))}" height="${bh}" rx="4" fill="${r.hit ? 'var(--primary)' : r.muted ? 'var(--border)' : 'var(--l1)'}"/>`;
+      g += `<text x="${lw + Math.max(2, x(r.v)) + 8}" y="${by + bh / 2 + 4}" class="ax" style="font-size:${nar ? 11 : 12}px;fill:var(--text)">${esc(r.txt)}</text>`;
     });
     return `<svg ${SVGNS} viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(aria)}">${g}</svg>`;
   }
@@ -362,6 +366,8 @@
       if (e.key === 'ArrowRight') j = (i + 1) % TABS.length; else if (e.key === 'ArrowLeft') j = (i + TABS.length - 1) % TABS.length; else if (e.key === 'Home') j = 0; else if (e.key === 'End') j = TABS.length - 1;
       if (j != null) { e.preventDefault(); setTab(TABS[j], { focus: true }); }
     });
+    let lastW = chartW(), rt = null;
+    window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { const w = chartW(); if (Math.abs(w - lastW) > 30) { lastW = w; renderAll(); } }, 150); });
     window.addEventListener('hashchange', () => setTab(location.hash.slice(1), { silent: true }));
     ['pais', 'segmento', 'vendedor'].forEach(k => $('f-' + k).addEventListener('change', e => { ST.F[k] = e.target.value; renderAll(); if (ST.mode === 'ej') track('filter', { dim: k }); }));
     $('fReset').addEventListener('click', () => { ST.F = { pais: '', segmento: '', vendedor: '' }; renderAll(); });
