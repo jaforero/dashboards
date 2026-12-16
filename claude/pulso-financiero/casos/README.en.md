@@ -6,7 +6,7 @@ Four datasets ready to load into the dashboard (the **⤒ My data** tab), each t
 
 | File | Story | What it demonstrates |
 |---|---|---|
-| `Dataset_FinanzasIA_Simple.xlsx` | **Warning** — growth cooling off and margin eroding (36 months, 2022–2024, simulated) | Deterioration diagnosis and governance alerts |
+| `Dataset_FinanzasIA_Simple.xlsx` | **Warning** — growth cooling off and margin eroding (48 months, 2022–2025, simulated) | Deterioration diagnosis and governance alerts |
 | `Dataset_Finanzas_Recuperacion_Demo.xlsx` | **Turnaround** — decline → efficiency + repricing → recovery with a 32% margin and 1.6× liquidity (36 months, 2023–2026, simulated with internal consistency) | The inflection point, the price-volume bridge and optimistic scenarios |
 | `Caso_Real_TSMC.xlsx` | **Real monthly case** — TSMC and the AI supercycle: +30.6% with margin expanding to 64% (Jul-2023 → Jun-2026) | Real public data: official monthly revenue (TWSE) + quarterly gross margin (SEC 6-K) monthlyised with a declared method. The cash and liquidity layers are deliberately left off because no public monthly figure exists. Sources with URLs on the file's “Fuentes” sheet. |
 | `Caso_Real_Apple_Trimestral.xlsx` | **Real quarterly case** — Apple, 50 quarters (Q1-2014 → Q2-2026) | That the dashboard detects the frequency and **reconfigures the whole seasonal machinery** (period 4 instead of 12): moving averages, Holt-Winters, Fourier harmonics and the SARIMA lags. |

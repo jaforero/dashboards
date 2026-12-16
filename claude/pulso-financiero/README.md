@@ -17,7 +17,7 @@ La pregunta que responde no es *“¿cuánto vendimos?”* sino **“¿el negoci
 
 | Origen | Qué es | Para qué sirve |
 |---|---|---|
-| **Datos simulados** | 36 meses construidos para activar todas las capas | Ver el tablero completo funcionando |
+| **Datos simulados** | 48 meses (2022–2025) construidos para activar todas las capas | Ver el tablero completo funcionando |
 | **Empresa real** | TSMC (TWSE 2330 · NYSE TSM), jul-2023 → jun-2026 | Credibilidad: ventas mensuales oficiales y margen bruto trimestral reportado, con fuentes auditables |
 | **Tus propios datos** | CSV o Excel, mensual o trimestral | Tu realidad, sin que ningún dato salga de tu equipo |
 
@@ -70,7 +70,7 @@ Cuatro datasets listos para cargar en `casos/`, cada uno con una historia distin
 ## Uso
 - **Web:** `index.html` (Plotly 2.35.2 y SheetJS vía CDN, con respaldo multi-CDN). Si ninguna librería de gráficos carga, cifras, narrativa y Q&A siguen funcionando. Mide visitas con Google Analytics 4, la misma propiedad del sitio.
 - **Offline:** abre `dashboard-offline.html` con doble clic, sin internet. Lleva Plotly, SheetJS y la tipografía embebidos —así puedes subir tu Excel sin conexión— y excluye la analítica a propósito.
-- **Datos:** `data/demo_finanzas.csv` (36 meses del demo). Van embebidos en el HTML; el CSV se publica para transparencia y como plantilla de referencia.
+- **Datos:** `data/demo_finanzas.csv` (48 meses del demo, 2022–2025). Van embebidos en el HTML; el CSV se publica para transparencia y como plantilla de referencia.
 
 ## Tecnología
 HTML + CSS + JavaScript vanilla, sin build. [Plotly.js](https://plotly.com/javascript/) 2.35.2 (paquete *finance*, solo los tipos de gráfica que usa el tablero) y [SheetJS](https://sheetjs.com/) 0.20.3, que se descarga solo al subir o exportar un Excel (el archivo offline lo trae embebido). Los cuatro modelos están implementados desde cero en JavaScript —incluidos el ajuste por mínimos cuadrados de Fourier y la estimación SARIMA por suma de cuadrados condicional— para que el tablero siga siendo un único archivo autónomo.
