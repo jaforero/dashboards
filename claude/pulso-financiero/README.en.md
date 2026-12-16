@@ -17,7 +17,7 @@ The question this answers isn't *“how much did we sell?”* but **“is the bu
 
 | Source | What it is | What it's for |
 |---|---|---|
-| **Simulated data** | 36 months built to activate every layer | Seeing the full dashboard at work |
+| **Simulated data** | 48 months (2022–2025) built to activate every layer | Seeing the full dashboard at work |
 | **Real company** | TSMC (TWSE 2330 · NYSE TSM), Jul-2023 → Jun-2026 | Credibility: official monthly revenue and reported quarterly gross margin, with auditable sources |
 | **Your own data** | CSV or Excel, monthly or quarterly | Your reality, with no data leaving your machine |
 
@@ -70,7 +70,7 @@ Four datasets ready to load in `casos/`, each with a different story: a warning,
 ## Usage
 - **Web:** `index.html` (Plotly 2.35.2 and SheetJS via CDN, with multi-CDN fallback). If no charting library loads, figures, narrative and Q&A keep working. Visits are measured with Google Analytics 4, the same property as the rest of the site.
 - **Offline:** open `dashboard-offline.html` by double-clicking, no internet needed. It carries Plotly, SheetJS and the typeface embedded —so you can upload your Excel offline— and excludes analytics on purpose.
-- **Data:** `data/demo_finanzas.csv` (the 36 demo months). It is embedded in the HTML; the CSV is published for transparency and as a reference template.
+- **Data:** `data/demo_finanzas.csv` (the 48 demo months, 2022–2025). It is embedded in the HTML; the CSV is published for transparency and as a reference template.
 
 ## Technology
 Vanilla HTML + CSS + JavaScript, no build step. [Plotly.js](https://plotly.com/javascript/) 2.35.2 (the *finance* bundle, only the chart types the dashboard uses) and [SheetJS](https://sheetjs.com/) 0.20.3, downloaded only when you upload or export an Excel file (the offline file has it embedded). The four models are implemented from scratch in JavaScript —including the Fourier least-squares fit and SARIMA estimation by conditional sum of squares— so the dashboard remains a single self-contained file.

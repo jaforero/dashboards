@@ -6,7 +6,7 @@ Cuatro datasets listos para cargar en el tablero (pestaña **⤒ Mis datos**), c
 
 | Archivo | Historia | Qué demuestra |
 |---|---|---|
-| `Dataset_FinanzasIA_Simple.xlsx` | **Alerta** — crecimiento que se enfría y margen que se erosiona (36 meses, 2022–2024, simulado) | Diagnóstico de deterioro y alertas de gobernanza |
+| `Dataset_FinanzasIA_Simple.xlsx` | **Alerta** — crecimiento que se enfría y margen que se erosiona (48 meses, 2022–2025, simulado) | Diagnóstico de deterioro y alertas de gobernanza |
 | `Dataset_Finanzas_Recuperacion_Demo.xlsx` | **Turnaround** — deterioro → eficiencia + repricing → recuperación con margen 32% y liquidez 1,6× (36 meses, 2023–2026, simulado con coherencia interna) | Punto de giro, puente precio-volumen y escenarios optimistas |
 | `Caso_Real_TSMC.xlsx` | **Caso real mensual** — TSMC y el superciclo de IA: +30,6% con el margen expandiéndose a 64% (jul-2023 → jun-2026) | Datos públicos reales: ventas mensuales oficiales (TWSE) + margen bruto trimestral (SEC 6-K) mensualizado con método declarado. Las capas de caja y liquidez se omiten a propósito porque no existe dato mensual público. Fuentes con URL en la hoja «Fuentes» del archivo. |
 | `Caso_Real_Apple_Trimestral.xlsx` | **Caso real trimestral** — Apple, 50 trimestres (1T-2014 → 2T-2026) | Que el tablero detecta la periodicidad y **reconfigura toda la estacionalidad** (periodo 4 en vez de 12): medias móviles, Holt-Winters, armónicos de Fourier y los retardos de SARIMA. |
