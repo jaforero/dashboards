@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Inflación en América Latina 2007–2025 · cifras oficiales · Javier Forero</title>
+<meta name="description" content="Inflación anual de 18 países de América Latina, 2007–2025, con cifras de institutos de estadística y bancos centrales. Mapa, ranking, historia por país y cada cuánto revisar un precio fijo. Cada cifra corregida muestra su valor original y su fuente.">
+<meta name="author" content="Javier Forero">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://dashboards.javierforero.co/inflacion-latam/">
+<link rel="alternate" hreflang="es" href="https://dashboards.javierforero.co/inflacion-latam/">
+<link rel="alternate" hreflang="en" href="https://dashboards.javierforero.co/inflacion-latam/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://dashboards.javierforero.co/inflacion-latam/">
+<meta name="theme-color" content="#041c59">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Javier Forero">
+<meta property="og:locale" content="es_CO">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://dashboards.javierforero.co/inflacion-latam/">
+<meta property="og:title" content="Inflación en América Latina 2007–2025 · cifras oficiales">
+<meta property="og:description" content="En 2025, 14 de 18 países cerraron por debajo de 5 %. ¿En cuáles hay que revisar los precios, y cada cuánto?">
+<meta property="og:image" content="https://dashboards.javierforero.co/inflacion-latam/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Inflación anual en América Latina a diciembre de 2025: 14 de 18 países por debajo de 5 %; Venezuela, Argentina y Bolivia por encima de 20 %.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Inflación en América Latina 2007–2025 · cifras oficiales">
+<meta name="twitter:description" content="En 2025, 14 de 18 países cerraron por debajo de 5 %. ¿En cuáles hay que revisar los precios, y cada cuánto?">
+<meta name="twitter:image" content="https://dashboards.javierforero.co/inflacion-latam/assets/og-image.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MQ3K8EVKV0"></script>
+<script>
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js',new Date());
+  gtag('config','G-MQ3K8EVKV0',{content_group:'inflacion-latam',page_title:'Inflación en América Latina'});
+  function track(n,p){try{if(typeof gtag==='function')gtag('event',n,p||{});}catch(e){}}
+</script>
+<script>
+  (function(){try{var t=localStorage.getItem('jf-theme');if(t!=='dark'&&t!=='light')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+  (function(){var q=null,s=null;
+    try{q=new URLSearchParams(location.search).get('lang');}catch(e){}
+    try{s=localStorage.getItem('jf-lang')||localStorage.getItem('iac_lang');}catch(e){}
+    window.__lang0=(q==='en'||q==='es')?q:((s==='en'||s==='es')?s:(((navigator.language||'').toLowerCase().indexOf('es')!==0)?'en':'es'));
+    window.__titleEs=document.title;})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Dataset","name":"Inflación anual en América Latina 2007–2025",
+ "description":"Variación anual del índice de precios al consumidor a diciembre en 18 países de América Latina, con cifras de institutos de estadística y bancos centrales y registro público de correcciones.",
+ "url":"https://dashboards.javierforero.co/inflacion-latam/","creator":{"@type":"Person","name":"Javier Forero","url":"https://javierforero.co"},
+ "isBasedOn":"https://www.kaggle.com/datasets/jaforero/inflation-ipc-in-latam","license":"https://creativecommons.org/licenses/by-sa/4.0/","temporalCoverage":"2007/2025","inLanguage":["es","en"],
+ "distribution":{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://dashboards.javierforero.co/inflacion-latam/data/inflacion_latam.csv"}}
+</script>
+<style>
+  @font-face{font-family:'Igra Sans';
+    src:url('../assets/fonts/IgraSans.otf') format('opentype'),url('/assets/fonts/IgraSans.otf') format('opentype'),
+        url('../fonts/IgraSans.otf') format('opentype'),url('/fonts/IgraSans.otf') format('opentype');
+    font-weight:100 900;font-style:normal;font-display:swap;}
+  :root{color-scheme:light;
+    --primary:#4e00ff;--primary-lt:#7c4dff;--blue:#0048ff;
+    --bg:#f5f4ff;--bg2:#edeaff;--surface:#ffffff;--border:#ddd6ff;--border-soft:#ebe7ff;
+    --heading:#041c59;--text:#0d0a1e;--text-soft:#4a4568;--text-muted:#625a86;--grid:#e6e3f5;--topbar:#041c59;
+    --warn:#8f5200;--warn-bg:#fff6e5;--warn-bd:#f1cf8d;
+    --s1:#4e00ff;--s2:#c2470f;--reg:#625a86;--iqr:rgba(98,90,134,.16);
+    --b0:#0b7a75;--b1:#e4ddff;--b2:#c4b3ff;--b3:#9b7bff;--b4:#5a1fe0;--b5:#041c59;
+    --i0:#ffffff;--i1:#0d0a1e;--i2:#0d0a1e;--i3:#0d0a1e;--i4:#ffffff;--i5:#ffffff;
+    --none:#eceef4;--none-line:#b6bccd;--ctx:#f0eff8;
+    --shadow:0 10px 28px rgba(4,28,89,.07);--r:14px;
+    --font:'Igra Sans','IgraSans',Aptos,Helvetica,Arial,sans-serif;}
+  :root[data-theme="dark"]{color-scheme:dark;
+    --primary:#9a78ff;--primary-lt:#b59cff;--blue:#7a98ff;
+    --bg:#070c1c;--bg2:#1a2449;--surface:#101732;--border:#243057;--border-soft:#1b2447;
+    --heading:#dfe6ff;--text:#eaeef9;--text-soft:#c3c9dc;--text-muted:#9aa4bf;--grid:#222d52;--topbar:#050a1a;
+    --warn:#f2b65a;--warn-bg:rgba(242,182,90,.10);--warn-bd:rgba(242,182,90,.40);
+    --s1:#a48aff;--s2:#f0874a;--reg:#9aa4bf;--iqr:rgba(154,164,191,.18);
+    --b0:#12776f;--b1:#2a2560;--b2:#3f2f94;--b3:#5e3fd0;--b4:#a48aff;--b5:#ece7ff;
+    --i0:#ffffff;--i1:#eaeef9;--i2:#ffffff;--i3:#ffffff;--i4:#0d0a1e;--i5:#0d0a1e;
+    --none:#161e3b;--none-line:#48547d;--ctx:#121a38;
+    --shadow:0 10px 28px rgba(0,0,0,.35);}
+  *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.45;min-height:100vh;-webkit-font-smoothing:antialiased;font-variant-ligatures:none}
+  a{color:var(--blue);text-underline-offset:2px}
+  :focus-visible{outline:3px solid var(--primary-lt);outline-offset:2px;border-radius:6px}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+  @media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+  .jf-topbar{background:var(--topbar);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .jf-topbar-left,.jf-topbar-right{display:flex;align-items:center;gap:10px;min-width:0}
+  .jf-topbar-logo{font-size:1.02rem;color:#fff;font-weight:600;text-decoration:none}
+  .jf-topbar-logo span{color:#b9a6ff}
+  .jf-topbar-back{font-size:.72rem;font-weight:600;color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.25);border-radius:100px;padding:6px 12px;text-decoration:none;white-space:nowrap}
+  .jf-topbar-tag{display:none;font-size:.62rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.75);white-space:nowrap}
+  @media(min-width:900px){.jf-topbar{padding:10px 24px;flex-wrap:nowrap}.jf-topbar-tag{display:block}}
+  .lang-toggle{display:flex;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:100px;padding:3px;gap:2px}
+  .lang-opt{font-family:var(--font);min-height:32px;padding:4px 12px;border:none;background:none;border-radius:100px;font-size:.7rem;font-weight:600;color:rgba(255,255,255,.85);cursor:pointer}
+  .lang-opt[aria-pressed="true"]{background:#4e00ff;color:#fff}
+  .theme-btn{font-size:.95rem;width:40px;height:38px;border-radius:100px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;cursor:pointer}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 16px 56px}
+  .header{padding:16px 0 2px}
+  @media(min-width:760px){.header{padding:18px 0 4px}}
+  .eyebrow{display:block;font-size:.72rem;font-weight:600;color:var(--text-muted);margin-bottom:6px}
+  h1{font-size:clamp(1.4rem,2.9vw,1.9rem);font-weight:700;line-height:1.15;color:var(--heading);margin-bottom:6px;text-wrap:balance}
+  .deck{font-size:clamp(.95rem,1.5vw,1.02rem);color:var(--text-soft);max-width:112ch}
+  .tabs{position:sticky;top:0;z-index:20;display:flex;gap:2px;margin:14px -16px 0;padding:0 16px;background:var(--bg);border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{font-family:var(--font);font-size:.9rem;font-weight:600;flex:0 0 auto;min-height:48px;padding:10px 12px;border:none;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;color:var(--text-muted);cursor:pointer;white-space:nowrap}
+  .tab:hover{color:var(--heading)}
+  .tab[aria-selected="true"]{color:var(--heading);border-bottom-color:var(--primary)}
+  .tab:focus-visible{outline-offset:-3px}
+  @media(min-width:900px){.tabs{margin:16px 0 0;padding:0}.tab{font-size:.94rem;padding:12px 18px}}
+  @media(max-width:420px){.tab{padding:10px 9px;font-size:.84rem}}
+  .panel:focus-visible{outline:none}
+  section.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:16px;margin-top:16px;min-width:0}
+  @media(min-width:760px){section.card{padding:22px 24px}}
+  h2{font-size:clamp(1.1rem,2vw,1.32rem);color:var(--heading);font-weight:700;line-height:1.22;text-wrap:balance}
+  h3{font-size:.98rem;color:var(--heading);font-weight:700;line-height:1.25}
+  .sub{font-size:.9rem;color:var(--text-soft);margin:5px 0 14px;max-width:104ch}
+  .lead{font-size:1rem;color:var(--text);max-width:104ch;margin:6px 0 14px}
+  .lead b{color:var(--heading)}
+  .controls{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;margin-bottom:14px}
+  .field{display:flex;flex-direction:column;gap:3px;font-size:.76rem;font-weight:600;color:var(--text-muted);min-width:0}
+  select,input[type=number]{font-family:var(--font);font-size:.95rem;min-height:44px;padding:6px 10px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);max-width:100%}
+  .btn{font-family:var(--font);font-size:.84rem;font-weight:600;min-height:44px;padding:8px 14px;border-radius:100px;border:1px solid var(--border);background:var(--surface);color:var(--heading);cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+  .btn:hover{border-color:var(--primary)}
+  .yearline{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+  .yearline .btn{flex:0 0 auto}
+  .yearline input{flex:1 1 60px;min-width:0;accent-color:var(--primary);height:44px}
+  .year-big{font-size:1.5rem;font-weight:700;color:var(--heading);min-width:2.6em;font-variant-numeric:tabular-nums}
+  .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--border-soft);margin:0 0 18px}
+  @media(min-width:860px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  .kpi{padding:12px 14px 12px 0;border-bottom:1px solid var(--border-soft);min-width:0}
+  .kpi b{display:block;font-size:clamp(1.25rem,2.6vw,1.7rem);line-height:1.15;color:var(--heading);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .kpi .k{display:block;font-size:.78rem;font-weight:600;color:var(--text-soft);margin-bottom:2px}
+  .kpi .s{display:block;font-size:.78rem;color:var(--text-muted);margin-top:2px}
+  .duo{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+  @media(min-width:900px){.duo{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:start}}
+  #map{width:100%;height:auto;display:block;max-height:600px}
+  #map path.c{stroke:var(--surface);stroke-width:.8;cursor:pointer;outline:none}
+  #map path.nd{fill:url(#hatch);stroke:var(--none-line);stroke-width:.6}
+  #map path.c:hover,#map path.c:focus-visible{stroke:var(--text);stroke-width:1.8}
+  #map path.c.sel{stroke:var(--text);stroke-width:2.2}
+  #map path.ctx{fill:var(--ctx);stroke:none}
+  #map text{font-family:var(--font);font-size:15px;font-weight:700;text-anchor:middle;pointer-events:none;font-variant-numeric:tabular-nums}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.78rem;color:var(--text-soft);margin-top:10px;align-items:center}
+  .lg{display:inline-flex;align-items:center;gap:6px}
+  .sw{display:inline-block;width:18px;height:12px;border-radius:3px;border:1px solid color-mix(in srgb,var(--text) 18%,transparent);flex:0 0 auto}
+  .sw.line{height:0;border:none;border-top:3px solid;border-radius:0}
+  .rank{list-style:none}
+  .rrow{font-family:var(--font);display:grid;grid-template-columns:minmax(0,8.6em) minmax(0,1fr) 5.6em 5.4em;align-items:center;gap:10px;width:100%;min-height:32px;padding:3px 4px;border:none;border-radius:6px;background:none;color:var(--text);font-size:.88rem;text-align:left;cursor:pointer}
+  .rrow:hover{background:color-mix(in srgb,var(--primary) 7%,transparent)}
+  .rrow.sel{background:color-mix(in srgb,var(--primary) 11%,transparent)}
+  .rrow .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rrow .v,.rrow .d{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .rrow .v{font-weight:700}
+  .rrow .d{font-size:.8rem;color:var(--text-soft)}
+  .rhead{display:grid;grid-template-columns:minmax(0,8.6em) minmax(0,1fr) 5.6em 5.4em;gap:10px;padding:0 4px 4px;font-size:.74rem;font-weight:600;color:var(--text-muted);align-items:end}
+  .rhead span:nth-child(3),.rhead span:nth-child(4){text-align:right}
+  .rhead .ref{position:relative;height:16px}
+  .rhead .ref i{position:absolute;bottom:0;transform:translateX(-50%);font-style:normal;white-space:nowrap}
+  .track{position:relative;display:block;height:16px}
+  .track .bar{position:absolute;top:2px;bottom:2px;border-radius:0 4px 4px 0;min-width:2px}
+  .track .bar.neg{border-radius:4px 0 0 4px}
+  .track .bar.cut{-webkit-mask-image:linear-gradient(105deg,#000 calc(100% - 26px),transparent calc(100% - 25px),transparent calc(100% - 20px),#000 calc(100% - 19px));mask-image:linear-gradient(105deg,#000 calc(100% - 26px),transparent calc(100% - 25px),transparent calc(100% - 20px),#000 calc(100% - 19px))}
+  .track .zero,.track .five{position:absolute;top:-8px;bottom:-8px;width:1px;background:var(--text-muted)}
+  .track .five{background:none;border-left:1px dashed var(--text-muted)}
+  @media(max-width:560px){.rrow,.rhead{grid-template-columns:minmax(0,6.3em) minmax(0,1fr) 4.6em 5.3em;gap:5px}.rhead{font-size:.7rem}.rrow{font-size:.8rem;min-height:36px;padding:3px 0}.rhead{padding:0 0 4px}.rrow .d{font-size:.74rem}.controls .field{flex:1 1 130px}.controls select{width:100%}}
+  .note{font-size:.8rem;color:var(--text-muted);margin-top:8px;max-width:112ch}
+  .svgbox{width:100%;min-width:0}
+  .svgbox svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
+  .svgbox text{font-family:var(--font);fill:var(--text-muted);font-size:12px;font-variant-numeric:tabular-nums}
+  .svgbox .gl{stroke:var(--grid);stroke-width:1}
+  .svgbox .ax{stroke:var(--text-muted);stroke-width:1}
+  .svgbox text.lab{fill:var(--text);font-weight:700;font-size:12.5px;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+  .tablewrap{overflow:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+  table{border-collapse:separate;border-spacing:0;width:100%;font-size:.86rem}
+  th{text-align:left;font-size:.76rem;font-weight:700;color:var(--text-muted);padding:7px 8px;border-bottom:1px solid var(--border);white-space:nowrap;vertical-align:bottom}
+  td{padding:7px 8px;border-bottom:1px solid var(--border-soft);vertical-align:top}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .heat{font-size:.76rem;border-spacing:2px;width:100%;min-width:1010px}
+  .heat th,.heat td{border:none;padding:0}
+  .heat thead th{text-align:center;padding:4px 0;font-size:.74rem}
+  .heat thead th.on{color:var(--heading);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+  .heat tbody th{position:sticky;left:0;z-index:2;background:var(--surface);padding-right:6px;font-size:.84rem;border:none}
+  .heat thead th:first-child{position:sticky;left:0;z-index:3;background:var(--surface)}
+  .heat tbody th button{font-family:var(--font);font-size:.84rem;font-weight:600;background:none;border:none;color:var(--heading);cursor:pointer;text-align:left;min-height:30px;padding:2px 4px;white-space:nowrap}
+  .heat tbody th button:hover{text-decoration:underline}
+  .heat td.h{height:30px;text-align:center;vertical-align:middle;border-radius:4px;font-variant-numeric:tabular-nums;white-space:nowrap;position:relative;min-width:42px}
+  .heat td.h.big{font-size:.68rem}
+  .heat td.h.fx::after{content:"";position:absolute;top:3px;right:3px;width:5px;height:5px;border-radius:50%;background:currentColor}
+  .heat td.h.av::after{content:"";position:absolute;top:3px;right:3px;width:5px;height:5px;border-radius:50%;border:1px solid currentColor}
+  .heat td.h.nd{background:var(--none);color:var(--text-muted)}
+  .heat td.m{text-align:right;padding:0 6px;vertical-align:middle;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:.8rem}
+  .finds{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+  @media(min-width:860px){.finds{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}}
+  .find p{font-size:.9rem;color:var(--text-soft);margin-top:6px}
+  .find .btn{margin-top:10px}
+  .quads{display:grid;grid-template-columns:minmax(0,1fr);gap:0 28px;margin-top:16px}
+  @media(min-width:760px){.quads{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .quad{padding:12px 0;border-top:1px solid var(--border-soft)}
+  .quad .who{font-size:.9rem;margin:4px 0;color:var(--text)}
+  .quad .do{font-size:.9rem;color:var(--text-soft)}
+  .quad .do b{color:var(--heading)}
+  .seg{display:inline-flex;align-self:flex-start;border:1px solid var(--border);border-radius:100px;overflow:hidden}
+  .seg button{font-family:var(--font);font-size:.86rem;font-weight:600;min-height:44px;min-width:58px;padding:6px 14px;border:none;background:var(--surface);color:var(--text-soft);cursor:pointer}
+  .seg button+button{border-left:1px solid var(--border)}
+  .seg button[aria-pressed="true"]{background:var(--heading);color:var(--surface)}
+  .seg button:focus-visible{outline-offset:-3px;border-radius:100px}
+  .rev td{vertical-align:middle}
+  .rev .mt{position:relative;display:block;height:16px;min-width:120px}
+  .rev .mt .rg{position:absolute;top:6px;height:4px;border-radius:2px;background:color-mix(in srgb,var(--text-muted) 45%,transparent)}
+  .rev .mt .pt{position:absolute;top:2px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--s1);border:2px solid var(--surface)}
+  .rev .mt .off{position:absolute;right:-2px;top:-2px;font-size:.8rem;color:var(--s1)}
+  .rev .mt .base{position:absolute;top:15px;left:0;right:0;border-top:1px solid var(--border-soft)}
+  @media(max-width:700px){.rev .opt,.rev .inf{display:none}.rev td,.rev th{padding:7px 4px}.rev th{white-space:normal}.rev .mt{min-width:70px}}
+  .calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  @media(min-width:760px){.calc{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  .calc select,.calc input{width:100%}
+  .answer{margin-top:16px;border-top:1px solid var(--border-soft);padding-top:14px;font-size:1.05rem;color:var(--text);max-width:72ch}
+  .answer b{color:var(--heading);font-size:1.25em;font-variant-numeric:tabular-nums}
+  .method p,.method li{font-size:.92rem;color:var(--text-soft);margin:6px 0;max-width:82ch}
+  .method ul{padding-left:18px}
+  .method h3{margin:16px 0 4px}
+  .tag{display:inline-block;font-size:.74rem;font-weight:700;color:var(--text-soft);white-space:nowrap}
+  details{margin-top:14px}
+  summary{cursor:pointer;font-size:.88rem;font-weight:600;color:var(--blue);min-height:32px;display:list-item;padding:4px 0}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .more{display:grid;grid-template-columns:minmax(0,1fr);gap:0 28px}
+  @media(min-width:760px){.more{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .more a{display:block;padding:12px 0;border-top:1px solid var(--border-soft);text-decoration:none;color:var(--text-soft);font-size:.88rem}
+  .more a b{display:block;color:var(--blue);font-size:.96rem;margin-bottom:2px}
+  .more a:hover b{text-decoration:underline}
+  .tip{position:fixed;z-index:30;pointer-events:none;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:8px 11px;font-size:.82rem;box-shadow:var(--shadow);max-width:280px;display:none;font-variant-numeric:tabular-nums}
+  .tip b{color:var(--heading)}
+  .jf-footer{margin-top:32px;border-top:1px solid var(--border);padding:16px 0 0;font-size:.8rem;color:var(--text-muted);text-align:center}
+  .jf-footer a{color:var(--blue);font-weight:700}
+  .jf-footer i{color:var(--primary);font-style:normal}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <pattern id="hatch" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--none)"></rect><rect width="1.4" height="5" fill="var(--none-line)"></rect></pattern>
+</defs></svg>
+<nav class="jf-topbar">
+  <div class="jf-topbar-left">
+    <a class="jf-topbar-logo" href="https://javierforero.co">Javier<span>Forero</span>.co</a>
+    <a class="jf-topbar-back" href="https://dashboards.javierforero.co/claude/">&larr; Dashboards</a>
+  </div>
+  <div class="jf-topbar-right">
+    <span class="jf-topbar-tag" data-i18n>Divulgación · datos públicos verificables</span>
+    <div class="lang-toggle" id="langToggle" role="group" aria-label="Idioma / Language">
+      <button type="button" class="lang-opt" data-lang="es" aria-pressed="true" lang="es">ES</button>
+      <button type="button" class="lang-opt" data-lang="en" aria-pressed="false" lang="en">EN</button>
+    </div>
+    <button type="button" class="theme-btn" id="themeToggle" aria-pressed="false" aria-label="Cambiar a tema oscuro">🌙</button>
+  </div>
+</nav>
+<main class="wrap">
+  <header class="header">
+    <span class="eyebrow" data-i18n>Inflación en América Latina, 2007–2025. Por Javier Forero, estadístico con alma de narrador</span>
+    <h1 data-i18n>¿En qué países de América Latina la inflación te obliga a revisar tus precios?</h1>
+    <p class="deck" data-i18n>Inflación anual a diciembre de 18 países, con cifras de institutos de estadística y bancos centrales. Donde el dato publicado tenía un error, verás el valor corregido, el original y la fuente.</p>
+  </header>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Análisis disponibles">
+    <button type="button" class="tab" role="tab" id="t-panorama" aria-controls="p-panorama" aria-selected="true" data-tab="panorama" data-i18n>Panorama</button>
+    <button type="button" class="tab" role="tab" id="t-historia" aria-controls="p-historia" aria-selected="false" tabindex="-1" data-tab="historia" data-i18n>19 años</button>
+    <button type="button" class="tab" role="tab" id="t-pais" aria-controls="p-pais" aria-selected="false" tabindex="-1" data-tab="pais" data-i18n>País</button>
+    <button type="button" class="tab" role="tab" id="t-decidir" aria-controls="p-decidir" aria-selected="false" tabindex="-1" data-tab="decidir" data-i18n>Decidir</button>
+    <button type="button" class="tab" role="tab" id="t-fuentes" aria-controls="p-fuentes" aria-selected="false" tabindex="-1" data-tab="fuentes" data-i18n>Fuentes</button>
+  </nav>
+
+  <div class="panel" id="p-panorama" role="tabpanel" aria-labelledby="t-panorama" tabindex="0">
+    <section class="card" aria-labelledby="h-pan">
+      <h2 id="h-pan"></h2>
+      <p class="lead" id="panLead" aria-live="polite"></p>
+      <div class="yearline">
+        <label class="sr-only" for="yearRange" data-i18n>Año</label>
+        <output class="year-big" id="yearOut" for="yearRange"></output>
+        <input type="range" id="yearRange" min="2007" max="2025" step="1" value="2025">
+        <button type="button" class="btn" id="playBtn"></button>
+      </div>
+      <div class="kpis" id="panKpis"></div>
+      <div class="duo">
+        <div>
+          <svg id="map" role="group"><g id="ctxLayer"></g><g id="countryLayer"></g><g id="labelLayer" aria-hidden="true"></g></svg>
+          <div class="legend" id="mapLegend"></div>
+          <p class="note"><span data-i18n>Cuba y Haití no están en el dataset. Geometría:</span> <a href="https://www.naturalearthdata.com/" rel="noopener">Natural Earth</a>, <span data-i18n>límites ilustrativos.</span></p>
+        </div>
+        <div>
+          <div class="rhead" aria-hidden="true"><span data-i18n>País</span><span class="ref" id="rankRef"></span><span data-i18n>Inflación</span><span id="rankPrev"></span></div>
+          <ol class="rank" id="rank"></ol>
+          <p class="note" id="rankNote"></p>
+        </div>
+      </div>
+    </section>
+    <section class="card" aria-labelledby="h-reg">
+      <h2 id="h-reg" data-i18n>Los picos de 2008 y 2022 fueron de toda la región, no de un país</h2>
+      <p class="sub" data-i18n>Mediana de los países con dato y franja donde está la mitad central. Se usa la mediana porque un promedio lo definirían Venezuela y Argentina.</p>
+      <div class="svgbox" id="regChart"></div>
+      <details><summary data-i18n>Ver estos datos en una tabla</summary><div class="tablewrap" tabindex="0" role="region" aria-labelledby="h-reg"><table id="regTable"></table></div></details>
+    </section>
+  </div>
+
+  <div class="panel" id="p-historia" role="tabpanel" aria-labelledby="t-historia" tabindex="0" hidden>
+    <section class="card" aria-labelledby="h-heat">
+      <h2 id="h-heat" data-i18n>Diecinueve años en una mirada: dos olas compartidas y tres historias propias</h2>
+      <p class="sub" data-i18n>Cada celda es la inflación a diciembre, en porcentaje. Las olas son las columnas de 2008 y 2021–2022; las filas de Venezuela, Argentina y Bolivia van por su cuenta. Elige un país para ver su historia.</p>
+      <div class="controls"><label class="field"><span data-i18n>Ordenar por</span><select id="heatSort"></select></label></div>
+      <div class="tablewrap" tabindex="0" role="region" aria-labelledby="h-heat"><table class="heat" id="heat"></table></div>
+      <div class="legend" id="heatLegend"></div>
+      <div class="actions"><a class="btn" href="data/inflacion_latam.csv" download data-dl="inflacion_latam.csv" data-i18n>Descargar la serie en CSV</a></div>
+    </section>
+    <section class="card" aria-labelledby="h-finds">
+      <h2 id="h-finds" data-i18n>Lo que un solo año no muestra</h2>
+      <div class="finds" id="finds" style="margin-top:14px"></div>
+    </section>
+  </div>
+
+  <div class="panel" id="p-pais" role="tabpanel" aria-labelledby="t-pais" tabindex="0" hidden>
+    <section class="card" aria-labelledby="h-pais">
+      <div class="controls">
+        <label class="field"><span data-i18n>País</span><select id="selCountry"></select></label>
+        <label class="field"><span data-i18n>Comparar con</span><select id="selCompare"></select></label>
+      </div>
+      <h2 id="h-pais"></h2>
+      <p class="lead" id="paisLead"></p>
+      <div class="kpis" id="paisKpis"></div>
+      <div class="legend" id="paisLegend" style="margin:0 0 8px"></div>
+      <div class="svgbox" id="paisChart"></div>
+      <p class="note" id="paisNote"></p>
+      <details><summary data-i18n>Ver estos datos en una tabla</summary><div class="tablewrap" tabindex="0" role="region" aria-labelledby="h-pais"><table id="paisTable"></table></div></details>
+    </section>
+  </div>
+
+  <div class="panel" id="p-decidir" role="tabpanel" aria-labelledby="t-decidir" tabindex="0" hidden>
+    <section class="card" aria-labelledby="h-quad">
+      <h2 id="h-quad" data-i18n>Primero mira dos cosas: qué tan alta está y hacia dónde va</h2>
+      <p class="sub" data-i18n>Horizontal: inflación de 2025. Vertical: cambio frente a 2024, en puntos porcentuales. Los países que no caben en la escala van aparte, con su cifra.</p>
+      <div class="svgbox" id="quadChart"></div>
+      <p class="note" id="quadOut" hidden></p>
+      <div class="quads" id="quads"></div>
+    </section>
+    <section class="card" aria-labelledby="h-rev">
+      <h2 id="h-rev" data-i18n>¿Cada cuánto revisar un precio fijo?</h2>
+      <p class="sub" data-i18n>Meses que tarda un precio que no se mueve en perder parte de su valor. El punto usa el ritmo de 2025; la línea va del ritmo más alto al más bajo de los últimos tres años. La flecha marca los que se salen de la escala.</p>
+      <div class="controls"><div class="field"><span id="tolLabel" data-i18n>Pérdida de valor que aceptas</span><div class="seg" id="tolSeg" role="group" aria-labelledby="tolLabel"></div></div></div>
+      <p class="lead" id="revLead" aria-live="polite"></p>
+      <div class="tablewrap" tabindex="0" role="region" aria-labelledby="h-rev"><table class="rev" id="revTable"></table></div>
+      <p class="note" data-i18n>Es aritmética sobre la inflación ya ocurrida, no un pronóstico: supone que los precios suben al mismo ritmo todos los meses. Tu decisión depende también de tus costos, tu moneda y tu contrato.</p>
+    </section>
+    <section class="card" aria-labelledby="h-calc">
+      <h2 id="h-calc" data-i18n>¿Cuánto debería valer hoy un precio que fijaste hace años?</h2>
+      <p class="sub" data-i18n>Actualiza un valor en moneda local con la inflación oficial acumulada entre dos diciembres.</p>
+      <div class="calc">
+        <label class="field"><span data-i18n>Valor</span><input type="number" id="cAmt" min="0" step="any" value="100" inputmode="decimal"></label>
+        <label class="field"><span data-i18n>País</span><select id="cIso"></select></label>
+        <label class="field"><span data-i18n>Desde diciembre de</span><select id="cFrom"></select></label>
+        <label class="field"><span data-i18n>Hasta diciembre de</span><select id="cTo"></select></label>
+      </div>
+      <p class="answer" id="cOut" aria-live="polite"></p>
+      <p class="note" id="cNote"></p>
+    </section>
+  </div>
+
+  <div class="panel" id="p-fuentes" role="tabpanel" aria-labelledby="t-fuentes" tabindex="0" hidden>
+    <section class="card" aria-labelledby="h-fix">
+      <h2 id="h-fix"></h2>
+      <p class="sub" id="fixLead"></p>
+      <div class="tablewrap" tabindex="0" role="region" aria-labelledby="h-fix"><table id="fixTable"></table></div>
+      <div class="actions"><a class="btn" href="data/correcciones.csv" download data-dl="correcciones.csv" data-i18n>Descargar correcciones</a><a class="btn" href="data/fuente_kaggle_v16.csv" download data-dl="fuente_kaggle_v16.csv" data-i18n>Descargar el dataset original</a></div>
+    </section>
+    <section class="card" aria-labelledby="h-src">
+      <h2 id="h-src" data-i18n>De dónde sale cada país</h2>
+      <p class="sub" data-i18n>Institución citada en el dataset y su página del índice de precios. El CSV trae la institución y el enlace de cada celda.</p>
+      <div class="tablewrap" tabindex="0" role="region" aria-labelledby="h-src"><table id="srcTable"></table></div>
+    </section>
+    <section class="card method" aria-labelledby="h-met">
+      <h2 id="h-met" data-i18n>Cómo leer estas cifras</h2>
+      <h3 data-i18n>Qué se mide</h3>
+      <p data-i18n>La variación del índice de precios al consumidor de diciembre contra diciembre del año anterior. No es el promedio del año, que puede dar otra cifra e incluso otro signo.</p>
+      <h3 data-i18n>Cómo se revisó</h3>
+      <p data-i18n>Comparé 336 de las 338 celdas del dataset con la serie de fin de período del FMI, solo para detectar diferencias (el FMI tampoco publica Argentina 2015 y 2016). Donde había una, busqué la publicación de la institución nacional y esa decidió. El FMI nunca reemplaza una cifra.</p>
+      <h3 data-i18n>Límites que conviene saber</h3>
+      <ul>
+        <li data-i18n>Argentina: las cifras oficiales de 2007 a 2015 fueron cuestionadas en su momento. El INDEC suspendió el índice al declararse la emergencia estadística, así que 2015 y 2016 quedan vacíos.</li>
+        <li data-i18n>Panamá: 2014, 2017 y 2019 son promedios anuales, porque no encontré la variación oficial a diciembre.</li>
+        <li data-i18n>Perú: es el índice de Lima Metropolitana, el que publica el banco central como referencia.</li>
+        <li data-i18n>Nicaragua y República Dominicana: el dataset empieza en 2009.</li>
+        <li data-i18n>Cada país tiene su canasta y su cobertura. La comparación sirve para ver orden y dirección, no diferencias de décimas.</li>
+      </ul>
+      <h3 data-i18n>Licencia</h3>
+      <p><span data-i18n>El dataset se comparte con licencia</span> <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>. <span data-i18n>Cada cifra conserva las condiciones de su institución.</span></p>
+    </section>
+    <section class="card" aria-labelledby="h-more">
+      <h2 id="h-more" data-i18n>Para seguir explorando</h2>
+      <div class="more" style="margin-top:12px">
+        <a href="https://javierforero.co/2026/06/15/inflacion-america-latina-2025/" target="_blank" rel="noopener" data-res="articulo"><b data-i18n>El artículo de 2025</b><span data-i18n>La historia país por país y por qué se publicó en junio.</span></a>
+        <a href="https://www.kaggle.com/datasets/jaforero/inflation-ipc-in-latam" target="_blank" rel="noopener" data-res="kaggle"><b data-i18n>El dataset en Kaggle</b><span data-i18n>Las 338 filas originales, versión 16.</span></a>
+        <a href="https://public.tableau.com/app/profile/javier.forero/viz/TasasdeInflacinenAmricaLatina2017/Dashboard" target="_blank" rel="noopener" data-res="tableau"><b data-i18n>El tablero anterior en Tableau</b><span data-i18n>La versión que acompañó la serie durante años.</span></a>
+        <a href="https://dashboards.javierforero.co/tasas-cambio/" data-res="tasas"><b data-i18n>Tasas de cambio oficiales</b><span data-i18n>La otra mitad de un contrato en varios países: la moneda.</span></a>
+      </div>
+    </section>
+  </div>
+
+  <noscript><section class="card"><p>Este tablero necesita JavaScript. Los datos están en <a href="data/inflacion_latam.csv">data/inflacion_latam.csv</a>.</p></section></noscript>
+  <footer class="jf-footer">Javier Forero <i>·</i> <a href="https://javierforero.co">javierforero.co</a></footer>
+</main>
+<div class="tip" id="tip" aria-hidden="true"></div>
+<script src="inflation-data.js?v=1"></script>
+<script src="latam-map.js?v=1"></script>
+<script src="i18n-en.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,343 @@
+iso3,pais,anio,inflacion_dic_dic_pct,valor_dataset_kaggle_pct,estado,institucion,url
+ARG,Argentina,2007,8.47,8.47,dataset,INDEC,https://www.indec.gob.ar/
+ARG,Argentina,2008,7.2,7.02,corregido,INDEC (vía Diario Financiero),https://www.df.cl/internacional/inflacion-oficial-en-argentina-fue-de-7-2-en-2008
+ARG,Argentina,2009,7.7,15.2,corregido,INDEC (vía Diario Financiero),https://www.df.cl/internacional/inflacion-oficial-en-argentina-aumenta-7-7-en-2009
+ARG,Argentina,2010,10.9,10.9,dataset,INDEC,https://www.indec.gob.ar/
+ARG,Argentina,2011,9.5,9.5,dataset,INDEC,https://www.indec.gob.ar/
+ARG,Argentina,2012,10.8,10.8,dataset,INDEC,https://www.indec.gob.ar/
+ARG,Argentina,2013,10.9,10.9,dataset,INDEC,https://www.indec.gob.ar/
+ARG,Argentina,2014,23.9,23.9,dataset,INDEC,https://www.indec.gob.ar/
+ARG,Argentina,2015,,30.0,retirado,INDEC,https://www.indec.gob.ar/ftp/cuadros/economia/consideraciones_IPC_alternativos.pdf
+ARG,Argentina,2016,,36.0,retirado,INDEC,https://www.indec.gob.ar/ftp/cuadros/economia/consideraciones_IPC_alternativos.pdf
+ARG,Argentina,2017,24.8,24.8,dataset,INDEC,https://www.indec.gob.ar/
+ARG,Argentina,2018,47.6,47.6,dataset,INDEC,https://www.indec.gob.ar/
+ARG,Argentina,2019,53.8,53.8,dataset,INDEC,https://www.indec.gob.ar/
+ARG,Argentina,2020,36.1,36.1,dataset,INDEC,https://www.indec.gob.ar/
+ARG,Argentina,2021,50.9,50.9,dataset,INDEC,https://www.indec.gob.ar/
+ARG,Argentina,2022,94.8,94.8,dataset,INDEC,https://www.indec.gob.ar/
+ARG,Argentina,2023,211.4,211.4,dataset,INDEC,https://www.indec.gob.ar/
+ARG,Argentina,2024,117.8,117.8,dataset,INDEC,https://www.indec.gob.ar/
+ARG,Argentina,2025,31.5,31.5,dataset,INDEC,https://www.indec.gob.ar/
+BOL,Bolivia,2007,11.73,11.73,dataset,Banco Central de Bolivia,https://www.bcb.gob.bo/?q=indicadores_inflacion
+BOL,Bolivia,2008,11.85,11.85,dataset,Banco Central de Bolivia,https://www.bcb.gob.bo/?q=indicadores_inflacion
+BOL,Bolivia,2009,0.26,0.26,dataset,Banco Central de Bolivia,https://www.bcb.gob.bo/?q=indicadores_inflacion
+BOL,Bolivia,2010,7.17,7.17,dataset,Banco Central de Bolivia,https://www.bcb.gob.bo/?q=indicadores_inflacion
+BOL,Bolivia,2011,6.9,6.9,dataset,Banco Central de Bolivia,https://www.bcb.gob.bo/?q=indicadores_inflacion
+BOL,Bolivia,2012,4.54,4.54,dataset,Banco Central de Bolivia,https://www.bcb.gob.bo/?q=indicadores_inflacion
+BOL,Bolivia,2013,6.48,6.48,dataset,Banco Central de Bolivia,https://www.bcb.gob.bo/?q=indicadores_inflacion
+BOL,Bolivia,2014,5.19,5.19,dataset,Banco Central de Bolivia,https://www.bcb.gob.bo/?q=indicadores_inflacion
+BOL,Bolivia,2015,2.95,2.95,dataset,Banco Central de Bolivia,https://www.bcb.gob.bo/?q=indicadores_inflacion
+BOL,Bolivia,2016,4.0,4.0,dataset,Banco Central de Bolivia,https://www.bcb.gob.bo/?q=indicadores_inflacion
+BOL,Bolivia,2017,2.71,2.71,dataset,Banco Central de Bolivia,https://www.bcb.gob.bo/?q=indicadores_inflacion
+BOL,Bolivia,2018,1.51,1.51,dataset,Banco Central de Bolivia,https://www.bcb.gob.bo/?q=indicadores_inflacion
+BOL,Bolivia,2019,1.47,1.47,dataset,Banco Central de Bolivia,https://www.bcb.gob.bo/?q=indicadores_inflacion
+BOL,Bolivia,2020,0.7,0.7,dataset,Banco Central de Bolivia,https://www.bcb.gob.bo/?q=indicadores_inflacion
+BOL,Bolivia,2021,0.9,0.9,dataset,Banco Central de Bolivia,https://www.bcb.gob.bo/?q=indicadores_inflacion
+BOL,Bolivia,2022,3.12,3.12,dataset,Banco Central de Bolivia,https://www.bcb.gob.bo/?q=indicadores_inflacion
+BOL,Bolivia,2023,2.12,2.12,dataset,Banco Central de Bolivia,https://www.bcb.gob.bo/?q=indicadores_inflacion
+BOL,Bolivia,2024,9.97,9.97,dataset,Banco Central de Bolivia,https://www.bcb.gob.bo/?q=indicadores_inflacion
+BOL,Bolivia,2025,20.4,20.4,dataset,Banco Central de Bolivia,https://www.bcb.gob.bo/?q=indicadores_inflacion
+BRA,Brasil,2007,4.46,4.46,dataset,Banco Central do Brasil · IBGE,https://www.bcb.gov.br/
+BRA,Brasil,2008,5.9,5.9,dataset,Banco Central do Brasil · IBGE,https://www.bcb.gov.br/
+BRA,Brasil,2009,4.31,4.31,dataset,Banco Central do Brasil · IBGE,https://www.bcb.gov.br/
+BRA,Brasil,2010,5.91,5.91,dataset,Banco Central do Brasil · IBGE,https://www.bcb.gov.br/
+BRA,Brasil,2011,6.5,6.5,dataset,Banco Central do Brasil · IBGE,https://www.bcb.gov.br/
+BRA,Brasil,2012,5.84,5.84,dataset,Banco Central do Brasil · IBGE,https://www.bcb.gov.br/
+BRA,Brasil,2013,5.91,5.91,dataset,Banco Central do Brasil · IBGE,https://www.bcb.gov.br/
+BRA,Brasil,2014,6.41,6.41,dataset,Banco Central do Brasil · IBGE,https://www.bcb.gov.br/
+BRA,Brasil,2015,10.67,10.67,dataset,Banco Central do Brasil · IBGE,https://www.bcb.gov.br/
+BRA,Brasil,2016,6.29,6.29,dataset,Banco Central do Brasil · IBGE,https://www.bcb.gov.br/
+BRA,Brasil,2017,2.95,2.79,corregido,Banco Central do Brasil (IPCA del IBGE),https://api.bcb.gov.br/dados/serie/bcdata.sgs.13522/dados?formato=json&dataInicial=01/12/2017&dataFinal=31/12/2017
+BRA,Brasil,2018,3.75,3.75,dataset,Banco Central do Brasil · IBGE,https://www.bcb.gov.br/
+BRA,Brasil,2019,4.31,4.31,dataset,Banco Central do Brasil · IBGE,https://www.bcb.gov.br/
+BRA,Brasil,2020,4.52,4.5,corregido,Banco Central do Brasil (IPCA del IBGE),https://api.bcb.gov.br/dados/serie/bcdata.sgs.13522/dados?formato=json&dataInicial=01/12/2020&dataFinal=31/12/2020
+BRA,Brasil,2021,10.06,10.06,dataset,Banco Central do Brasil · IBGE,https://www.bcb.gov.br/
+BRA,Brasil,2022,5.79,5.79,dataset,Banco Central do Brasil · IBGE,https://www.bcb.gov.br/
+BRA,Brasil,2023,4.62,4.62,dataset,Banco Central do Brasil · IBGE,https://www.bcb.gov.br/
+BRA,Brasil,2024,4.83,4.87,corregido,IBGE,https://agenciadenoticias.ibge.gov.br/agencia-noticias/42416-ipca-em-dezembro-vai-a-0-52-e-acumula-4-83-em-2024.html
+BRA,Brasil,2025,4.26,4.26,dataset,Banco Central do Brasil · IBGE,https://www.bcb.gov.br/
+CHL,Chile,2007,7.8,7.8,dataset,INE Chile,https://www.ine.gob.cl/estadisticas/economia/indices-de-precio-e-inflacion/indice-de-precios-al-consumidor
+CHL,Chile,2008,7.1,7.1,dataset,INE Chile,https://www.ine.gob.cl/estadisticas/economia/indices-de-precio-e-inflacion/indice-de-precios-al-consumidor
+CHL,Chile,2009,-1.4,-1.4,dataset,INE Chile,https://www.ine.gob.cl/estadisticas/economia/indices-de-precio-e-inflacion/indice-de-precios-al-consumidor
+CHL,Chile,2010,2.97,2.97,dataset,INE Chile,https://www.ine.gob.cl/estadisticas/economia/indices-de-precio-e-inflacion/indice-de-precios-al-consumidor
+CHL,Chile,2011,4.4,4.4,dataset,INE Chile,https://www.ine.gob.cl/estadisticas/economia/indices-de-precio-e-inflacion/indice-de-precios-al-consumidor
+CHL,Chile,2012,1.5,1.5,dataset,INE Chile,https://www.ine.gob.cl/estadisticas/economia/indices-de-precio-e-inflacion/indice-de-precios-al-consumidor
+CHL,Chile,2013,3.0,3.0,dataset,INE Chile,https://www.ine.gob.cl/estadisticas/economia/indices-de-precio-e-inflacion/indice-de-precios-al-consumidor
+CHL,Chile,2014,4.6,4.6,dataset,INE Chile,https://www.ine.gob.cl/estadisticas/economia/indices-de-precio-e-inflacion/indice-de-precios-al-consumidor
+CHL,Chile,2015,4.4,4.4,dataset,INE Chile,https://www.ine.gob.cl/estadisticas/economia/indices-de-precio-e-inflacion/indice-de-precios-al-consumidor
+CHL,Chile,2016,2.7,2.7,dataset,INE Chile,https://www.ine.gob.cl/estadisticas/economia/indices-de-precio-e-inflacion/indice-de-precios-al-consumidor
+CHL,Chile,2017,2.3,2.3,dataset,INE Chile,https://www.ine.gob.cl/estadisticas/economia/indices-de-precio-e-inflacion/indice-de-precios-al-consumidor
+CHL,Chile,2018,2.6,2.6,dataset,INE Chile,https://www.ine.gob.cl/estadisticas/economia/indices-de-precio-e-inflacion/indice-de-precios-al-consumidor
+CHL,Chile,2019,3.0,3.0,dataset,INE Chile,https://www.ine.gob.cl/estadisticas/economia/indices-de-precio-e-inflacion/indice-de-precios-al-consumidor
+CHL,Chile,2020,3.0,3.0,dataset,INE Chile,https://www.ine.gob.cl/estadisticas/economia/indices-de-precio-e-inflacion/indice-de-precios-al-consumidor
+CHL,Chile,2021,7.2,7.2,dataset,INE Chile,https://www.ine.gob.cl/estadisticas/economia/indices-de-precio-e-inflacion/indice-de-precios-al-consumidor
+CHL,Chile,2022,12.8,12.8,dataset,INE Chile,https://www.ine.gob.cl/estadisticas/economia/indices-de-precio-e-inflacion/indice-de-precios-al-consumidor
+CHL,Chile,2023,3.9,3.9,dataset,INE Chile,https://www.ine.gob.cl/estadisticas/economia/indices-de-precio-e-inflacion/indice-de-precios-al-consumidor
+CHL,Chile,2024,4.5,4.5,dataset,INE Chile,https://www.ine.gob.cl/estadisticas/economia/indices-de-precio-e-inflacion/indice-de-precios-al-consumidor
+CHL,Chile,2025,3.5,3.5,dataset,INE Chile,https://www.ine.gob.cl/estadisticas/economia/indices-de-precio-e-inflacion/indice-de-precios-al-consumidor
+COL,Colombia,2007,5.69,5.69,dataset,DANE,https://www.dane.gov.co/
+COL,Colombia,2008,7.67,7.67,dataset,DANE,https://www.dane.gov.co/
+COL,Colombia,2009,2.0,2.0,dataset,DANE,https://www.dane.gov.co/
+COL,Colombia,2010,3.17,3.17,dataset,DANE,https://www.dane.gov.co/
+COL,Colombia,2011,3.73,3.73,dataset,DANE,https://www.dane.gov.co/
+COL,Colombia,2012,2.44,2.44,dataset,DANE,https://www.dane.gov.co/
+COL,Colombia,2013,1.94,1.94,dataset,DANE,https://www.dane.gov.co/
+COL,Colombia,2014,3.66,3.66,dataset,DANE,https://www.dane.gov.co/
+COL,Colombia,2015,6.77,6.77,dataset,DANE,https://www.dane.gov.co/
+COL,Colombia,2016,5.75,5.75,dataset,DANE,https://www.dane.gov.co/
+COL,Colombia,2017,4.09,4.09,dataset,DANE,https://www.dane.gov.co/
+COL,Colombia,2018,3.18,3.18,dataset,DANE,https://www.dane.gov.co/
+COL,Colombia,2019,3.8,3.8,dataset,DANE,https://www.dane.gov.co/
+COL,Colombia,2020,1.61,1.61,dataset,DANE,https://www.dane.gov.co/
+COL,Colombia,2021,5.62,5.62,dataset,DANE,https://www.dane.gov.co/
+COL,Colombia,2022,13.12,13.12,dataset,DANE,https://www.dane.gov.co/
+COL,Colombia,2023,9.28,9.28,dataset,DANE,https://www.dane.gov.co/
+COL,Colombia,2024,5.2,5.2,dataset,DANE,https://www.dane.gov.co/
+COL,Colombia,2025,5.1,5.1,dataset,DANE,https://www.dane.gov.co/
+CRI,Costa Rica,2007,10.81,10.81,dataset,Banco Central de Costa Rica · INEC,https://inec.cr/indicadores/indice-precios-al-consumidor
+CRI,Costa Rica,2008,13.9,13.9,dataset,Banco Central de Costa Rica · INEC,https://inec.cr/indicadores/indice-precios-al-consumidor
+CRI,Costa Rica,2009,4.05,4.05,dataset,Banco Central de Costa Rica · INEC,https://inec.cr/indicadores/indice-precios-al-consumidor
+CRI,Costa Rica,2010,5.82,5.82,dataset,Banco Central de Costa Rica · INEC,https://inec.cr/indicadores/indice-precios-al-consumidor
+CRI,Costa Rica,2011,4.74,4.74,dataset,Banco Central de Costa Rica · INEC,https://inec.cr/indicadores/indice-precios-al-consumidor
+CRI,Costa Rica,2012,4.55,4.55,dataset,Banco Central de Costa Rica · INEC,https://inec.cr/indicadores/indice-precios-al-consumidor
+CRI,Costa Rica,2013,3.68,3.68,dataset,Banco Central de Costa Rica · INEC,https://inec.cr/indicadores/indice-precios-al-consumidor
+CRI,Costa Rica,2014,5.13,5.13,dataset,Banco Central de Costa Rica · INEC,https://inec.cr/indicadores/indice-precios-al-consumidor
+CRI,Costa Rica,2015,-0.81,-0.81,dataset,Banco Central de Costa Rica · INEC,https://inec.cr/indicadores/indice-precios-al-consumidor
+CRI,Costa Rica,2016,0.77,0.77,dataset,Banco Central de Costa Rica · INEC,https://inec.cr/indicadores/indice-precios-al-consumidor
+CRI,Costa Rica,2017,2.57,2.57,dataset,Banco Central de Costa Rica · INEC,https://inec.cr/indicadores/indice-precios-al-consumidor
+CRI,Costa Rica,2018,2.03,2.03,dataset,Banco Central de Costa Rica · INEC,https://inec.cr/indicadores/indice-precios-al-consumidor
+CRI,Costa Rica,2019,1.52,1.52,dataset,Banco Central de Costa Rica · INEC,https://inec.cr/indicadores/indice-precios-al-consumidor
+CRI,Costa Rica,2020,0.89,0.89,dataset,Banco Central de Costa Rica · INEC,https://inec.cr/indicadores/indice-precios-al-consumidor
+CRI,Costa Rica,2021,3.3,3.3,dataset,Banco Central de Costa Rica · INEC,https://inec.cr/indicadores/indice-precios-al-consumidor
+CRI,Costa Rica,2022,7.88,7.88,dataset,Banco Central de Costa Rica · INEC,https://inec.cr/indicadores/indice-precios-al-consumidor
+CRI,Costa Rica,2023,-1.77,-1.77,dataset,Banco Central de Costa Rica · INEC,https://inec.cr/indicadores/indice-precios-al-consumidor
+CRI,Costa Rica,2024,0.84,0.84,dataset,Banco Central de Costa Rica · INEC,https://inec.cr/indicadores/indice-precios-al-consumidor
+CRI,Costa Rica,2025,-1.23,-1.23,dataset,Banco Central de Costa Rica · INEC,https://inec.cr/indicadores/indice-precios-al-consumidor
+ECU,Ecuador,2007,3.32,3.32,dataset,Banco Central del Ecuador · INEC,https://www.ecuadorencifras.gob.ec/indice-de-precios-al-consumidor/
+ECU,Ecuador,2008,8.83,8.83,dataset,Banco Central del Ecuador · INEC,https://www.ecuadorencifras.gob.ec/indice-de-precios-al-consumidor/
+ECU,Ecuador,2009,4.31,4.31,dataset,Banco Central del Ecuador · INEC,https://www.ecuadorencifras.gob.ec/indice-de-precios-al-consumidor/
+ECU,Ecuador,2010,3.33,3.33,dataset,Banco Central del Ecuador · INEC,https://www.ecuadorencifras.gob.ec/indice-de-precios-al-consumidor/
+ECU,Ecuador,2011,5.41,5.41,dataset,Banco Central del Ecuador · INEC,https://www.ecuadorencifras.gob.ec/indice-de-precios-al-consumidor/
+ECU,Ecuador,2012,4.16,4.16,dataset,Banco Central del Ecuador · INEC,https://www.ecuadorencifras.gob.ec/indice-de-precios-al-consumidor/
+ECU,Ecuador,2013,2.7,2.7,dataset,Banco Central del Ecuador · INEC,https://www.ecuadorencifras.gob.ec/indice-de-precios-al-consumidor/
+ECU,Ecuador,2014,3.67,3.67,dataset,Banco Central del Ecuador · INEC,https://www.ecuadorencifras.gob.ec/indice-de-precios-al-consumidor/
+ECU,Ecuador,2015,3.38,3.38,dataset,Banco Central del Ecuador · INEC,https://www.ecuadorencifras.gob.ec/indice-de-precios-al-consumidor/
+ECU,Ecuador,2016,1.12,1.12,dataset,Banco Central del Ecuador · INEC,https://www.ecuadorencifras.gob.ec/indice-de-precios-al-consumidor/
+ECU,Ecuador,2017,-0.2,-0.2,dataset,Banco Central del Ecuador · INEC,https://www.ecuadorencifras.gob.ec/indice-de-precios-al-consumidor/
+ECU,Ecuador,2018,0.27,0.27,dataset,Banco Central del Ecuador · INEC,https://www.ecuadorencifras.gob.ec/indice-de-precios-al-consumidor/
+ECU,Ecuador,2019,-0.07,-0.07,dataset,Banco Central del Ecuador · INEC,https://www.ecuadorencifras.gob.ec/indice-de-precios-al-consumidor/
+ECU,Ecuador,2020,-0.93,-0.93,dataset,Banco Central del Ecuador · INEC,https://www.ecuadorencifras.gob.ec/indice-de-precios-al-consumidor/
+ECU,Ecuador,2021,1.94,1.94,dataset,Banco Central del Ecuador · INEC,https://www.ecuadorencifras.gob.ec/indice-de-precios-al-consumidor/
+ECU,Ecuador,2022,3.74,3.74,dataset,Banco Central del Ecuador · INEC,https://www.ecuadorencifras.gob.ec/indice-de-precios-al-consumidor/
+ECU,Ecuador,2023,1.35,1.35,dataset,Banco Central del Ecuador · INEC,https://www.ecuadorencifras.gob.ec/indice-de-precios-al-consumidor/
+ECU,Ecuador,2024,0.53,0.53,dataset,Banco Central del Ecuador · INEC,https://www.ecuadorencifras.gob.ec/indice-de-precios-al-consumidor/
+ECU,Ecuador,2025,1.91,1.91,dataset,Banco Central del Ecuador · INEC,https://www.ecuadorencifras.gob.ec/indice-de-precios-al-consumidor/
+SLV,El Salvador,2007,4.86,4.86,dataset,Banco Central de Reserva de El Salvador,https://estadisticas.bcr.gob.sv/serie/indice-de-precios-al-consumidor-ipc
+SLV,El Salvador,2008,5.47,5.47,dataset,Banco Central de Reserva de El Salvador,https://estadisticas.bcr.gob.sv/serie/indice-de-precios-al-consumidor-ipc
+SLV,El Salvador,2009,-0.19,-0.19,dataset,Banco Central de Reserva de El Salvador,https://estadisticas.bcr.gob.sv/serie/indice-de-precios-al-consumidor-ipc
+SLV,El Salvador,2010,2.13,2.13,dataset,Banco Central de Reserva de El Salvador,https://estadisticas.bcr.gob.sv/serie/indice-de-precios-al-consumidor-ipc
+SLV,El Salvador,2011,5.06,5.06,dataset,Banco Central de Reserva de El Salvador,https://estadisticas.bcr.gob.sv/serie/indice-de-precios-al-consumidor-ipc
+SLV,El Salvador,2012,0.78,0.78,dataset,Banco Central de Reserva de El Salvador,https://estadisticas.bcr.gob.sv/serie/indice-de-precios-al-consumidor-ipc
+SLV,El Salvador,2013,0.79,0.79,dataset,Banco Central de Reserva de El Salvador,https://estadisticas.bcr.gob.sv/serie/indice-de-precios-al-consumidor-ipc
+SLV,El Salvador,2014,0.5,0.5,dataset,Banco Central de Reserva de El Salvador,https://estadisticas.bcr.gob.sv/serie/indice-de-precios-al-consumidor-ipc
+SLV,El Salvador,2015,1.02,1.02,dataset,Banco Central de Reserva de El Salvador,https://estadisticas.bcr.gob.sv/serie/indice-de-precios-al-consumidor-ipc
+SLV,El Salvador,2016,-0.94,-0.94,dataset,Banco Central de Reserva de El Salvador,https://estadisticas.bcr.gob.sv/serie/indice-de-precios-al-consumidor-ipc
+SLV,El Salvador,2017,2.04,2.04,dataset,Banco Central de Reserva de El Salvador,https://estadisticas.bcr.gob.sv/serie/indice-de-precios-al-consumidor-ipc
+SLV,El Salvador,2018,0.43,0.43,dataset,Banco Central de Reserva de El Salvador,https://estadisticas.bcr.gob.sv/serie/indice-de-precios-al-consumidor-ipc
+SLV,El Salvador,2019,0.01,0.01,dataset,Banco Central de Reserva de El Salvador,https://estadisticas.bcr.gob.sv/serie/indice-de-precios-al-consumidor-ipc
+SLV,El Salvador,2020,-0.09,-0.09,dataset,Banco Central de Reserva de El Salvador,https://estadisticas.bcr.gob.sv/serie/indice-de-precios-al-consumidor-ipc
+SLV,El Salvador,2021,6.11,6.11,dataset,Banco Central de Reserva de El Salvador,https://estadisticas.bcr.gob.sv/serie/indice-de-precios-al-consumidor-ipc
+SLV,El Salvador,2022,7.32,7.32,dataset,Banco Central de Reserva de El Salvador,https://estadisticas.bcr.gob.sv/serie/indice-de-precios-al-consumidor-ipc
+SLV,El Salvador,2023,1.23,1.23,dataset,Banco Central de Reserva de El Salvador,https://estadisticas.bcr.gob.sv/serie/indice-de-precios-al-consumidor-ipc
+SLV,El Salvador,2024,0.29,0.29,dataset,Banco Central de Reserva de El Salvador,https://estadisticas.bcr.gob.sv/serie/indice-de-precios-al-consumidor-ipc
+SLV,El Salvador,2025,0.91,0.91,dataset,Banco Central de Reserva de El Salvador,https://estadisticas.bcr.gob.sv/serie/indice-de-precios-al-consumidor-ipc
+GTM,Guatemala,2007,8.75,8.75,dataset,Banco de Guatemala,https://www.banguat.gob.gt/es/page/inflacion-total
+GTM,Guatemala,2008,9.4,9.4,dataset,Banco de Guatemala,https://www.banguat.gob.gt/es/page/inflacion-total
+GTM,Guatemala,2009,-0.28,-0.28,dataset,Banco de Guatemala,https://www.banguat.gob.gt/es/page/inflacion-total
+GTM,Guatemala,2010,5.39,5.39,dataset,Banco de Guatemala,https://www.banguat.gob.gt/es/page/inflacion-total
+GTM,Guatemala,2011,6.2,6.2,dataset,Banco de Guatemala,https://www.banguat.gob.gt/es/page/inflacion-total
+GTM,Guatemala,2012,3.45,3.45,dataset,Banco de Guatemala,https://www.banguat.gob.gt/es/page/inflacion-total
+GTM,Guatemala,2013,4.39,4.39,dataset,Banco de Guatemala,https://www.banguat.gob.gt/es/page/inflacion-total
+GTM,Guatemala,2014,2.95,2.95,dataset,Banco de Guatemala,https://www.banguat.gob.gt/es/page/inflacion-total
+GTM,Guatemala,2015,3.07,3.07,dataset,Banco de Guatemala,https://www.banguat.gob.gt/es/page/inflacion-total
+GTM,Guatemala,2016,4.23,4.23,dataset,Banco de Guatemala,https://www.banguat.gob.gt/es/page/inflacion-total
+GTM,Guatemala,2017,5.68,5.68,dataset,Banco de Guatemala,https://www.banguat.gob.gt/es/page/inflacion-total
+GTM,Guatemala,2018,2.31,2.31,dataset,Banco de Guatemala,https://www.banguat.gob.gt/es/page/inflacion-total
+GTM,Guatemala,2019,3.41,3.41,dataset,Banco de Guatemala,https://www.banguat.gob.gt/es/page/inflacion-total
+GTM,Guatemala,2020,4.82,4.82,dataset,Banco de Guatemala,https://www.banguat.gob.gt/es/page/inflacion-total
+GTM,Guatemala,2021,3.07,3.07,dataset,Banco de Guatemala,https://www.banguat.gob.gt/es/page/inflacion-total
+GTM,Guatemala,2022,9.24,9.24,dataset,Banco de Guatemala,https://www.banguat.gob.gt/es/page/inflacion-total
+GTM,Guatemala,2023,4.18,4.18,dataset,Banco de Guatemala,https://www.banguat.gob.gt/es/page/inflacion-total
+GTM,Guatemala,2024,1.7,1.7,dataset,Banco de Guatemala,https://www.banguat.gob.gt/es/page/inflacion-total
+GTM,Guatemala,2025,1.65,1.65,dataset,Banco de Guatemala,https://www.banguat.gob.gt/es/page/inflacion-total
+HND,Honduras,2007,8.87,8.87,dataset,Banco Central de Honduras,https://www.bch.hn/
+HND,Honduras,2008,10.83,10.83,dataset,Banco Central de Honduras,https://www.bch.hn/
+HND,Honduras,2009,3.0,11.4,corregido,Consejo Monetario Centroamericano (SECMCA),https://www.secmca.org/wp-content/uploads/2019/02/MacroAnual2009.pdf
+HND,Honduras,2010,6.5,6.5,dataset,Banco Central de Honduras,https://www.bch.hn/
+HND,Honduras,2011,5.6,5.6,dataset,Banco Central de Honduras,https://www.bch.hn/
+HND,Honduras,2012,5.39,5.39,dataset,Banco Central de Honduras,https://www.bch.hn/
+HND,Honduras,2013,4.92,4.92,dataset,Banco Central de Honduras,https://www.bch.hn/
+HND,Honduras,2014,5.82,5.82,dataset,Banco Central de Honduras,https://www.bch.hn/
+HND,Honduras,2015,2.36,2.36,dataset,Banco Central de Honduras,https://www.bch.hn/
+HND,Honduras,2016,3.31,3.31,dataset,Banco Central de Honduras,https://www.bch.hn/
+HND,Honduras,2017,4.73,4.73,dataset,Banco Central de Honduras,https://www.bch.hn/
+HND,Honduras,2018,4.22,4.22,dataset,Banco Central de Honduras,https://www.bch.hn/
+HND,Honduras,2019,4.08,4.08,dataset,Banco Central de Honduras,https://www.bch.hn/
+HND,Honduras,2020,4.01,4.01,dataset,Banco Central de Honduras,https://www.bch.hn/
+HND,Honduras,2021,5.32,5.32,dataset,Banco Central de Honduras,https://www.bch.hn/
+HND,Honduras,2022,9.8,9.8,dataset,Banco Central de Honduras,https://www.bch.hn/
+HND,Honduras,2023,5.19,5.19,dataset,Banco Central de Honduras,https://www.bch.hn/
+HND,Honduras,2024,3.88,3.88,dataset,Banco Central de Honduras,https://www.bch.hn/
+HND,Honduras,2025,4.98,4.98,dataset,Banco Central de Honduras,https://www.bch.hn/
+MEX,México,2007,3.76,6.36,corregido,Banco de México,https://www.banxico.org.mx/TablasWeb/informe-anual/compilacion-2024/1AF1A907-00DE-4912-B585-8CFD7765A308.html
+MEX,México,2008,6.53,6.77,corregido,Banco de México,https://www.banxico.org.mx/TablasWeb/informe-anual/compilacion-2024/1AF1A907-00DE-4912-B585-8CFD7765A308.html
+MEX,México,2009,3.57,1.89,corregido,Banco de México,https://www.banxico.org.mx/TablasWeb/informe-anual/compilacion-2024/1AF1A907-00DE-4912-B585-8CFD7765A308.html
+MEX,México,2010,4.4,3.5,corregido,Banco de México,https://www.banxico.org.mx/TablasWeb/informe-anual/compilacion-2024/1AF1A907-00DE-4912-B585-8CFD7765A308.html
+MEX,México,2011,3.82,3.82,dataset,Banco de México,https://www.banxico.org.mx/portal-inflacion/inflacion.html
+MEX,México,2012,3.57,3.57,dataset,Banco de México,https://www.banxico.org.mx/portal-inflacion/inflacion.html
+MEX,México,2013,3.97,3.97,dataset,Banco de México,https://www.banxico.org.mx/portal-inflacion/inflacion.html
+MEX,México,2014,4.08,4.08,dataset,Banco de México,https://www.banxico.org.mx/portal-inflacion/inflacion.html
+MEX,México,2015,2.13,2.13,dataset,Banco de México,https://www.banxico.org.mx/portal-inflacion/inflacion.html
+MEX,México,2016,3.36,3.36,dataset,Banco de México,https://www.banxico.org.mx/portal-inflacion/inflacion.html
+MEX,México,2017,6.77,6.77,dataset,Banco de México,https://www.banxico.org.mx/portal-inflacion/inflacion.html
+MEX,México,2018,4.83,4.83,dataset,Banco de México,https://www.banxico.org.mx/portal-inflacion/inflacion.html
+MEX,México,2019,2.83,2.83,dataset,Banco de México,https://www.banxico.org.mx/portal-inflacion/inflacion.html
+MEX,México,2020,3.15,3.15,dataset,Banco de México,https://www.banxico.org.mx/portal-inflacion/inflacion.html
+MEX,México,2021,7.36,7.36,dataset,Banco de México,https://www.banxico.org.mx/portal-inflacion/inflacion.html
+MEX,México,2022,7.82,7.82,dataset,Banco de México,https://www.banxico.org.mx/portal-inflacion/inflacion.html
+MEX,México,2023,4.66,4.66,dataset,Banco de México,https://www.banxico.org.mx/portal-inflacion/inflacion.html
+MEX,México,2024,4.21,4.21,dataset,Banco de México,https://www.banxico.org.mx/portal-inflacion/inflacion.html
+MEX,México,2025,3.69,3.69,dataset,Banco de México,https://www.banxico.org.mx/portal-inflacion/inflacion.html
+NIC,Nicaragua,2007,,,vacio,Banco Central de Nicaragua · INIDE,https://www.inide.gob.ni/home/ipc
+NIC,Nicaragua,2008,,,vacio,Banco Central de Nicaragua · INIDE,https://www.inide.gob.ni/home/ipc
+NIC,Nicaragua,2009,0.93,0.93,dataset,Banco Central de Nicaragua · INIDE,https://www.inide.gob.ni/home/ipc
+NIC,Nicaragua,2010,9.23,9.23,dataset,Banco Central de Nicaragua · INIDE,https://www.inide.gob.ni/home/ipc
+NIC,Nicaragua,2011,7.95,7.95,dataset,Banco Central de Nicaragua · INIDE,https://www.inide.gob.ni/home/ipc
+NIC,Nicaragua,2012,6.62,6.62,dataset,Banco Central de Nicaragua · INIDE,https://www.inide.gob.ni/home/ipc
+NIC,Nicaragua,2013,5.67,5.67,dataset,Banco Central de Nicaragua · INIDE,https://www.inide.gob.ni/home/ipc
+NIC,Nicaragua,2014,6.48,6.48,dataset,Banco Central de Nicaragua · INIDE,https://www.inide.gob.ni/home/ipc
+NIC,Nicaragua,2015,3.05,3.05,dataset,Banco Central de Nicaragua · INIDE,https://www.inide.gob.ni/home/ipc
+NIC,Nicaragua,2016,3.13,3.13,dataset,Banco Central de Nicaragua · INIDE,https://www.inide.gob.ni/home/ipc
+NIC,Nicaragua,2017,5.68,5.68,dataset,Banco Central de Nicaragua · INIDE,https://www.inide.gob.ni/home/ipc
+NIC,Nicaragua,2018,3.89,3.89,dataset,Banco Central de Nicaragua · INIDE,https://www.inide.gob.ni/home/ipc
+NIC,Nicaragua,2019,6.13,6.5,corregido,Banco Central de Nicaragua (IPC del INIDE),https://www.bcn.gob.ni/sites/default/files/documentos/Inflacion_diciembre_2019.pdf
+NIC,Nicaragua,2020,2.93,2.93,dataset,Banco Central de Nicaragua · INIDE,https://www.inide.gob.ni/home/ipc
+NIC,Nicaragua,2021,7.21,7.21,dataset,Banco Central de Nicaragua · INIDE,https://www.inide.gob.ni/home/ipc
+NIC,Nicaragua,2022,11.59,11.59,dataset,Banco Central de Nicaragua · INIDE,https://www.inide.gob.ni/home/ipc
+NIC,Nicaragua,2023,5.6,5.6,dataset,Banco Central de Nicaragua · INIDE,https://www.inide.gob.ni/home/ipc
+NIC,Nicaragua,2024,2.84,2.84,dataset,Banco Central de Nicaragua · INIDE,https://www.inide.gob.ni/home/ipc
+NIC,Nicaragua,2025,2.7,2.7,dataset,Banco Central de Nicaragua · INIDE,https://www.inide.gob.ni/home/ipc
+PAN,Panamá,2007,6.36,6.36,dataset,INEC Panamá,https://www.inec.gob.pa/avance/Default2.aspx?ID_CATEGORIA=2&ID_CIFRAS=10&ID_IDIOMA=1
+PAN,Panamá,2008,6.77,6.77,dataset,INEC Panamá,https://www.inec.gob.pa/avance/Default2.aspx?ID_CATEGORIA=2&ID_CIFRAS=10&ID_IDIOMA=1
+PAN,Panamá,2009,1.89,1.89,dataset,INEC Panamá,https://www.inec.gob.pa/avance/Default2.aspx?ID_CATEGORIA=2&ID_CIFRAS=10&ID_IDIOMA=1
+PAN,Panamá,2010,4.9,3.5,unificado,INEC Panamá,https://www.inec.gob.pa/archivos/P4081Comentario_IPC.pdf
+PAN,Panamá,2011,6.3,5.9,unificado,INEC Panamá,https://www.inec.gob.pa/archivos/P4091Comentario_IPC.pdf
+PAN,Panamá,2012,4.6,4.6,dataset,INEC Panamá,https://www.inec.gob.pa/avance/Default2.aspx?ID_CATEGORIA=2&ID_CIFRAS=10&ID_IDIOMA=1
+PAN,Panamá,2013,3.7,4.0,unificado,INEC Panamá,https://www.inec.gob.pa/archivos/P6181Comentario_IPC.pdf
+PAN,Panamá,2014,2.6,2.6,promedio,INEC Panamá,https://www.inec.gob.pa/archivos/A0705547520250115131652Cuadro5.pdf
+PAN,Panamá,2015,0.3,0.2,unificado,INEC Panamá,https://www.inec.gob.pa/archivos/P7711Comentario_IPC.pdf
+PAN,Panamá,2016,1.46,1.46,dataset,INEC Panamá,https://www.inec.gob.pa/avance/Default2.aspx?ID_CATEGORIA=2&ID_CIFRAS=10&ID_IDIOMA=1
+PAN,Panamá,2017,0.9,0.9,promedio,INEC Panamá,https://www.inec.gob.pa/archivos/A0705547520250115131652Cuadro5.pdf
+PAN,Panamá,2018,0.2,0.8,unificado,INEC Panamá (vía La Estrella de Panamá),https://www.laestrella.com.pa/economia/190207/0-8-ubico-panama-inflacion
+PAN,Panamá,2019,-0.36,-0.36,promedio,INEC Panamá,https://www.inec.gob.pa/archivos/A0705547520250115131652Cuadro5.pdf
+PAN,Panamá,2020,-1.55,-1.55,dataset,INEC Panamá,https://www.inec.gob.pa/avance/Default2.aspx?ID_CATEGORIA=2&ID_CIFRAS=10&ID_IDIOMA=1
+PAN,Panamá,2021,2.6,2.6,dataset,INEC Panamá,https://www.inec.gob.pa/avance/Default2.aspx?ID_CATEGORIA=2&ID_CIFRAS=10&ID_IDIOMA=1
+PAN,Panamá,2022,2.1,2.9,unificado,INEC Panamá (vía Finanzas Digital),https://finanzasdigital.com/inflacion-en-panama-cierre-ano-2022/
+PAN,Panamá,2023,1.9,1.5,unificado,INEC Panamá (vía La Prensa),https://www.prensa.com/economia/panama-cerro-2023-con-inflacion-acumulada-de-15/
+PAN,Panamá,2024,-0.2,0.7,unificado,INEC Panamá,https://www.inec.gob.pa/archivos/A0705547520250115131439Cuadro4.pdf
+PAN,Panamá,2025,0.4,-0.2,unificado,INEC Panamá,https://www.inec.gob.pa/archivos/A0705547520260714104134Anexo%204.pdf
+PRY,Paraguay,2007,5.93,5.93,dataset,Banco Central del Paraguay,https://www.bcp.gov.py/web/institucional/indice-precios-al-consumidor-ipc
+PRY,Paraguay,2008,7.5,7.5,dataset,Banco Central del Paraguay,https://www.bcp.gov.py/web/institucional/indice-precios-al-consumidor-ipc
+PRY,Paraguay,2009,1.86,1.86,dataset,Banco Central del Paraguay,https://www.bcp.gov.py/web/institucional/indice-precios-al-consumidor-ipc
+PRY,Paraguay,2010,7.21,7.21,dataset,Banco Central del Paraguay,https://www.bcp.gov.py/web/institucional/indice-precios-al-consumidor-ipc
+PRY,Paraguay,2011,4.9,4.9,dataset,Banco Central del Paraguay,https://www.bcp.gov.py/web/institucional/indice-precios-al-consumidor-ipc
+PRY,Paraguay,2012,4.0,4.0,dataset,Banco Central del Paraguay,https://www.bcp.gov.py/web/institucional/indice-precios-al-consumidor-ipc
+PRY,Paraguay,2013,3.7,3.7,dataset,Banco Central del Paraguay,https://www.bcp.gov.py/web/institucional/indice-precios-al-consumidor-ipc
+PRY,Paraguay,2014,4.2,4.2,dataset,Banco Central del Paraguay,https://www.bcp.gov.py/web/institucional/indice-precios-al-consumidor-ipc
+PRY,Paraguay,2015,3.1,3.1,dataset,Banco Central del Paraguay,https://www.bcp.gov.py/web/institucional/indice-precios-al-consumidor-ipc
+PRY,Paraguay,2016,3.9,3.9,dataset,Banco Central del Paraguay,https://www.bcp.gov.py/web/institucional/indice-precios-al-consumidor-ipc
+PRY,Paraguay,2017,4.5,4.5,dataset,Banco Central del Paraguay,https://www.bcp.gov.py/web/institucional/indice-precios-al-consumidor-ipc
+PRY,Paraguay,2018,3.2,3.2,dataset,Banco Central del Paraguay,https://www.bcp.gov.py/web/institucional/indice-precios-al-consumidor-ipc
+PRY,Paraguay,2019,2.8,2.8,dataset,Banco Central del Paraguay,https://www.bcp.gov.py/web/institucional/indice-precios-al-consumidor-ipc
+PRY,Paraguay,2020,2.2,2.2,dataset,Banco Central del Paraguay,https://www.bcp.gov.py/web/institucional/indice-precios-al-consumidor-ipc
+PRY,Paraguay,2021,6.8,6.8,dataset,Banco Central del Paraguay,https://www.bcp.gov.py/web/institucional/indice-precios-al-consumidor-ipc
+PRY,Paraguay,2022,8.1,8.1,dataset,Banco Central del Paraguay,https://www.bcp.gov.py/web/institucional/indice-precios-al-consumidor-ipc
+PRY,Paraguay,2023,3.7,3.7,dataset,Banco Central del Paraguay,https://www.bcp.gov.py/web/institucional/indice-precios-al-consumidor-ipc
+PRY,Paraguay,2024,3.8,3.8,dataset,Banco Central del Paraguay,https://www.bcp.gov.py/web/institucional/indice-precios-al-consumidor-ipc
+PRY,Paraguay,2025,3.1,3.1,dataset,Banco Central del Paraguay,https://www.bcp.gov.py/web/institucional/indice-precios-al-consumidor-ipc
+PER,Perú,2007,3.93,3.93,dataset,Banco Central de Reserva del Perú · INEI,https://www.inei.gob.pe/
+PER,Perú,2008,6.65,6.65,dataset,Banco Central de Reserva del Perú · INEI,https://www.inei.gob.pe/
+PER,Perú,2009,0.25,0.15,corregido,Banco Central de Reserva del Perú (IPC del INEI),https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01273PM/json/2009-12/2009-12/esp
+PER,Perú,2010,2.08,2.08,dataset,Banco Central de Reserva del Perú · INEI,https://www.inei.gob.pe/
+PER,Perú,2011,4.74,4.74,dataset,Banco Central de Reserva del Perú · INEI,https://www.inei.gob.pe/
+PER,Perú,2012,2.65,2.65,dataset,Banco Central de Reserva del Perú · INEI,https://www.inei.gob.pe/
+PER,Perú,2013,2.86,2.86,dataset,Banco Central de Reserva del Perú · INEI,https://www.inei.gob.pe/
+PER,Perú,2014,3.22,3.22,dataset,Banco Central de Reserva del Perú · INEI,https://www.inei.gob.pe/
+PER,Perú,2015,4.4,4.4,dataset,Banco Central de Reserva del Perú · INEI,https://www.inei.gob.pe/
+PER,Perú,2016,3.23,3.23,dataset,Banco Central de Reserva del Perú · INEI,https://www.inei.gob.pe/
+PER,Perú,2017,1.36,1.5,unificado,Banco Central de Reserva del Perú (IPC del INEI),https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01273PM/json/2017-12/2017-12/esp
+PER,Perú,2018,2.19,2.19,dataset,Banco Central de Reserva del Perú · INEI,https://www.inei.gob.pe/
+PER,Perú,2019,1.9,1.88,unificado,Banco Central de Reserva del Perú (IPC del INEI),https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01273PM/json/2019-12/2019-12/esp
+PER,Perú,2020,1.97,1.97,dataset,Banco Central de Reserva del Perú · INEI,https://www.inei.gob.pe/
+PER,Perú,2021,6.43,6.9,unificado,Banco Central de Reserva del Perú (IPC del INEI),https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01273PM/json/2021-12/2021-12/esp
+PER,Perú,2022,8.46,8.56,unificado,Banco Central de Reserva del Perú (IPC del INEI),https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01273PM/json/2022-12/2022-12/esp
+PER,Perú,2023,3.24,3.41,unificado,Banco Central de Reserva del Perú (IPC del INEI),https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01273PM/json/2023-12/2023-12/esp
+PER,Perú,2024,1.97,1.97,dataset,Banco Central de Reserva del Perú · INEI,https://www.inei.gob.pe/
+PER,Perú,2025,1.51,1.3,unificado,Banco Central de Reserva del Perú (IPC del INEI),https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01273PM/json/2025-12/2025-12/esp
+DOM,Rep. Dominicana,2007,,,vacio,Banco Central de la República Dominicana,http://www.bancentral.gov.do/
+DOM,Rep. Dominicana,2008,,,vacio,Banco Central de la República Dominicana,http://www.bancentral.gov.do/
+DOM,Rep. Dominicana,2009,5.76,5.76,dataset,Banco Central de la República Dominicana,http://www.bancentral.gov.do/
+DOM,Rep. Dominicana,2010,6.24,6.24,dataset,Banco Central de la República Dominicana,http://www.bancentral.gov.do/
+DOM,Rep. Dominicana,2011,7.76,7.76,dataset,Banco Central de la República Dominicana,http://www.bancentral.gov.do/
+DOM,Rep. Dominicana,2012,3.91,3.91,dataset,Banco Central de la República Dominicana,http://www.bancentral.gov.do/
+DOM,Rep. Dominicana,2013,3.88,3.88,dataset,Banco Central de la República Dominicana,http://www.bancentral.gov.do/
+DOM,Rep. Dominicana,2014,1.58,1.58,dataset,Banco Central de la República Dominicana,http://www.bancentral.gov.do/
+DOM,Rep. Dominicana,2015,2.34,2.34,dataset,Banco Central de la República Dominicana,http://www.bancentral.gov.do/
+DOM,Rep. Dominicana,2016,1.7,1.7,dataset,Banco Central de la República Dominicana,http://www.bancentral.gov.do/
+DOM,Rep. Dominicana,2017,4.2,4.2,dataset,Banco Central de la República Dominicana,http://www.bancentral.gov.do/
+DOM,Rep. Dominicana,2018,1.17,1.17,dataset,Banco Central de la República Dominicana,http://www.bancentral.gov.do/
+DOM,Rep. Dominicana,2019,3.66,3.66,dataset,Banco Central de la República Dominicana,http://www.bancentral.gov.do/
+DOM,Rep. Dominicana,2020,5.55,5.55,dataset,Banco Central de la República Dominicana,http://www.bancentral.gov.do/
+DOM,Rep. Dominicana,2021,8.5,8.5,dataset,Banco Central de la República Dominicana,http://www.bancentral.gov.do/
+DOM,Rep. Dominicana,2022,7.83,7.83,dataset,Banco Central de la República Dominicana,http://www.bancentral.gov.do/
+DOM,Rep. Dominicana,2023,3.57,3.57,dataset,Banco Central de la República Dominicana,http://www.bancentral.gov.do/
+DOM,Rep. Dominicana,2024,3.35,3.35,dataset,Banco Central de la República Dominicana,http://www.bancentral.gov.do/
+DOM,Rep. Dominicana,2025,4.95,4.95,dataset,Banco Central de la República Dominicana,http://www.bancentral.gov.do/
+URY,Uruguay,2007,8.5,8.5,dataset,INE Uruguay,http://www.ine.gub.uy/
+URY,Uruguay,2008,9.19,9.19,dataset,INE Uruguay,http://www.ine.gub.uy/
+URY,Uruguay,2009,5.9,5.9,dataset,INE Uruguay,http://www.ine.gub.uy/
+URY,Uruguay,2010,6.93,6.93,dataset,INE Uruguay,http://www.ine.gub.uy/
+URY,Uruguay,2011,8.6,8.6,dataset,INE Uruguay,http://www.ine.gub.uy/
+URY,Uruguay,2012,7.48,7.48,dataset,INE Uruguay,http://www.ine.gub.uy/
+URY,Uruguay,2013,8.52,8.52,dataset,INE Uruguay,http://www.ine.gub.uy/
+URY,Uruguay,2014,8.26,8.26,dataset,INE Uruguay,http://www.ine.gub.uy/
+URY,Uruguay,2015,9.44,9.44,dataset,INE Uruguay,http://www.ine.gub.uy/
+URY,Uruguay,2016,8.1,8.1,dataset,INE Uruguay,http://www.ine.gub.uy/
+URY,Uruguay,2017,6.55,6.55,dataset,INE Uruguay,http://www.ine.gub.uy/
+URY,Uruguay,2018,7.96,7.96,dataset,INE Uruguay,http://www.ine.gub.uy/
+URY,Uruguay,2019,8.79,8.79,dataset,INE Uruguay,http://www.ine.gub.uy/
+URY,Uruguay,2020,9.41,9.41,dataset,INE Uruguay,http://www.ine.gub.uy/
+URY,Uruguay,2021,7.96,7.96,dataset,INE Uruguay,http://www.ine.gub.uy/
+URY,Uruguay,2022,8.29,8.29,dataset,INE Uruguay,http://www.ine.gub.uy/
+URY,Uruguay,2023,5.11,5.11,dataset,INE Uruguay,http://www.ine.gub.uy/
+URY,Uruguay,2024,5.49,5.49,dataset,INE Uruguay,http://www.ine.gub.uy/
+URY,Uruguay,2025,3.65,3.65,dataset,INE Uruguay,http://www.ine.gub.uy/
+VEN,Venezuela,2007,22.52,22.52,dataset,Banco Central de Venezuela · INE,http://www.bcv.org.ve/estadisticas/consumidor
+VEN,Venezuela,2008,30.9,30.9,dataset,Banco Central de Venezuela · INE,http://www.bcv.org.ve/estadisticas/consumidor
+VEN,Venezuela,2009,25.1,25.1,dataset,Banco Central de Venezuela · INE,http://www.bcv.org.ve/estadisticas/consumidor
+VEN,Venezuela,2010,27.2,27.2,dataset,Banco Central de Venezuela · INE,http://www.bcv.org.ve/estadisticas/consumidor
+VEN,Venezuela,2011,27.6,27.6,dataset,Banco Central de Venezuela · INE,http://www.bcv.org.ve/estadisticas/consumidor
+VEN,Venezuela,2012,20.1,20.1,dataset,Banco Central de Venezuela · INE,http://www.bcv.org.ve/estadisticas/consumidor
+VEN,Venezuela,2013,56.1,56.1,dataset,Banco Central de Venezuela · INE,http://www.bcv.org.ve/estadisticas/consumidor
+VEN,Venezuela,2014,68.5,68.5,dataset,Banco Central de Venezuela · INE,http://www.bcv.org.ve/estadisticas/consumidor
+VEN,Venezuela,2015,180.9,180.9,dataset,Banco Central de Venezuela · INE,http://www.bcv.org.ve/estadisticas/consumidor
+VEN,Venezuela,2016,274.4,274.4,dataset,Banco Central de Venezuela · INE,http://www.bcv.org.ve/estadisticas/consumidor
+VEN,Venezuela,2017,862.63,862.63,dataset,Banco Central de Venezuela · INE,http://www.bcv.org.ve/estadisticas/consumidor
+VEN,Venezuela,2018,130060.24,130060.24,dataset,Banco Central de Venezuela · INE,http://www.bcv.org.ve/estadisticas/consumidor
+VEN,Venezuela,2019,9585.5,9585.5,dataset,Banco Central de Venezuela · INE,http://www.bcv.org.ve/estadisticas/consumidor
+VEN,Venezuela,2020,2959.8,2959.8,dataset,Banco Central de Venezuela · INE,http://www.bcv.org.ve/estadisticas/consumidor
+VEN,Venezuela,2021,686.4,686.4,dataset,Banco Central de Venezuela · INE,http://www.bcv.org.ve/estadisticas/consumidor
+VEN,Venezuela,2022,234.08,234.08,dataset,Banco Central de Venezuela · INE,http://www.bcv.org.ve/estadisticas/consumidor
+VEN,Venezuela,2023,189.78,189.78,dataset,Banco Central de Venezuela · INE,http://www.bcv.org.ve/estadisticas/consumidor
+VEN,Venezuela,2024,48.0,48.0,dataset,Banco Central de Venezuela · INE,http://www.bcv.org.ve/estadisticas/consumidor
+VEN,Venezuela,2025,475.3,475.3,dataset,Banco Central de Venezuela · INE,http://www.bcv.org.ve/estadisticas/consumidor
