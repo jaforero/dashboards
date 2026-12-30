@@ -1,24 +1,21 @@
 #!/usr/bin/env python3
-"""Construye los datos de /inflacion-latam/.
+"""Pasa el dataset de Kaggle al formato que lee el navegador.
 
-Entradas (data/):
-  fuente_kaggle_v16.csv   las 338 filas del dataset publicado en Kaggle, sin tocar
-  correcciones.csv        cada celda que cambia, con su valor original, su fuente oficial y el motivo
-Salidas:
-  data/inflacion_latam.csv   serie que muestra el tablero, una fila por país y año
-  inflation-data.js          lo mismo, listo para el navegador (window.INFL)
+Entrada: data/Inflation.csv   el archivo publicado en Kaggle (versión 16), sin tocar. Es la única fuente de cifras.
+Salida:  inflation-data.js            window.INFL
 
-Regla: ningún valor cambia si no está en correcciones.csv, y el valor original declarado ahí debe
-coincidir con el del dataset; si no coincide, el script se detiene.
+Regla: ningún valor se corrige, se completa ni se mezcla con otra fuente. Si una cifra debe cambiar,
+cambia primero en el dataset. El script vuelve a leer lo que escribió y se detiene si algo difiere.
 Uso:  python3 inflacion-latam/tools/build_data.py
 """
-import csv, json, re, sys
+import csv, json, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
-D = HERE / "data"
+SRC = HERE / "data" / "Inflation.csv"
+ROWS = 338
 YEARS = list(range(2007, 2026))
-# iso3, nombre en el dataset, nombre en inglés, institución que se muestra y su página del IPC
+# iso3, nombre en el dataset, nombre en inglés, institución que cita el dataset y su página del IPC
 C = [
     ("ARG", "Argentina", "Argentina", "INDEC", "https://www.indec.gob.ar/"),
     ("BOL", "Bolivia", "Bolivia", "Banco Central de Bolivia", "https://www.bcb.gob.bo/?q=indicadores_inflacion"),
@@ -39,66 +36,30 @@ C = [
     ("URY", "Uruguay", "Uruguay", "INE Uruguay", "http://www.ine.gub.uy/"),
     ("VEN", "Venezuela", "Venezuela", "Banco Central de Venezuela · INE", "http://www.bcv.org.ve/estadisticas/consumidor"),
 ]
-TYPES = {"corregido", "unificado", "promedio", "retirado"}
-
-
-def num(s):
-    s = s.strip().rstrip("%")
-    return None if s == "" else float(s)
 
 
 def main():
     iso = {n: i for i, n, *_ in C}
     raw = {}
-    for r in csv.DictReader(open(D / "fuente_kaggle_v16.csv", encoding="utf-8")):
-        k = (iso[r["Pais"].strip()], int(r["Año"]))
+    for r in csv.DictReader(open(SRC, encoding="utf-8-sig", newline="")):
+        k = (iso[r["País"].strip()], int(r["Año"]))
         if k in raw:
             sys.exit(f"fila repetida: {k}")
-        raw[k] = num(r["Inflacion Anual"])
-    if len(raw) != 338:
-        sys.exit(f"se esperaban 338 filas y hay {len(raw)}")
+        raw[k] = float(r["Inflación Anual"].strip().rstrip("%"))
+    if len(raw) != ROWS:
+        sys.exit(f"se esperaban {ROWS} filas y hay {len(raw)}")
 
-    fix = {}
-    for r in csv.DictReader(open(D / "correcciones.csv", encoding="utf-8")):
-        k = (r["iso3"], int(r["anio"]))
-        if r["tipo"] not in TYPES or not r["url"].startswith("http"):
-            sys.exit(f"corrección incompleta: {k}")
-        if num(r["valor_dataset"]) != raw[k]:
-            sys.exit(f"{k}: el original declarado ({r['valor_dataset']}) no es el del dataset ({raw[k]})")
-        if (r["tipo"] == "retirado") != (r["valor_publicado"] == ""):
-            sys.exit(f"{k}: solo las celdas retiradas van sin valor")
-        fix[k] = r
+    js = {"years": YEARS, "countries": [{"iso": i, "es": n, "en": en, "inst": inst, "url": url, "v": [raw.get((i, y)) for y in YEARS]}
+                                        for i, n, en, inst, url in C]}
+    out = HERE / "inflation-data.js"
+    out.write_text("/* Generado por tools/build_data.py desde data/Inflation.csv. No editar a mano. */\n"
+                   "window.INFL=" + json.dumps(js, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
 
-    out, series, flags = [], {}, {}
-    for i, n, en, inst, url in C:
-        series[i], flags[i] = [], []
-        for y in YEARS:
-            k = (i, y)
-            f = fix.get(k)
-            v = raw.get(k) if f is None else num(f["valor_publicado"])
-            st = "vacio" if k not in raw else (f["tipo"] if f else "dataset")
-            series[i].append(v)
-            flags[i].append({"dataset": 0, "corregido": 1, "unificado": 2, "promedio": 3, "retirado": 4, "vacio": 5}[st])
-            out.append([i, n, y, "" if v is None else v, "" if raw.get(k) is None else raw[k], st,
-                        f["institucion"] if f else inst, f["url"] if f else url])
-    with open(D / "inflacion_latam.csv", "w", newline="", encoding="utf-8") as fh:
-        w = csv.writer(fh, lineterminator="\n")
-        w.writerow(["iso3", "pais", "anio", "inflacion_dic_dic_pct", "valor_dataset_kaggle_pct", "estado", "institucion", "url"])
-        w.writerows(out)
-
-    js = {
-        "years": YEARS,
-        "countries": [{"iso": i, "es": n, "en": en, "inst": inst, "url": url, "v": series[i], "f": flags[i]} for i, n, en, inst, url in C],
-        "fixes": [{"iso": r["iso3"], "y": int(r["anio"]), "a": num(r["valor_dataset"]), "b": num(r["valor_publicado"]), "t": r["tipo"],
-                   "inst": r["institucion"], "url": r["url"], "es": r["nota_es"], "en": r["nota_en"]} for r in fix.values()],
-    }
-    (HERE / "inflation-data.js").write_text(
-        "/* Generado por tools/build_data.py. No editar a mano: cambia data/correcciones.csv y vuelve a correr el script. */\n"
-        "window.INFL=" + json.dumps(js, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
-    t = {}
-    for r in fix.values():
-        t[r["tipo"]] = t.get(r["tipo"], 0) + 1
-    print(f"{len(out)} celdas · {len(raw)} del dataset · {t}")
+    back = json.loads(out.read_text(encoding="utf-8").split("window.INFL=", 1)[1].rstrip().rstrip(";"))
+    got = {(c["iso"], y): v for c in back["countries"] for y, v in zip(back["years"], c["v"]) if v is not None}
+    if got != raw:
+        sys.exit("la salida no es idéntica al dataset")
+    print(f"{len(got)} valores, idénticos al dataset")
 
 
 if __name__ == "__main__":

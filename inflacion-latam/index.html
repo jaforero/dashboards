@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Inflación en América Latina 2007–2025 · cifras oficiales · Javier Forero</title>
-<meta name="description" content="Inflación anual de 18 países de América Latina, 2007–2025, con cifras de institutos de estadística y bancos centrales. Mapa, ranking, historia por país y cada cuánto revisar un precio fijo. Cada cifra corregida muestra su valor original y su fuente.">
+<meta name="description" content="Inflación anual de 18 países de América Latina, 2007–2025, con cifras de institutos de estadística y bancos centrales. Mapa, ranking, historia por país y cada cuánto revisar un precio fijo.">
 <meta name="author" content="Javier Forero">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://dashboards.javierforero.co/inflacion-latam/">
@@ -22,7 +22,7 @@
 <meta property="og:image" content="https://dashboards.javierforero.co/inflacion-latam/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Inflación anual en América Latina a diciembre de 2025: 14 de 18 países por debajo de 5 %; Venezuela, Argentina y Bolivia por encima de 20 %.">
+<meta property="og:image:alt" content="Inflación anual en América Latina al cierre de 2025: 14 de 18 países por debajo de 5 %; Venezuela, Argentina y Bolivia por encima de 20 %.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Inflación en América Latina 2007–2025 · cifras oficiales">
 <meta name="twitter:description" content="En 2025, 14 de 18 países cerraron por debajo de 5 %. ¿En cuáles hay que revisar los precios, y cada cuánto?">
@@ -49,10 +49,10 @@
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Dataset","name":"Inflación anual en América Latina 2007–2025",
- "description":"Variación anual del índice de precios al consumidor a diciembre en 18 países de América Latina, con cifras de institutos de estadística y bancos centrales y registro público de correcciones.",
+ "description":"Inflación anual (índice de precios al consumidor) de 18 países de América Latina, con cifras de institutos de estadística y bancos centrales.",
  "url":"https://dashboards.javierforero.co/inflacion-latam/","creator":{"@type":"Person","name":"Javier Forero","url":"https://javierforero.co"},
  "isBasedOn":"https://www.kaggle.com/datasets/jaforero/inflation-ipc-in-latam","license":"https://creativecommons.org/licenses/by-sa/4.0/","temporalCoverage":"2007/2025","inLanguage":["es","en"],
- "distribution":{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://dashboards.javierforero.co/inflacion-latam/data/inflacion_latam.csv"}}
+ "distribution":{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://dashboards.javierforero.co/inflacion-latam/data/Inflation.csv"}}
 </script>
 <style>
   @font-face{font-family:'Igra Sans';
@@ -190,8 +190,6 @@
   .heat tbody th button:hover{text-decoration:underline}
   .heat td.h{height:30px;text-align:center;vertical-align:middle;border-radius:4px;font-variant-numeric:tabular-nums;white-space:nowrap;position:relative;min-width:42px}
   .heat td.h.big{font-size:.68rem}
-  .heat td.h.fx::after{content:"";position:absolute;top:3px;right:3px;width:5px;height:5px;border-radius:50%;background:currentColor}
-  .heat td.h.av::after{content:"";position:absolute;top:3px;right:3px;width:5px;height:5px;border-radius:50%;border:1px solid currentColor}
   .heat td.h.nd{background:var(--none);color:var(--text-muted)}
   .heat td.m{text-align:right;padding:0 6px;vertical-align:middle;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:.8rem}
   .finds{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
@@ -262,7 +260,7 @@
   <header class="header">
     <span class="eyebrow" data-i18n>Inflación en América Latina, 2007–2025. Por Javier Forero, estadístico con alma de narrador</span>
     <h1 data-i18n>¿En qué países de América Latina la inflación te obliga a revisar tus precios?</h1>
-    <p class="deck" data-i18n>Inflación anual a diciembre de 18 países, con cifras de institutos de estadística y bancos centrales. Donde el dato publicado tenía un error, verás el valor corregido, el original y la fuente.</p>
+    <p class="deck" data-i18n>Inflación anual de 18 países con las cifras oficiales de cada instituto de estadística o banco central, reunidas año por año en un solo dataset público.</p>
   </header>
 
   <nav class="tabs" id="tabs" role="tablist" aria-label="Análisis disponibles">
@@ -308,11 +306,11 @@
   <div class="panel" id="p-historia" role="tabpanel" aria-labelledby="t-historia" tabindex="0" hidden>
     <section class="card" aria-labelledby="h-heat">
       <h2 id="h-heat" data-i18n>Diecinueve años en una mirada: dos olas compartidas y tres historias propias</h2>
-      <p class="sub" data-i18n>Cada celda es la inflación a diciembre, en porcentaje. Las olas son las columnas de 2008 y 2021–2022; las filas de Venezuela, Argentina y Bolivia van por su cuenta. Elige un país para ver su historia.</p>
+      <p class="sub" data-i18n>Cada celda es la inflación anual, en porcentaje. Las olas son las columnas de 2008 y 2021–2022; las filas de Venezuela, Argentina y Bolivia van por su cuenta. Elige un país para ver su historia.</p>
       <div class="controls"><label class="field"><span data-i18n>Ordenar por</span><select id="heatSort"></select></label></div>
       <div class="tablewrap" tabindex="0" role="region" aria-labelledby="h-heat"><table class="heat" id="heat"></table></div>
       <div class="legend" id="heatLegend"></div>
-      <div class="actions"><a class="btn" href="data/inflacion_latam.csv" download data-dl="inflacion_latam.csv" data-i18n>Descargar la serie en CSV</a></div>
+      <div class="actions"><a class="btn" href="data/Inflation.csv" download data-dl="Inflation.csv" data-i18n>Descargar los datos en CSV</a></div>
     </section>
     <section class="card" aria-labelledby="h-finds">
       <h2 id="h-finds" data-i18n>Lo que un solo año no muestra</h2>
@@ -354,12 +352,12 @@
     </section>
     <section class="card" aria-labelledby="h-calc">
       <h2 id="h-calc" data-i18n>¿Cuánto debería valer hoy un precio que fijaste hace años?</h2>
-      <p class="sub" data-i18n>Actualiza un valor en moneda local con la inflación oficial acumulada entre dos diciembres.</p>
+      <p class="sub" data-i18n>Actualiza un valor en moneda local con la inflación acumulada entre el cierre de dos años.</p>
       <div class="calc">
         <label class="field"><span data-i18n>Valor</span><input type="number" id="cAmt" min="0" step="any" value="100" inputmode="decimal"></label>
         <label class="field"><span data-i18n>País</span><select id="cIso"></select></label>
-        <label class="field"><span data-i18n>Desde diciembre de</span><select id="cFrom"></select></label>
-        <label class="field"><span data-i18n>Hasta diciembre de</span><select id="cTo"></select></label>
+        <label class="field"><span data-i18n>Desde el cierre de</span><select id="cFrom"></select></label>
+        <label class="field"><span data-i18n>Hasta el cierre de</span><select id="cTo"></select></label>
       </div>
       <p class="answer" id="cOut" aria-live="polite"></p>
       <p class="note" id="cNote"></p>
@@ -367,29 +365,20 @@
   </div>
 
   <div class="panel" id="p-fuentes" role="tabpanel" aria-labelledby="t-fuentes" tabindex="0" hidden>
-    <section class="card" aria-labelledby="h-fix">
-      <h2 id="h-fix"></h2>
-      <p class="sub" id="fixLead"></p>
-      <div class="tablewrap" tabindex="0" role="region" aria-labelledby="h-fix"><table id="fixTable"></table></div>
-      <div class="actions"><a class="btn" href="data/correcciones.csv" download data-dl="correcciones.csv" data-i18n>Descargar correcciones</a><a class="btn" href="data/fuente_kaggle_v16.csv" download data-dl="fuente_kaggle_v16.csv" data-i18n>Descargar el dataset original</a></div>
-    </section>
     <section class="card" aria-labelledby="h-src">
       <h2 id="h-src" data-i18n>De dónde sale cada país</h2>
-      <p class="sub" data-i18n>Institución citada en el dataset y su página del índice de precios. El CSV trae la institución y el enlace de cada celda.</p>
+      <p class="sub" data-i18n>Institución oficial que cita el dataset y su página del índice de precios. El CSV trae la institución y el enlace de cada cifra.</p>
       <div class="tablewrap" tabindex="0" role="region" aria-labelledby="h-src"><table id="srcTable"></table></div>
+      <div class="actions"><a class="btn" href="data/Inflation.csv" download data-dl="Inflation.csv" data-i18n>Descargar los datos en CSV</a></div>
     </section>
     <section class="card method" aria-labelledby="h-met">
       <h2 id="h-met" data-i18n>Cómo leer estas cifras</h2>
-      <h3 data-i18n>Qué se mide</h3>
-      <p data-i18n>La variación del índice de precios al consumidor de diciembre contra diciembre del año anterior. No es el promedio del año, que puede dar otra cifra e incluso otro signo.</p>
-      <h3 data-i18n>Cómo se revisó</h3>
-      <p data-i18n>Comparé 336 de las 338 celdas del dataset con la serie de fin de período del FMI, solo para detectar diferencias (el FMI tampoco publica Argentina 2015 y 2016). Donde había una, busqué la publicación de la institución nacional y esa decidió. El FMI nunca reemplaza una cifra.</p>
+      <h3 data-i18n>Una sola fuente</h3>
+      <p data-i18n>Todas las cifras salen del dataset de Javier Forero en Kaggle: 338 valores tomados de la institución oficial de cada país. El tablero los muestra sin modificarlos y no los mezcla con otras fuentes. Las medianas, los acumulados y los meses se calculan a partir de ellos.</p>
       <h3 data-i18n>Límites que conviene saber</h3>
       <ul>
-        <li data-i18n>Argentina: las cifras oficiales de 2007 a 2015 fueron cuestionadas en su momento. El INDEC suspendió el índice al declararse la emergencia estadística, así que 2015 y 2016 quedan vacíos.</li>
-        <li data-i18n>Panamá: 2014, 2017 y 2019 son promedios anuales, porque no encontré la variación oficial a diciembre.</li>
-        <li data-i18n>Perú: es el índice de Lima Metropolitana, el que publica el banco central como referencia.</li>
-        <li data-i18n>Nicaragua y República Dominicana: el dataset empieza en 2009.</li>
+        <li data-i18n>Nicaragua y República Dominicana empiezan en 2009.</li>
+        <li data-i18n>En Nicaragua y Panamá, el último dato anual disponible puede corresponder a noviembre.</li>
         <li data-i18n>Cada país tiene su canasta y su cobertura. La comparación sirve para ver orden y dirección, no diferencias de décimas.</li>
       </ul>
       <h3 data-i18n>Licencia</h3>
@@ -406,13 +395,13 @@
     </section>
   </div>
 
-  <noscript><section class="card"><p>Este tablero necesita JavaScript. Los datos están en <a href="data/inflacion_latam.csv">data/inflacion_latam.csv</a>.</p></section></noscript>
+  <noscript><section class="card"><p>Este tablero necesita JavaScript. Los datos están en <a href="data/Inflation.csv">data/Inflation.csv</a>.</p></section></noscript>
   <footer class="jf-footer">Javier Forero <i>·</i> <a href="https://javierforero.co">javierforero.co</a></footer>
 </main>
 <div class="tip" id="tip" aria-hidden="true"></div>
-<script src="inflation-data.js?v=1"></script>
-<script src="latam-map.js?v=1"></script>
-<script src="i18n-en.js?v=1"></script>
-<script src="app.js?v=1"></script>
+<script src="inflation-data.js?v=2"></script>
+<script src="latam-map.js?v=2"></script>
+<script src="i18n-en.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

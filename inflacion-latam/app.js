@@ -1,5 +1,5 @@
 /* /inflacion-latam/ · Lógica de la página. Sin dependencias: los gráficos son SVG y tablas propias.
-   Regla de la pieza: ninguna cifra está escrita aquí; todo sale de inflation-data.js, que genera tools/build_data.py. */
+   Regla de la pieza: ninguna cifra está escrita aquí; todo sale de inflation-data.js, que genera tools/build_data.py desde el dataset de Kaggle, sin cambiar valores. */
 "use strict";
 const $=id=>document.getElementById(id);
 const TR=window.TR_EN||{};
@@ -13,9 +13,7 @@ const track_=(n,p)=>{if(typeof track==='function')track(n,p);};
 
 const D=window.INFL,Y=D.years,Y0=Y[0],Y1=Y[Y.length-1],BY={};
 D.countries.forEach(c=>{BY[c.iso]=c;});
-const FIX={};D.fixes.forEach(f=>{FIX[f.iso+f.y]=f;});
 const val=(i,y)=>{const v=BY[i].v[y-Y0];return v===undefined?null:v;};
-const flag=(i,y)=>BY[i].f[y-Y0];
 const nm=i=>LANG==='en'?BY[i].en:BY[i].es;
 const LIMIT=5;   // umbral de lectura de toda la pieza: 5 % anual
 
@@ -94,12 +92,9 @@ function showTip(html,x,y){const t=$('tip');t.innerHTML=html;t.style.display='bl
   t.style.left=Math.max(8,Math.min(innerWidth-r.width-8,x+14))+'px';t.style.top=(y-r.height-12<8?y+16:y-r.height-12)+'px';}
 const hideTip=()=>{$('tip').style.display='none';};
 function cellTip(i,y){
-  const v=val(i,y),f=FIX[i+y],d=delta(i,y);
-  let h=`<b>${esc(nm(i))}, ${y}</b><br>${v==null?esc(T('Sin dato')):p2(v)}`;
+  const v=val(i,y),d=delta(i,y);
+  let h=`<b>${esc(nm(i))}, ${y}</b><br>${v==null?esc(T('Sin dato'))+'<br>'+esc(T('El dataset empieza en 2009.')):p2(v)}`;
   if(d!=null)h+=`<br>${esc(F('{d} frente a {y}',{d:pp(d),y:y-1}))}`;
-  if(f&&f.t!=='promedio')h+=`<br>${esc(F('El dataset decía {a}.',{a:p2(f.a)}))} ${esc(f[LANG])}.`;
-  else if(f)h+=`<br>${esc(f[LANG])}.`;
-  else if(v==null)h+=`<br>${esc(T('El dataset empieza en 2009.'))}`;
   return h;
 }
 
@@ -198,12 +193,12 @@ function renderRegion(){
 function renderHeat(){
   const by={level:(a,b)=>val(b,Y1)-val(a,Y1),median:(a,b)=>ownMed(b)-ownMed(a),name:(a,b)=>nm(a).localeCompare(nm(b),LOC())}[S.sort];
   const iso=D.countries.map(c=>c.iso).sort(by);
-  const cell=(i,y)=>{const v=val(i,y),f=flag(i,y);if(v==null)return `<td class="h nd" data-i="${i}" data-y="${y}">—</td>`;
-    const k=band(v),big=Math.abs(v)>=1000;return `<td class="h${big?' big':''}${f===1||f===2?' fx':f===3?' av':''}" data-i="${i}" data-y="${y}" style="background:var(--b${k});color:var(--i${k})">${big?num(v,0,0):num(v,1,1)}</td>`;};
+  const cell=(i,y)=>{const v=val(i,y);if(v==null)return `<td class="h nd" data-i="${i}" data-y="${y}">—</td>`;
+    const k=band(v),big=Math.abs(v)>=1000;return `<td class="h${big?' big':''}" data-i="${i}" data-y="${y}" style="background:var(--b${k});color:var(--i${k})">${big?num(v,0,0):num(v,1,1)}</td>`;};
   $('heat').innerHTML=`<thead><tr><th scope="col"><span class="sr-only">${esc(T('País'))}</span></th>${Y.map(y=>`<th scope="col">${y}</th>`).join('')}<th scope="col" class="n">${esc(T('Mediana'))}</th></tr></thead><tbody>`+
     iso.map(i=>`<tr><th scope="row"><button type="button" data-i="${i}">${esc(nm(i))}</button></th>${Y.map(y=>cell(i,y)).join('')}<td class="m">${p1(ownMed(i))}</td></tr>`).join('')+'</tbody>';
   const hw=$('heat').parentElement;hw.scrollLeft=hw.scrollWidth;   // en móvil se abre en los años recientes; el nombre del país queda fijo
-  $('heatLegend').innerHTML=bandLegend()+`<span class="lg"><svg width="8" height="8" aria-hidden="true"><circle cx="4" cy="4" r="3" fill="var(--text)"></circle></svg>${esc(T('Valor corregido frente al dataset'))}</span><span class="lg"><svg width="8" height="8" aria-hidden="true"><circle cx="4" cy="4" r="3" fill="none" stroke="var(--text)"></circle></svg>${esc(T('Promedio anual'))}</span>`;
+  $('heatLegend').innerHTML=bandLegend();
 }
 function renderFinds(){
   const upN=y=>D.countries.filter(c=>delta(c.iso,y)>0),n23=upN(2023).map(c=>nm(c.iso));
@@ -211,7 +206,7 @@ function renderFinds(){
   const cs=D.countries.map(c=>[c.iso,cum(c.iso,2019,Y1)]).filter(x=>x[1]!=null),med=quant(cs.map(x=>x[1]),.5),mn=cs.slice().sort((a,b)=>a[1]-b[1])[0];
   const items=[[F('La ola de 2021 y 2022 subió y bajó casi al mismo tiempo',{}),F('En 2021 aceleraron {a} de {n} países y en 2022, {b}. En 2023 el giro fue casi unánime: solo {c} siguió acelerando.',{a:upN(2021).length,b:upN(2022).length,n:reg(2021).n,c:list(n23)}),null],
     [T('Años de calma no protegen: Bolivia'),F('Cerró {r} años seguidos por debajo de {l}. Pasó de {a} en 2023 a {b} en 2024 y {c} en 2025, su máximo de la serie.',{r:run,l:lim(),a:p1(val('BOL',2023)),b:p1(val('BOL',2024)),c:p1(val('BOL',2025))}),'BOL'],
-    [T('Que baje la inflación no baja los precios'),F('Entre diciembre de 2019 y diciembre de 2025, lo que costaba 100 pasó a costar {m} en el país mediano. En {p}, el que menos subió, {q}; en Colombia, {c}.',{m:num(med*100,0,0),p:nm(mn[0]),q:num(mn[1]*100,0,0),c:num(cum('COL',2019,Y1)*100,0,0)}),'COL']];
+    [T('Que baje la inflación no baja los precios'),F('Entre el cierre de 2019 y el de 2025, lo que costaba 100 pasó a costar {m} en el país mediano. En {p}, el que menos subió, {q}; en Colombia, {c}.',{m:num(med*100,0,0),p:nm(mn[0]),q:num(mn[1]*100,0,0),c:num(cum('COL',2019,Y1)*100,0,0)}),'COL']];
   $('finds').innerHTML=items.map(x=>`<div class="find"><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p>${x[2]?`<button type="button" class="btn" data-go="${x[2]}">${esc(F('Ver {c}',{c:nm(x[2])}))}</button>`:''}</div>`).join('');
 }
 
@@ -225,13 +220,13 @@ function renderCountry(){
   $('paisKpis').innerHTML=[[T('Inflación 2025'),p2(v),F('{d} frente a {y}',{d:pp(d),y:Y1-1})],
     [T('Frente a la mediana regional'),pp(v-r.med),F('Mediana de 2025: {m}',{m:p1(r.med)})],
     [T('Su mediana en la serie'),p1(ownMed(i)),F('Puesto {a} de {b}, de mayor a menor',{a:rk,b:D.countries.length})],
-    [T('Lo que costaba 100 en dic. de 2019'),num(c*100,c<100?1:0,c<100?1:0),T('en diciembre de 2025')]]
+    [T('Lo que costaba 100 al cierre de 2019'),num(c*100,c<100?1:0,c<100?1:0),T('al cierre de 2025')]]
     .map(k=>`<div class="kpi"><span class="k">${esc(k[0])}</span><b>${esc(k[1])}</b><span class="s">${esc(k[2])}</span></div>`).join('');
   const el=$('paisChart'),w=boxW(el),small=w<560,h=small?300:380,m={t:16,r:small?14:118,b:28,l:small?58:70};
   const all=[i,j].filter(Boolean).flatMap(k=>BY[k].v).filter(x=>x!=null).concat(REG.map(q=>q.q3)),hi0=Math.max(...all),lo0=Math.min(...all),log=hi0>60;
   const hi=log?hi0*1.25:Math.ceil(hi0/2+.2)*2,lo=lo0<0?(log?-2:Math.floor(lo0/2)*2):0,sc=scaleY(lo,hi,log,h,m),X=y=>m.l+(y-Y0)/(Y1-Y0)*(w-m.l-m.r);
   const line=(k,col,dash)=>`<path d="${path(Y.map(y=>val(k,y)==null?null:[X(y),sc.at(val(k,y))]))}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"${dash?' stroke-dasharray="7 5"':''}></path>`+
-    Y.map(y=>{const q=val(k,y);if(q==null)return '';const f=flag(k,y);return `<circle cx="${X(y)}" cy="${sc.at(q)}" r="${small?3:4}" fill="${f===3?'var(--surface)':col}" stroke="${f===3?col:'var(--surface)'}" stroke-width="${f===3?2:1.5}"></circle>`;}).join('');
+    Y.map(y=>{const q=val(k,y);if(q==null)return '';return `<circle cx="${X(y)}" cy="${sc.at(q)}" r="${small?3:4}" fill="${col}" stroke="var(--surface)" stroke-width="1.5"></circle>`;}).join('');
   const ends=spread([{t:nm(i),y:sc.at(val(i,Y1)),b:1}].concat(j?[{t:nm(j),y:sc.at(val(j,Y1)),b:1}]:[],[{t:T('Mediana regional'),y:sc.at(r.med)}]),15);
   $('paisLegend').innerHTML=`<span class="lg"><span class="sw line" style="border-color:var(--s1)"></span>${esc(nm(i))}</span>`+(j?`<span class="lg"><span class="sw line" style="border-top-style:dashed;border-color:var(--s2)"></span>${esc(nm(j))}</span>`:'')+`<span class="lg"><span class="sw line" style="border-color:var(--reg)"></span>${esc(T('Mediana regional'))}</span><span class="lg"><span class="sw" style="background:var(--iqr)"></span>${esc(T('Mitad central'))}</span>`;
   el.innerHTML=`<svg viewBox="0 0 ${w} ${h}" height="${h}" role="img" aria-label="${esc(F('Inflación anual de {c} de {a} a {b} frente a la mediana regional. Los valores están en la tabla de abajo.',{c:nm(i)+(j?' / '+nm(j):''),a:Y0,b:Y1}))}">${frame(w,h,m,sc,X)}
@@ -242,8 +237,6 @@ function renderCountry(){
   hoverYears(el,w,h,m,X,y=>cellTip(i,y)+(j?`<br><b>${esc(nm(j))}</b>: ${p2(val(j,y))}`:'')+`<br>${esc(T('Mediana regional'))}: ${p1(reg(y).med)}`);
   const no=[i,j].filter(Boolean),notes=[];
   if(log)notes.push(T('Escala logarítmica: comprime los valores muy altos para que el resto se pueda leer.'));
-  if(no.includes('ARG'))notes.push(T('Argentina no tiene dato oficial a diciembre de 2015 ni de 2016.'));
-  if(no.includes('PAN'))notes.push(T('Los puntos huecos de Panamá (2014, 2017 y 2019) son promedios anuales.'));
   if(no.includes('NIC')||no.includes('DOM'))notes.push(T('El dataset de este país empieza en 2009.'));
   $('paisNote').textContent=notes.join(' ');
   $('paisTable').innerHTML=`<thead><tr><th>${esc(T('Año'))}</th><th class="n">${esc(nm(i))}</th>${j?`<th class="n">${esc(nm(j))}</th>`:''}<th class="n">${esc(T('Mediana regional'))}</th></tr></thead><tbody>`+Y.slice().reverse().map(y=>`<tr><td>${y}</td><td class="n">${p2(val(i,y))}</td>${j?`<td class="n">${p2(val(j,y))}</td>`:''}<td class="n">${p1(reg(y).med)}</td></tr>`).join('')+'</tbody>';
@@ -319,26 +312,19 @@ function renderCalc(){
   if(c.to<=c.from){out.textContent=T('El año final debe ser posterior al inicial.');nt.textContent='';return;}
   if(!(c.amt>0)){out.textContent=T('Escribe un valor mayor que cero.');nt.textContent='';return;}
   const x=cum(c.iso,c.from,c.to);
-  if(x==null){out.textContent=F('No se puede calcular: {c} tiene años sin dato oficial en ese período.',{c:nm(c.iso)});nt.textContent=c.iso==='ARG'?T('Argentina no tiene dato oficial a diciembre de 2015 ni de 2016.'):T('El dataset de este país empieza en 2009.');return;}
+  if(x==null){out.textContent=F('No se puede calcular: {c} tiene años sin dato en ese período.',{c:nm(c.iso)});nt.textContent=T('El dataset de este país empieza en 2009.');return;}
   const r=c.amt*x,loss=1-1/x,dg=r<1000?2:0;
-  out.innerHTML=F(x>=1?'Para comprar en diciembre de {b} lo que compraban {m} en diciembre de {a} hacen falta {r}. Un precio que no se movió perdió {l} de su valor.':'Para comprar en diciembre de {b} lo que compraban {m} en diciembre de {a} bastan {r}. Un precio que no se movió ganó {l} de valor.',
+  out.innerHTML=F(x>=1?'Para comprar al cierre de {b} lo que compraban {m} al cierre de {a} hacen falta {r}. Un precio que no se movió perdió {l} de su valor.':'Para comprar al cierre de {b} lo que compraban {m} al cierre de {a} bastan {r}. Un precio que no se movió ganó {l} de valor.',
     {a:c.from,b:c.to,m:num(c.amt,0,2),r:`<b>${num(r,dg,dg)}</b>`,l:`<b>${loss>.9995?esc(F('más de {p}',{p:p1(99.9)})):p1(Math.abs(loss)*100)}</b>`});
   n.push(F('Inflación acumulada: {p}. En moneda local.',{p:p1((x-1)*100)}));
   if(c.iso==='VEN'){const q=[2008,2018,2021].filter(y=>y>c.from&&y<=c.to);if(q.length)n.push(F('No descuenta los ceros que se le quitaron al bolívar en {l}.',{l:list(q.map(String))}));}
-  if(c.iso==='PAN'&&[2014,2017,2019].some(y=>y>c.from&&y<=c.to))n.push(T('Incluye años de Panamá con promedio anual, así que es una aproximación.'));
   nt.textContent=n.join(' ');
 }
 
 /* ---------- Fuentes ---------- */
 function renderSources(){
-  const ch=D.fixes.filter(f=>f.t==='corregido'||f.t==='unificado'),rt=D.fixes.filter(f=>f.t==='retirado'),av=D.fixes.filter(f=>f.t==='promedio');
-  $('h-fix').textContent=F('Qué cambia frente al dataset: {n} valores corregidos y {r} retirados, de 338',{n:ch.length,r:rt.length});
-  $('fixLead').textContent=F('Todo lo demás es el dataset tal como está en Kaggle. El error más grande: México repetía los valores de Panamá de 2007 a 2010. Otros {a} valores se conservan, pero son promedios anuales.',{a:av.length});
-  const lab={corregido:'Corregido',unificado:'Misma medida para toda la serie',promedio:'Se conserva',retirado:'Retirado'};
-  $('fixTable').innerHTML=`<thead><tr><th>${esc(T('País'))}</th><th>${esc(T('Año'))}</th><th class="n">${esc(T('Dataset'))}</th><th class="n">${esc(T('Aquí'))}</th><th>${esc(T('Qué pasó'))}</th><th>${esc(T('Fuente'))}</th></tr></thead><tbody>`+
-    D.fixes.slice().sort((a,b)=>nm(a.iso).localeCompare(nm(b.iso),LOC())||a.y-b.y).map(f=>`<tr><td>${esc(nm(f.iso))}</td><td>${f.y}</td><td class="n">${p2(f.a)}</td><td class="n"><b>${f.b==null?esc(T('Sin dato')):p2(f.b)}</b></td><td><span class="tag">${esc(T(lab[f.t]))}.</span> ${esc(f[LANG])}.</td><td><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(LANG==='en'?f.inst.replace('(vía ','(via ').replace(' del IBGE',' by IBGE').replace('IPC del','CPI by'):f.inst)}</a></td></tr>`).join('')+'</tbody>';
-  $('srcTable').innerHTML=`<thead><tr><th>${esc(T('País'))}</th><th>${esc(T('Institución'))}</th><th class="n">${esc(T('Años con dato'))}</th><th class="n">${esc(T('Corregidos'))}</th></tr></thead><tbody>`+
-    D.countries.map(c=>c.iso).sort((a,b)=>nm(a).localeCompare(nm(b),LOC())).map(i=>`<tr><td>${esc(nm(i))}</td><td><a href="${esc(BY[i].url)}" target="_blank" rel="noopener">${esc(BY[i].inst)}</a></td><td class="n">${BY[i].v.filter(v=>v!=null).length}</td><td class="n">${BY[i].f.filter(f=>f===1||f===2).length}</td></tr>`).join('')+'</tbody>';
+  $('srcTable').innerHTML=`<thead><tr><th>${esc(T('País'))}</th><th>${esc(T('Institución'))}</th><th class="n">${esc(T('Años con dato'))}</th></tr></thead><tbody>`+
+    D.countries.map(c=>c.iso).sort((a,b)=>nm(a).localeCompare(nm(b),LOC())).map(i=>`<tr><td>${esc(nm(i))}</td><td><a href="${esc(BY[i].url)}" target="_blank" rel="noopener">${esc(BY[i].inst)}</a></td><td class="n">${BY[i].v.filter(v=>v!=null).length}</td></tr>`).join('')+'</tbody>';
 }
 
 /* ---------- Selectores y eventos ---------- */
