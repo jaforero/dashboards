@@ -5,9 +5,13 @@
     python3 actualizar.py --anio 2027        otro año, sin tocar config.json
     python3 actualizar.py --retro 2025       compara las fuentes con el CSV; nunca escribe en él
     python3 actualizar.py --estado           dice si hay algo que hacer, sin consultar fuentes
+    python3 actualizar.py --aprobar          pasa el archivo temporal, ya verificado y con los 18 países, a Inflation.csv
 
     --salida CARPETA   registro de la ejecución, resumen y copia de los documentos leídos
     --sin-kaggle       parte de la copia local
+
+Los registros nuevos se acumulan en Inflation_temporal.csv, que es el archivo completo (histórico más lo validado del
+año) para revisar. Inflation.csv no cambia hasta que se aprueba.
 
 Un país sin publicación queda pendiente y se vuelve a consultar en la siguiente ejecución. Un registro ya validado
 no se vuelve a consultar ni se cambia. Cuando están los 18, no se consulta ninguna fuente.
@@ -16,12 +20,19 @@ import argparse, datetime, io, json, os, sys, zipfile
 from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import dataset
 
 AQUI = Path(__file__).resolve().parent
-CSV, EVIDENCIAS, CONFIG = AQUI / "Inflation.csv", AQUI / "evidencias", AQUI / "config.json"
+CSV, TEMPORAL = AQUI / "Inflation.csv", AQUI / "Inflation_temporal.csv"
+EVIDENCIAS, CONFIG = AQUI / "evidencias", AQUI / "config.json"
 VALIDADO, PENDIENTE, ERROR = "validado", "pendiente", "error"
+
+
+def vigente():
+    """El archivo en curso: el temporal si hay uno por aprobar; si no, Inflation.csv."""
+    return (TEMPORAL if TEMPORAL.exists() else CSV).read_bytes()
 
 
 def descargar_kaggle(nombre):
@@ -115,14 +126,40 @@ def salida_github(**valores):
             f.writelines(f"{k}={v}\n" for k, v in valores.items())
 
 
-def estado(anio, hoy):
-    """(hay algo que hacer, por qué)."""
-    n = len(dataset.valores(CSV.read_bytes(), anio))
+def estado(anio, hoy, primera=None):
+    """(hay algo que hacer, por qué). `primera` aplaza la primera consulta; nunca la adelanta al cierre del año."""
+    n = len(dataset.valores(vigente(), anio))
     if n == len(dataset.PAISES):
-        return False, f"{anio} está completo: 18 de 18 países. El monitoreo terminó; para el siguiente año, cambia «anio» en config.json."
-    if hoy <= datetime.date(anio, 12, 31):
-        return False, f"El año {anio} no ha cerrado: la consulta empieza el 1 de enero de {anio + 1}."
+        return False, (f"{anio}: 18 de 18 países en {TEMPORAL.name}. Falta verificarlo y aprobarlo." if TEMPORAL.exists() else
+                       f"{anio} está completo y aprobado. Para el siguiente año, cambia «anio» en config.json.")
+    inicio = max(datetime.date(anio + 1, 1, 1), primera or datetime.date.min)
+    if hoy < inicio:
+        return False, f"{anio}: {n} de 18 países validados. La consulta empieza el {inicio.isoformat()}."
     return True, f"{anio}: {n} de 18 países validados."
+
+
+def aprobar(anio):
+    """Pasa el temporal a Inflation.csv. Exige los 18 países: Inflation.csv nunca queda a medias."""
+    if not TEMPORAL.exists():
+        sys.exit("no hay archivo temporal por aprobar")
+    crudo = TEMPORAL.read_bytes()
+    faltan = [p for p in dataset.PAISES if p not in dataset.valores(crudo, anio)]
+    if faltan:
+        sys.exit(f"no se aprueba: faltan {len(faltan)} países de {anio}: {', '.join(faltan)}")
+    CSV.write_bytes(crudo)
+    TEMPORAL.unlink()
+    print(f"{CSV.name} quedó completo con {anio} y listo para Kaggle.")
+
+
+def ya_validados(crudo, anio, consultados):
+    """Filas del resumen para los países que esta ejecución no consultó, con su evidencia."""
+    filas = []
+    for pais, valor in dataset.valores(crudo, anio).items():
+        if pais not in consultados:
+            ruta = EVIDENCIAS / str(anio) / f"{pais}.json"
+            e = json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists() else {}
+            filas.append((pais, VALIDADO, valor, e.get("cita") if e.get("valor") == valor else "tomado de Kaggle"))
+    return filas
 
 
 def retro(anio, carpeta):
@@ -142,8 +179,8 @@ def retro(anio, carpeta):
 
 
 def actualizar(anio, hoy, carpeta=None, kaggle=None):
-    """Una pasada. Solo escribe si hay registros nuevos o si Kaggle publicó otra versión."""
-    antes, notas = CSV.read_bytes(), []
+    """Una pasada. Solo escribe el temporal, y solo si hay registros nuevos o si Kaggle publicó otra versión."""
+    antes, notas = vigente(), []
     dataset.leer(antes)
     crudo = antes
     if kaggle:
@@ -157,10 +194,10 @@ def actualizar(anio, hoy, carpeta=None, kaggle=None):
         ruta.parent.mkdir(parents=True, exist_ok=True)
         ruta.write_text(json.dumps(r, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if despues != antes:
-        CSV.write_bytes(despues)
+        TEMPORAL.write_bytes(despues)
     n = len(dataset.valores(despues, anio))
     avisar = hay_que_avisar(anio, hoy, res)
-    filas = [(r["pais"], r["estado"], r.get("valor", ""), r.get("cita") or r.get("detalle", "")) for r in res]
+    filas = ya_validados(despues, anio, faltan) + [(r["pais"], r["estado"], r.get("valor", ""), r.get("cita") or r.get("detalle", "")) for r in res]
     guardar_salida(carpeta, {"anio": anio, "fecha": hoy.isoformat(), "validados": n, "notas": notas, "resultados": res},
                    resumen(f"Inflación {anio}: {n} de 18 países", filas, notas + ([f"Nuevos: {', '.join(r['pais'] for r in nuevos)}"] if nuevos else ["Sin registros nuevos"])))
     salida_github(cambio=str(despues != antes).lower(), completos=n, avisar=str(avisar).lower(), nuevos=", ".join(r["pais"] for r in nuevos))
@@ -173,13 +210,16 @@ def main():
     p.add_argument("--anio", type=int, default=cfg["anio"])
     p.add_argument("--retro", type=int, metavar="AÑO")
     p.add_argument("--estado", action="store_true")
+    p.add_argument("--aprobar", action="store_true")
     p.add_argument("--salida", type=Path)
     p.add_argument("--sin-kaggle", action="store_true")
     a = p.parse_args()
     if a.retro:
         sys.exit(1 if retro(a.retro, a.salida) else 0)
-    hoy = datetime.datetime.now(datetime.timezone.utc).date()
-    seguir, motivo = estado(a.anio, hoy)
+    if a.aprobar:
+        return aprobar(a.anio)
+    hoy = datetime.datetime.now(ZoneInfo("America/Bogota")).date()   # el cron corre cerca de la medianoche UTC
+    seguir, motivo = estado(a.anio, hoy, datetime.date.fromisoformat(cfg["primera_consulta"]))
     print(motivo)
     salida_github(seguir=str(seguir).lower())
     if seguir and not a.estado:

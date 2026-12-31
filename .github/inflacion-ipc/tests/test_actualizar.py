@@ -28,13 +28,14 @@ def explota(anio, c):
 def mundo(tmp_path, monkeypatch):
     """Copia de trabajo aislada; `llamadas` anota qué países se consultaron."""
     monkeypatch.setattr(actualizar, "CSV", tmp_path / "Inflation.csv")
+    monkeypatch.setattr(actualizar, "TEMPORAL", tmp_path / "Inflation_temporal.csv")
     monkeypatch.setattr(actualizar, "EVIDENCIAS", tmp_path / "evidencias")
     monkeypatch.delenv("GITHUB_OUTPUT", raising=False)
     monkeypatch.delenv("GITHUB_STEP_SUMMARY", raising=False)
     (tmp_path / "Inflation.csv").write_bytes(BASE)
 
     class Mundo:
-        csv, evidencias, llamadas = tmp_path / "Inflation.csv", tmp_path / "evidencias", []
+        csv, temporal, evidencias, llamadas = tmp_path / "Inflation.csv", tmp_path / "Inflation_temporal.csv", tmp_path / "evidencias", []
 
         def fuentes(self, **paises):
             self.llamadas.clear()
@@ -49,7 +50,7 @@ def mundo(tmp_path, monkeypatch):
             return {str(p.relative_to(tmp_path)): (p.read_bytes(), p.stat().st_mtime_ns) for p in tmp_path.rglob("*") if p.is_file()}
 
         def valores(self):
-            return dataset.valores(self.csv.read_bytes(), 2026)
+            return dataset.valores(self.temporal.read_bytes(), 2026)
     return Mundo()
 
 
@@ -69,7 +70,8 @@ def test_incorpora_de_forma_progresiva_y_conserva_lo_validado(mundo):
     actualizar.actualizar(2026, ENERO)
     assert mundo.valores() == {"Costa Rica": "-1.50%", "Perú": "0.00%", "Chile": "3.46%"}
     assert "Perú" not in mundo.llamadas and len(mundo.llamadas) == 16
-    crudo = mundo.csv.read_bytes()
+    assert mundo.csv.read_bytes() == BASE                      # Inflation.csv no cambia hasta que se aprueba
+    crudo = mundo.temporal.read_bytes()
     encabezado = BASE.index(b"\r\n") + 2
     assert crudo.startswith(BASE[:encabezado]) and crudo.endswith(BASE[encabezado:])
     assert len(dataset.leer(crudo)) == 1 + 342 + 3
@@ -99,16 +101,19 @@ def test_evidencia_fuera_del_csv(mundo):
     actualizar.actualizar(2026, ENERO)
     e = json.loads((mundo.evidencias / "2026/Honduras.json").read_text(encoding="utf-8"))
     assert (e["valor"], e["cita"], e["link"]) == ("4.98%", "prueba", "https://www.bch.hn/2026.pdf")
-    fila = next(f for _, f in dataset.leer(mundo.csv.read_bytes())[1:] if f[:2] == ["Honduras", "2026"])
+    fila = next(f for _, f in dataset.leer(mundo.temporal.read_bytes())[1:] if f[:2] == ["Honduras", "2026"])
     assert fila[2] == "https://www.bch.hn/2026.pdf" and len(fila) == 5
 
 
-def test_con_los_18_termina_el_monitoreo(mundo, monkeypatch):
-    mundo.fuentes(**{p.replace(" ", "_").replace(".", ""): publicado("1") for p in dataset.PAISES})
+TODOS = {p.replace(" ", "_").replace(".", ""): publicado("1") for p in dataset.PAISES}
+
+
+def test_con_los_18_termina_el_monitoreo_y_espera_la_aprobacion(mundo, monkeypatch, capsys):
+    mundo.fuentes(**TODOS)
     assert actualizar.estado(2026, ENERO)[0]
     actualizar.actualizar(2026, ENERO)
-    assert len(mundo.valores()) == 18
-    assert not actualizar.estado(2026, ENERO)[0]
+    assert len(mundo.valores()) == 18 and mundo.csv.read_bytes() == BASE
+    assert actualizar.estado(2026, ENERO) == (False, "2026: 18 de 18 países en Inflation_temporal.csv. Falta verificarlo y aprobarlo.")
     mundo.llamadas.clear()
     monkeypatch.setattr(sys, "argv", ["actualizar.py", "--anio", "2026"])
     monkeypatch.setattr(actualizar, "descargar_kaggle", lambda n: pytest.fail("no debía consultar Kaggle"))
@@ -116,9 +121,43 @@ def test_con_los_18_termina_el_monitoreo(mundo, monkeypatch):
     assert mundo.llamadas == []
 
 
+def test_aprobar_pasa_el_temporal_a_inflation_csv(mundo):
+    mundo.fuentes(**TODOS)
+    actualizar.actualizar(2026, ENERO)
+    revisado = mundo.temporal.read_bytes()
+    actualizar.aprobar(2026)
+    assert mundo.csv.read_bytes() == revisado and not mundo.temporal.exists()
+    assert actualizar.estado(2026, ENERO)[0] is False
+
+
+def test_no_se_aprueba_un_archivo_incompleto_ni_inexistente(mundo):
+    with pytest.raises(SystemExit, match="no hay archivo temporal"):
+        actualizar.aprobar(2026)
+    mundo.fuentes(**TODOS | {"Venezuela": pendiente})
+    actualizar.actualizar(2026, ENERO)
+    with pytest.raises(SystemExit, match="faltan 1 países de 2026: Venezuela"):
+        actualizar.aprobar(2026)
+    assert mundo.csv.read_bytes() == BASE and mundo.temporal.exists()
+
+
+def test_el_resumen_muestra_tambien_lo_validado_antes(mundo, capsys):
+    mundo.fuentes(Chile=publicado("3.5"))
+    actualizar.actualizar(2026, ENERO)
+    capsys.readouterr()
+    mundo.fuentes()
+    actualizar.actualizar(2026, ENERO)
+    t = capsys.readouterr().out
+    assert "| Chile | validado | 3.50% | prueba |" in t and t.count("| pendiente |") == 17
+
+
 @pytest.mark.parametrize("hoy,seguir", [("2026-12-31", False), ("2027-01-01", True), ("2027-12-31", True)])
 def test_no_empieza_antes_del_1_de_enero(mundo, hoy, seguir):
     assert actualizar.estado(2026, datetime.date.fromisoformat(hoy))[0] is seguir
+
+
+@pytest.mark.parametrize("anio,hoy,seguir", [(2026, "2027-01-03", False), (2026, "2027-01-04", True), (2027, "2027-06-01", False)])
+def test_la_primera_consulta_se_puede_aplazar_pero_no_adelantar(mundo, anio, hoy, seguir):
+    assert actualizar.estado(anio, datetime.date.fromisoformat(hoy), datetime.date(2027, 1, 4))[0] is seguir
 
 
 def test_retrospectiva_reporta_y_no_corrige(mundo, tmp_path, capsys):

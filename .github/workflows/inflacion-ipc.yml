@@ -1,8 +1,9 @@
 # Inflación LatAm · actualización anual de Inflation.csv
 #
-# Desde el 1 de enero del año siguiente consulta cada día a las autoridades estadísticas de los 18 países y agrega a
-# .github/inflacion-ipc/Inflation.csv la inflación de diciembre contra diciembre a medida que se publica. Al completar
-# los 18 deja de consultar. No publica en Kaggle ni toca los tableros.
+# Desde la fecha de config.json (4 de enero de 2027) consulta cada día a las autoridades estadísticas de los 18 países y
+# agrega a .github/inflacion-ipc/Inflation_temporal.csv la inflación de diciembre contra diciembre a medida que se
+# publica. Al completar los 18 deja de consultar y espera la revisión: el modo «aprobar» pasa el temporal a
+# Inflation.csv. No publica en Kaggle ni toca los tableros.
 # Detalle, fuentes y uso local: .github/inflacion-ipc/README.md
 #
 # Un push al proceso corre las pruebas y la comparación retrospectiva con diciembre de 2025, sin escribir nada.
@@ -17,7 +18,7 @@ on:
       modo:
         description: Qué hacer
         type: choice
-        options: [actualizar, retrospectiva]
+        options: [actualizar, aprobar, retrospectiva]
         default: actualizar
       anio:
         description: Año (vacío = el de config.json; en retrospectiva, 2025)
@@ -69,7 +70,7 @@ jobs:
         if: steps.estado.outputs.seguir == 'true'
         run: |
           "$RUNNER_TEMP/venv/bin/python" actualizar.py ${ANIO:+--anio "$ANIO"} --salida "$RUNNER_TEMP/salida"
-          cp Inflation.csv "$RUNNER_TEMP/salida/"
+          cp Inflation*.csv "$RUNNER_TEMP/salida/"
 
       - name: Guardar los registros nuevos
         if: steps.consulta.outputs.cambio == 'true'
@@ -79,12 +80,12 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add Inflation.csv evidencias
+          git add Inflation_temporal.csv evidencias
           git commit -m "data(inflacion-latam): ${NUEVOS:-cambios de Kaggle} · $COMPLETOS de 18 países"
           git pull --rebase
           git push
 
-      - name: Guardar el CSV, el registro y los documentos leídos
+      - name: Guardar los CSV, el registro y los documentos leídos
         if: always() && steps.estado.outputs.seguir == 'true'
         uses: actions/upload-artifact@v6
         with:
@@ -98,6 +99,28 @@ jobs:
         run: |
           echo "::error::Hay fuentes con error o países pendientes desde febrero. El resumen de la ejecución dice cuáles."
           exit 1
+
+  aprobar:
+    if: github.event_name == 'workflow_dispatch' && inputs.modo == 'aprobar'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Pasar el temporal verificado a Inflation.csv
+        run: python3 actualizar.py --aprobar ${ANIO:+--anio "$ANIO"}
+
+      - name: Guardar Inflation.csv
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add Inflation.csv Inflation_temporal.csv
+          git commit -m "data(inflacion-latam): Inflation.csv completo y aprobado"
+          git pull --rebase
+          git push
 
   verificar:
     if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.modo == 'retrospectiva')
