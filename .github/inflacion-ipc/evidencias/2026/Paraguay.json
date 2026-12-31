@@ -1,0 +1,22 @@
+{
+  "pais": "Paraguay",
+  "anio": 2026,
+  "estado": "validado",
+  "consultado": "2026-12-31T14:58:28+00:00",
+  "valor": "2.90%",
+  "cita": "IPC, serie empalmada, base diciembre 2017 · DIC 2026: índice 142.9, mensual 0.4, acumulado 2.9, interanual 2.9 · DIC 2025: índice 138.9, interanual 3.1",
+  "link": null,
+  "controles": {
+    "la acumulada enero-diciembre": "2.9000",
+    "el cociente de índices 142.9/138.9": "2.8798"
+  },
+  "origen": "Validación manual del responsable del dataset, que abrió el Excel oficial. El proceso no leyó el archivo (el portal responde HTTP 403 a clientes automáticos), por eso no hay SHA-256.",
+  "documentos": [
+    {
+      "documento": "https://www.bcp.gov.py/web/institucional/indice-precios-al-consumidor-ipc"
+    },
+    {
+      "documento": "https://www.bcp.gov.py/documents/20117/2966659/IPC_desde_1950_Empalmada_a_4_agrupaciones_Web+BCP+PE.xlsx/adb00e9c-3127-94a9-12d1-d0c4cf426073?t=1798649865084"
+    }
+  ]
+}

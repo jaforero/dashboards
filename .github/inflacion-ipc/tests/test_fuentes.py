@@ -168,11 +168,20 @@ def panama(caso):
             "a4.xlsx": xlsx(h=serie(caso, "República de Panamá", CSV["Panamá"], lambda i, ac, an: [i, 0.1, an, ac]))}
 
 
+def excel_bcp(caso):
+    """Filas y encabezados del Excel del BCP; las cifras de DIC 2025 y DIC 2024 son las publicadas."""
+    f = [[None]] * 8 + [["ÍNDICE DE PRECIOS AL CONSUMIDOR"], ["ÁREA METROPOLITANA DE ASUNCIÓN"], ["SERIE EMPALMADA"], ["Año Base diciembre 2017=100"],
+         ["AÑO/MES", "ALIMENTOS", "VIVIENDA", "VESTIDO", "GASTOS", "INDICE", "VARIACIONES"],
+         [None, None, None, None, "VARIOS", "GENERAL", "MENSUAL", "ACUMULADO", "INTERANUAL"], [None],
+         [A - 1, 1, 1, 1, 1, 133.0], [None], ["SEPT", 1, 1, 1, 1, 134.0, 0.1, 3.0, 4.0], ["DIC", 1, 1, 1, 1, 134.7, 0.2, 3.8, 3.8], [None],
+         [A, 1, 1, 1, 1, 138.0], [None], ["NOV", 156.3, 123.9, 120.7, 134.3, 139.3, 0.2, 3.4, 4.1]]
+    if caso != NOVIEMBRE:
+        f.append(["DIC", 155.6, 123.9, 120.8, 133.9, 138.9, -0.3, 3.1, 5.1 if caso == MAL else 3.1])
+    return xlsx(IPC=f)
+
+
 def paraguay(caso):
-    if caso == NOVIEMBRE:
-        return {}
-    cifra = "sin cambios" if caso == MAL else "3,1%"
-    return {"informe-de-inflaci": f"<p>Banco Central del Paraguay. Informe de diciembre de {A}. Con este resultado, la inflación del año {A} asciende al {cifra}, inferior al 3,8% de 2024.</p>"}
+    return {"indice-precios-al-consumidor-ipc$": "<a href='/documents/1/IPC_desde_1950_Empalmada_Web+BCP+PE.xlsx/adb0?t=1'>Serie</a>", "IPC_desde_1950": excel_bcp(caso)}
 
 
 def peru(caso):
@@ -230,7 +239,7 @@ def test_una_cifra_que_se_contradice_se_rechaza(pais):
         fuentes.FUENTES[pais][0](A, Falso(DOCUMENTOS[pais](MAL))).comprobar()
 
 
-DIRECTOS = ["Brasil", "Chile", "Colombia", "Costa Rica", "Honduras", "Paraguay", "Uruguay"]   # piden primero un documento que puede no existir
+DIRECTOS = ["Brasil", "Chile", "Colombia", "Costa Rica", "Honduras", "Uruguay"]   # piden primero un documento que puede no existir
 
 
 @pytest.mark.parametrize("pais", [p for p in DOCUMENTOS if p not in DIRECTOS])
@@ -239,22 +248,26 @@ def test_una_pagina_irreconocible_es_error_y_no_pendiente(pais):
         fuentes.FUENTES[pais][0](A, Falso({"": "<html><body>En mantenimiento</body></html>"}))
 
 
-@pytest.mark.parametrize("frase,valor", [("la inflación del año 2025 asciende al 3,1%", "3.10%"), ("la inflación del año 2025 asciende a -0,4 %", "-0.40%")])
-def test_paraguay_con_pdf_aportado_a_mano(tmp_path, frase, valor):
+def test_paraguay_con_el_excel_aportado_a_mano(tmp_path):
     (tmp_path / "2025").mkdir()
-    (tmp_path / "2025/Paraguay.pdf").write_text(f"Banco Central del Paraguay. Diciembre 2025. {frase}", encoding="utf-8")
+    (tmp_path / "2025/Paraguay.xlsx").write_bytes(excel_bcp(OK))
     c = Falso({})
-    assert dataset.formato(fuentes.paraguay(A, c).valor) == valor and "aportado a mano" in c.documentos[0]
+    d = fuentes.paraguay(A, c).comprobar()
+    assert dataset.formato(d.valor) == "3.10%" and len(d.controles) == 2 and "aportado a mano" in c.documentos[0]
 
 
-@pytest.mark.parametrize("texto", [
-    "Banco Central del Paraguay. Diciembre 2025. La inflación del mes fue de 0,3%",                                   # mensual
-    "Banco Central del Paraguay. Noviembre 2025. La inflación acumulada en el año asciende a 2,9%",                   # parcial
-    "Banco Central del Paraguay. Diciembre 2025. La proyección de la inflación del año 2026 asciende al 3,5%",        # proyección
-    "Diario. Diciembre 2025. la inflación del año 2025 asciende al 3,1%"])                                            # no es del BCP
-def test_paraguay_rechaza_lo_que_no_es_la_inflacion_anual(texto):
+def test_paraguay_con_un_excel_de_otra_cosa_o_atrasado(tmp_path):
+    (tmp_path / "2025").mkdir()
+    (tmp_path / "2025/Paraguay.xlsx").write_bytes(xlsx(h=[["Tasas de interés"], ["DIC", 1, 2, 3]]))
     with pytest.raises(ErrorFuente):
-        fuentes.informe_bcp(texto, A)
+        fuentes.paraguay(A, Falso({}))
+    (tmp_path / "2025/Paraguay.xlsx").write_bytes(excel_bcp(NOVIEMBRE))
+    assert fuentes.paraguay(A, Falso({})) is None
+
+
+@pytest.mark.parametrize("s,n", [("Diciembre", 12), ("DIC", 12), ("SEPT", 9), ("Setiembre", 9), ("ene.", 1), ("Indice", None), ("Marca", None), ("", None)])
+def test_meses(s, n):
+    assert fuentes.mes(s) == n
 
 
 @pytest.mark.parametrize("x,v", [("1.234,5", "1234.5"), ("-1,23", "-1.23"), ("−0,4 %", "-0.4"), (0.0, "0.0"), ("0", "0"), ("N.d.", None), ("-", None), ("", None), (None, None)])
