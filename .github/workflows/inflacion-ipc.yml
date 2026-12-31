@@ -1,0 +1,126 @@
+# Inflación LatAm · actualización anual de Inflation.csv
+#
+# Desde el 1 de enero del año siguiente consulta cada día a las autoridades estadísticas de los 18 países y agrega a
+# .github/inflacion-ipc/Inflation.csv la inflación de diciembre contra diciembre a medida que se publica. Al completar
+# los 18 deja de consultar. No publica en Kaggle ni toca los tableros.
+# Detalle, fuentes y uso local: .github/inflacion-ipc/README.md
+#
+# Un push al proceso corre las pruebas y la comparación retrospectiva con diciembre de 2025, sin escribir nada.
+
+name: Inflación LatAm · Inflation.csv
+
+on:
+  schedule:
+    - cron: "37 23 * * *"   # todos los días, 18:37 en Bogotá
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: Qué hacer
+        type: choice
+        options: [actualizar, retrospectiva]
+        default: actualizar
+      anio:
+        description: Año (vacío = el de config.json; en retrospectiva, 2025)
+        type: string
+  push:
+    paths:
+      - ".github/inflacion-ipc/**"
+      - ".github/workflows/inflacion-ipc.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: inflacion-ipc-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: .github/inflacion-ipc
+
+env:
+  ANIO: ${{ inputs.anio }}
+
+jobs:
+  actualizar:
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.modo == 'actualizar')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Ver si queda algo por hacer
+        id: estado
+        run: python3 actualizar.py --estado ${ANIO:+--anio "$ANIO"}
+
+      - name: Instalar dependencias
+        if: steps.estado.outputs.seguir == 'true'
+        run: python3 -m venv "$RUNNER_TEMP/venv" && "$RUNNER_TEMP/venv/bin/pip" install -q -r requirements.txt
+
+      - name: Pruebas
+        if: steps.estado.outputs.seguir == 'true'
+        run: '"$RUNNER_TEMP/venv/bin/python" -m pytest -q -p no:cacheprovider tests'
+
+      - name: Consultar las fuentes pendientes
+        id: consulta
+        if: steps.estado.outputs.seguir == 'true'
+        run: |
+          "$RUNNER_TEMP/venv/bin/python" actualizar.py ${ANIO:+--anio "$ANIO"} --salida "$RUNNER_TEMP/salida"
+          cp Inflation.csv "$RUNNER_TEMP/salida/"
+
+      - name: Guardar los registros nuevos
+        if: steps.consulta.outputs.cambio == 'true'
+        env:
+          NUEVOS: ${{ steps.consulta.outputs.nuevos }}
+          COMPLETOS: ${{ steps.consulta.outputs.completos }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add Inflation.csv evidencias
+          git commit -m "data(inflacion-latam): ${NUEVOS:-cambios de Kaggle} · $COMPLETOS de 18 países"
+          git pull --rebase
+          git push
+
+      - name: Guardar el CSV, el registro y los documentos leídos
+        if: always() && steps.estado.outputs.seguir == 'true'
+        uses: actions/upload-artifact@v6
+        with:
+          name: inflacion-ipc
+          path: ${{ runner.temp }}/salida
+          if-no-files-found: ignore
+          retention-days: ${{ steps.consulta.outputs.nuevos && 90 || 7 }}
+
+      - name: Avisar por correo, los lunes, si hay fuentes que revisar
+        if: steps.consulta.outputs.avisar == 'true'
+        run: |
+          echo "::error::Hay fuentes con error o países pendientes desde febrero. El resumen de la ejecución dice cuáles."
+          exit 1
+
+  verificar:
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.modo == 'retrospectiva')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Instalar dependencias
+        run: python3 -m venv "$RUNNER_TEMP/venv" && "$RUNNER_TEMP/venv/bin/pip" install -q -r requirements.txt
+
+      - name: Pruebas
+        run: '"$RUNNER_TEMP/venv/bin/python" -m pytest -q -p no:cacheprovider tests'
+
+      - name: Comparar con los registros históricos
+        run: '"$RUNNER_TEMP/venv/bin/python" actualizar.py --retro "${ANIO:-2025}" --salida "$RUNNER_TEMP/salida"'
+
+      - name: Guardar el registro y los documentos leídos
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: inflacion-ipc-retrospectiva
+          path: ${{ runner.temp }}/salida
+          if-no-files-found: ignore
+          retention-days: 30
