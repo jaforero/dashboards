@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pasa el dataset de Kaggle al formato que lee el navegador.
 
-Entrada: data/Inflation.csv   el archivo publicado en Kaggle (versión 17), sin tocar. Es la única fuente de cifras.
+Entrada: data/Inflation.csv   el archivo publicado en Kaggle (versión 18), sin tocar. Es la única fuente de cifras.
 Salida:  inflation-data.js            window.INFL
 
 Regla: ningún valor se corrige, se completa ni se mezcla con otra fuente. Si una cifra debe cambiar,
@@ -13,7 +13,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
 SRC = HERE / "data" / "Inflation.csv"
-ROWS = 338
+ROWS = 342   # 18 países por 19 años; una celda vacía es un año sin cifra oficial
 YEARS = list(range(2007, 2026))
 # iso3, nombre en el dataset, nombre en inglés, institución que cita el dataset y su página del IPC
 C = [
@@ -31,7 +31,7 @@ C = [
     ("NIC", "Nicaragua", "Nicaragua", "Banco Central de Nicaragua · INIDE", "https://www.inide.gob.ni/home/ipc"),
     ("PAN", "Panamá", "Panama", "INEC Panamá", "https://www.inec.gob.pa/avance/Default2.aspx?ID_CATEGORIA=2&ID_CIFRAS=10&ID_IDIOMA=1"),
     ("PRY", "Paraguay", "Paraguay", "Banco Central del Paraguay", "https://www.bcp.gov.py/web/institucional/indice-precios-al-consumidor-ipc"),
-    ("PER", "Perú", "Peru", "Banco Central de Reserva del Perú · INEI", "https://www.inei.gob.pe/"),
+    ("PER", "Perú", "Peru", "INEI", "https://www.inei.gob.pe/estadisticas/indice-tematico/price-indexes/"),
     ("DOM", "Rep. Dominicana", "Dominican Rep.", "Banco Central de la República Dominicana", "http://www.bancentral.gov.do/"),
     ("URY", "Uruguay", "Uruguay", "INE Uruguay", "http://www.ine.gub.uy/"),
     ("VEN", "Venezuela", "Venezuela", "Banco Central de Venezuela · INE", "http://www.bcv.org.ve/estadisticas/consumidor"),
@@ -45,7 +45,8 @@ def main():
         k = (iso[r["País"].strip()], int(r["Año"]))
         if k in raw:
             sys.exit(f"fila repetida: {k}")
-        raw[k] = float(r["Inflación Anual"].strip().rstrip("%"))
+        v = (r["Inflación Anual"] or "").strip().rstrip("%")
+        raw[k] = float(v) if v else None
     if len(raw) != ROWS:
         sys.exit(f"se esperaban {ROWS} filas y hay {len(raw)}")
 
@@ -56,10 +57,10 @@ def main():
                    "window.INFL=" + json.dumps(js, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
 
     back = json.loads(out.read_text(encoding="utf-8").split("window.INFL=", 1)[1].rstrip().rstrip(";"))
-    got = {(c["iso"], y): v for c in back["countries"] for y, v in zip(back["years"], c["v"]) if v is not None}
+    got = {(c["iso"], y): v for c in back["countries"] for y, v in zip(back["years"], c["v"])}
     if got != raw:
         sys.exit("la salida no es idéntica al dataset")
-    print(f"{len(got)} valores, idénticos al dataset")
+    print(f"{sum(v is not None for v in got.values())} valores y {sum(v is None for v in got.values())} vacíos, idénticos al dataset")
 
 
 if __name__ == "__main__":

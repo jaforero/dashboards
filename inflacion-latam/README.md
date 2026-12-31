@@ -15,7 +15,7 @@ La pregunta que responde: **¿en qué países de América Latina la inflación t
 | `#fuentes` | De dónde sale cada país y qué límites tiene la comparación |
 
 ## Datos
-**Única fuente:** el dataset de Javier Forero en Kaggle, [*19 Years of Inflation (IPC) in Latino America*](https://www.kaggle.com/datasets/jaforero/inflation-ipc-in-latam), versión 17. Son 338 filas tomadas de la institución oficial de cada país, con institución y enlace por fila, y licencia CC BY-SA 4.0.
+**Única fuente:** el dataset de Javier Forero en Kaggle, [*19 Years of Inflation (IPC) in Latino America*](https://www.kaggle.com/datasets/jaforero/inflation-ipc-in-latam), versión 18. Son 342 filas (18 países por 19 años; Argentina 2015 y 2016 van vacías porque no hay variación anual oficial) tomadas de la institución oficial de cada país, con institución y enlace por fila, y licencia CC BY-SA 4.0.
 
 El tablero muestra esos valores **sin modificarlos** y no los completa ni los mezcla con otras fuentes. Si una cifra debe cambiar, cambia primero en el dataset. `tools/build_data.py` comprueba que la salida sea idéntica al CSV y se detiene si algo difiere.
 
@@ -27,7 +27,7 @@ El tablero muestra esos valores **sin modificarlos** y no los completa ni los me
 | `inflation-data.js` | Datos para el navegador. **Se genera**, no se edita |
 | `i18n-en.js` | Diccionario ES→EN (el español es la clave) |
 | `latam-map.js` | Geometría de [Natural Earth](https://www.naturalearthdata.com/) (dominio público), la misma de `/poblacion-latam/` |
-| `data/Inflation.csv` | El archivo de Kaggle, idéntico byte a byte (SHA-256 `0b1f6550…1f89ce`) |
+| `data/Inflation.csv` | El archivo de Kaggle, idéntico byte a byte (SHA-256 `60989ece…f00170`) |
 | `tools/build_data.py` | Convierte el CSV en `inflation-data.js` y comprueba que sean idénticos |
 
 ## Cómo se actualiza

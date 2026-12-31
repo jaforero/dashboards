@@ -93,7 +93,7 @@ function showTip(html,x,y){const t=$('tip');t.innerHTML=html;t.style.display='bl
 const hideTip=()=>{$('tip').style.display='none';};
 function cellTip(i,y){
   const v=val(i,y),d=delta(i,y);
-  let h=`<b>${esc(nm(i))}, ${y}</b><br>${v==null?esc(T('Sin dato'))+'<br>'+esc(T('El dataset empieza en 2009.')):p2(v)}`;
+  let h=`<b>${esc(nm(i))}, ${y}</b><br>${v==null?esc(T('Sin dato'))+'<br>'+esc(T('El INDEC no tiene variación anual oficial de 2015 ni de 2016.')):p2(v)}`;
   if(d!=null)h+=`<br>${esc(F('{d} frente a {y}',{d:pp(d),y:y-1}))}`;
   return h;
 }
@@ -237,7 +237,8 @@ function renderCountry(){
   hoverYears(el,w,h,m,X,y=>cellTip(i,y)+(j?`<br><b>${esc(nm(j))}</b>: ${p2(val(j,y))}`:'')+`<br>${esc(T('Mediana regional'))}: ${p1(reg(y).med)}`);
   const no=[i,j].filter(Boolean),notes=[];
   if(log)notes.push(T('Escala logarítmica: comprime los valores muy altos para que el resto se pueda leer.'));
-  if(no.includes('NIC')||no.includes('DOM'))notes.push(T('El dataset de este país empieza en 2009.'));
+  if(no.includes('ARG'))notes.push(T('El INDEC no tiene variación anual oficial de 2015 ni de 2016.'));
+  if(no.includes('PER'))notes.push(T('2010 y 2011 son de Lima Metropolitana: el INEI suspendió el índice nacional esos años.'));
   $('paisNote').textContent=notes.join(' ');
   $('paisTable').innerHTML=`<thead><tr><th>${esc(T('Año'))}</th><th class="n">${esc(nm(i))}</th>${j?`<th class="n">${esc(nm(j))}</th>`:''}<th class="n">${esc(T('Mediana regional'))}</th></tr></thead><tbody>`+Y.slice().reverse().map(y=>`<tr><td>${y}</td><td class="n">${p2(val(i,y))}</td>${j?`<td class="n">${p2(val(j,y))}</td>`:''}<td class="n">${p1(reg(y).med)}</td></tr>`).join('')+'</tbody>';
 }
@@ -312,7 +313,7 @@ function renderCalc(){
   if(c.to<=c.from){out.textContent=T('El año final debe ser posterior al inicial.');nt.textContent='';return;}
   if(!(c.amt>0)){out.textContent=T('Escribe un valor mayor que cero.');nt.textContent='';return;}
   const x=cum(c.iso,c.from,c.to);
-  if(x==null){out.textContent=F('No se puede calcular: {c} tiene años sin dato en ese período.',{c:nm(c.iso)});nt.textContent=T('El dataset de este país empieza en 2009.');return;}
+  if(x==null){out.textContent=F('No se puede calcular: {c} tiene años sin dato en ese período.',{c:nm(c.iso)});nt.textContent=T('El INDEC no tiene variación anual oficial de 2015 ni de 2016.');return;}
   const r=c.amt*x,loss=1-1/x,dg=r<1000?2:0;
   out.innerHTML=F(x>=1?'Para comprar al cierre de {b} lo que compraban {m} al cierre de {a} hacen falta {r}. Un precio que no se movió perdió {l} de su valor.':'Para comprar al cierre de {b} lo que compraban {m} al cierre de {a} bastan {r}. Un precio que no se movió ganó {l} de valor.',
     {a:c.from,b:c.to,m:num(c.amt,0,2),r:`<b>${num(r,dg,dg)}</b>`,l:`<b>${loss>.9995?esc(F('más de {p}',{p:p1(99.9)})):p1(Math.abs(loss)*100)}</b>`});
