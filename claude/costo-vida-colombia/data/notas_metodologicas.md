@@ -1,6 +1,6 @@
 # Notas metodológicas — Dataset comparativo de costo de vida por ciudad, Colombia
 
-**Fecha de corte:** 18 de septiembre de 2026 (v4 — serie anual 2021-2025 y mejoras del mapa)
+**Fecha de corte:** 30 de diciembre de 2026 (v5 — IPC por ciudad actualizado con `tools/actualizar_ipc.py`)
 **Unidad de análisis:** municipio (llave: `codigo_divipola`)
 **Uso previsto:** mapa de símbolos georreferenciados. Color = índice de costo; tamaño = población.
 **Audiencia:** público general con alfabetización de datos.
@@ -17,7 +17,7 @@ directamente y se procesaron con `scripts/03_rellenar_desde_anexos.py`.
 | Campo | Estado v2 | Origen |
 |---|---|---|
 | `poblacion` (23 filas) | **Completo** | `PPED-AreaMun-2018-2042_VP.xlsx`, hoja `PobMunicipalxÁrea` |
-| `var_mensual` (792 celdas) | **Completo** | `anex-IPC-CiudadesMensuales-ago2026.xlsx`, hoja `VarCiudades` |
+| `var_mensual` (792 celdas) | **Completo** | `anex-IPC-CiudadesMensuales-nov2026.xlsx`, hoja `VarMensuales` |
 | `var_anual` (792 celdas) | **Completo, derivado** | Encadenado de 12 variaciones mensuales; validado (ver §4) |
 | `ipc_indice_base2018` (792 celdas) | **Completo, derivado** | Encadenado desde dic-2018 = 100; **no publicado por ciudad** (ver §4) |
 | Índice ponderado y cobertura | **Calculado** | Ver §7 |
@@ -37,10 +37,10 @@ Detalle completo y citable en `fuentes_inventario.csv`. Resumen:
 | **Deflactor Espacial de Precios — DEP** (DANE) | 23 + resto urbano + rural | ENPH **2016-2017** | Sí, es un índice espacial de precios | **Contraste / validación** |
 | Índice de Costo de Vida Comparativo (Banrep) | Principales ciudades | **2005** | Sí en su momento | Descartada: 21 años |
 | ENPH (DANE) | 32 ciudades + 6 municipios | 2016-2017 | **No** — mide gasto, no precios | Descartada para nivel |
-| IPVN (DANE) | Áreas urbanas y metropolitanas | II trim 2026 | **No** — número índice | Descartada para nivel |
+| IPVN (DANE) | Áreas urbanas y metropolitanas | III trim 2026 | **No** — número índice | Descartada para nivel |
 | IPVU (Banrep) | 13 ciudades/municipios | `DATO REQUERIDO` | **No** — número índice | Descartada para nivel |
 | Numbeo | Variable | Continuo | **No** con estándar publicable | Descartada |
-| IPC (DANE) | 38 en muestra; **22 publicadas** | **agosto 2026** | **No** — mide variación | Solo Archivo B |
+| IPC (DANE) | 38 en muestra; **22 publicadas** | **noviembre 2026** | **No** — mide variación | Solo Archivo B |
 
 ### Por qué se descartó cada una
 
@@ -52,8 +52,8 @@ Detalle completo y citable en `fuentes_inventario.csv`. Resumen:
   índice 130 no significa que un metro cuadrado cueste lo mismo. No publican nivel en pesos
   por m². El IPVU además se construye con avalúos de créditos hipotecarios, lo que lo sesga
   al segmento financiado formal.
-  *Verificado sobre el archivo, no sobre la página:* `anex-IPVN-IItrim2026.xlsx` tiene cuatro
-  hojas — variación trimestral/año corrido/anual por destinos, por áreas metropolitanas, por
+  *Verificado sobre el archivo, no sobre la página:* `anex-IPVN-IIItrim2026.xlsx` tiene cuatro
+  hojas de datos — variación trimestral/año corrido/anual por destinos, por áreas metropolitanas, por
   estrato según municipios, y total de obras. **Ninguna trae precio en pesos por m².** El
   descarte se confirma con el anexo en mano.
 - **Numbeo.** Muestra autoseleccionada, sin marco muestral, sin control de especificación
@@ -181,18 +181,20 @@ Puerto Santander**.
 `archivo_b_ipc_mensual.csv` — formato largo, **792 filas = 22 ciudades × 36 meses**,
 ordenado por ciudad y luego por `anio_mes` ascendente.
 
-- **Ventana:** `2023-09` a `2026-08`, los últimos 36 meses completos hasta el último dato
-  publicado (agosto de 2026).
+- **Ventana:** `2023-12` a `2026-11`, los últimos 36 meses completos hasta el último dato
+  publicado (noviembre de 2026).
 - **Continuidad verificada:** cada ciudad tiene exactamente 36 filas consecutivas, sin meses
   faltantes. 792 de 792 celdas con dato en las tres columnas; no hubo nada que interpolar.
 
 ### Dos de las tres columnas son derivadas, no publicadas
 
-El anexo `anex-IPC-CiudadesMensuales-ago2026.xlsx` (hoja `VarCiudades`, actualizado el 7 de
-septiembre de 2026) contiene **únicamente la variación mensual** por ciudad, 2017-2026, más una
-columna de año corrido. El DANE **no publica en sus anexos el número índice por ciudad ni la
-variación anual por ciudad en serie** — la variación anual por ciudad aparece solo para el mes
-de referencia, en la hoja `6` del anexo consolidado `anex-IPC-ago2026.xlsx`.
+El anexo `anex-IPC-CiudadesMensuales-nov2026.xlsx` (hoja `VarMensuales`) contiene **únicamente la
+variación mensual** por ciudad desde 2017, más una columna de año corrido.
+Anexo actualizado por el DANE el 7 de diciembre de 2026.
+
+El DANE **no publica en sus anexos el número índice por ciudad ni la variación anual por ciudad
+en serie** — la variación anual por ciudad aparece solo para el mes de referencia, en la hoja `6`
+del anexo consolidado `anex-IPC-nov2026.xlsx`.
 
 Por eso:
 
@@ -200,8 +202,8 @@ Por eso:
 - `ipc_indice_base2018` se reconstruyó encadenando las variaciones mensuales desde
   **diciembre de 2018 = 100**.
 
-**Validación del encadenamiento.** Se contrastó la `var_anual` encadenada de agosto de 2026
-contra la publicada por el DANE para las **22 ciudades**: desviación máxima **0,03 puntos
+**Validación del encadenamiento.** Se contrastó la `var_anual` encadenada de noviembre de 2026
+contra la publicada por el DANE para las **22 ciudades**: desviación máxima **0,02 puntos
 porcentuales**, y ninguna ciudad por encima de eso. El método es sólido; la diferencia residual
 viene del redondeo a dos decimales de las variaciones publicadas.
 
@@ -240,7 +242,7 @@ lectura visual induce a error.
 > desbalance real va en sentido contrario: hay una ciudad con nivel y sin serie — Quibdó —, y
 > ninguna con serie publicada y sin nivel.
 
-**Confirmado contra el anexo.** La hoja `VarCiudades` lista exactamente 22 ciudades más
+**Confirmado contra el anexo.** La hoja `VarMensuales` lista exactamente 22 ciudades más
 "Otras áreas urbanas" y "Total IPC", y trae esta nota del propio DANE: *"Hasta 2018 se generaron
 variaciones para las ciudades de Quibdó y San Andrés. A partir de 2019 estas se encuentran
 [agregadas]"*. Es decir, Quibdó **tuvo** serie propia hasta 2018 y la perdió: el corte no es
@@ -329,8 +331,8 @@ del A.M. son dormitorio de ciudades caras y entran con el índice de su dominio.
 las ciudades más pobladas son sistemáticamente las más caras — Bucaramanga 121,7; Bogotá 119,9;
 Medellín 109,1.
 
-**Dos cifras de cobertura, no una.** 41,0 % es la fracción de *toda* la población colombiana;
-54,1 % es la fracción de la población *urbana*, que es la comparación pertinente porque el
+**Dos cifras de cobertura, no una.** 47,6 % es la fracción de *toda* la población colombiana;
+62,8 % es la fracción de la población *urbana*, que es la comparación pertinente porque el
 índice mide precios urbanos. Publicar solo la primera subestima el alcance del mapa; publicar
 solo la segunda lo infla frente a un lector que piensa en el país entero. Van las dos.
 
@@ -347,7 +349,7 @@ solo la segunda lo infla frente a un lector que piensa en el país entero. Van l
    polígonos. `codigo_divipola` y las coordenadas siguen siendo las del municipio núcleo —
    son la llave de unión y el punto que marca la capital.
 3. **Punto de cabecera, no centroide del polígono.** Decidido a propósito (sección 3).
-4. **Año 2025 para nivel y población**, aunque el IPC llega a agosto de 2026. El desfase es
+4. **Año 2025 para nivel y población**, aunque el IPC llega a noviembre de 2026. El desfase es
    inevitable: la pobreza monetaria es anual y se publica con rezago.
 5. **Nombres normalizados** al nombre corto de uso común, sin "A.M.". La unión es siempre por
    `codigo_divipola`, nunca por nombre: DIVIPOLA usa "SANTIAGO DE CALI", "SAN JOSÉ DE CÚCUTA",
@@ -362,7 +364,6 @@ pendientes**, ordenadas por cuánto cambian el entregable:
 
 | # | Qué falta | Impacto si sale distinto | Cómo se obtiene |
 |---|---|---|---|
-| 1 | ¿Publica el DANE el número índice **por ciudad**? | Reemplazaría una columna derivada por una publicada | `anex-IPC-Indices-ago2026.xlsx` (la URL resuelve; falta abrirlo) |
 | 3 | Los 2 municipios que faltan para llegar a 38 | Solo documental | Ficha metodológica del IPC (`dane.isolucion.co`, requiere autenticación) |
 | 4 | Desambiguación de "Rionegro" (05615 vs 68615) | Solo la tabla de cobertura | Ficha metodológica del IPC |
 | 5 | Ponderaciones por categoría del COLI y su base | Solo el cuadro comparativo de §2 | Manual COLI de C2ER |
@@ -370,6 +371,9 @@ pendientes**, ordenadas por cuánto cambian el entregable:
 
 Ninguna bloquea la publicación. La verificación de coordenadas, que sí la bloqueaba, quedó
 cerrada en la v3: idénticas al DIVIPOLA oficial.
+
+**Cerrado en la v5.** El DANE no publica el número índice por ciudad: `anex-IPC-Indices` trae una
+sola hoja, con el total nacional. `ipc_indice_base2018` sigue siendo una columna derivada (§4).
 
 **Geometría.** Polígonos del **Marco Geoestadístico Nacional 2018** del Geoportal DANE,
 simplificados con mapshaper y republicados como GeoJSON por el repositorio
@@ -504,8 +508,20 @@ en el código con la URL de origen al lado, así que es auditable línea por lí
 03 **abortan con mensaje explícito** si no reconocen la estructura de un anexo, en vez de
 adivinar posiciones de columna.
 
-Anexos que el paso 03 espera en `../raw/`: `PPED-AreaMun-2018-2042_VP.xlsx`,
-`anex-IPC-CiudadesMensuales-ago2026.xlsx` y `anex-IPC-ago2026.xlsx`.
+Anexos que el paso 03 espera en `../raw/`: `PPED-AreaMun-2018-2042_VP.xlsx` y los dos anexos del
+IPC del mes.
+
+**Actualización mensual del IPC (desde la v5).** No hace falta reconstruir el mapa. Con los dos
+anexos del mes, `anex-IPC-CiudadesMensuales-<mes>.xlsx` y `anex-IPC-<mes>.xlsx`:
+
+```
+python3 claude/costo-vida-colombia/tools/actualizar_ipc.py CIUDADES.xlsx CONSOLIDADO.xlsx --revisar
+python3 claude/costo-vida-colombia/tools/actualizar_ipc.py CIUDADES.xlsx CONSOLIDADO.xlsx
+```
+
+El script vive en el repositorio. Informa si el DANE revisó algún mes ya publicado, valida contra la
+variación anual oficial de la hoja `6` y se detiene sin guardar si algo no cuadra. Con los anexos
+de agosto reproduce, sin una sola diferencia, el archivo B y la serie del mapa de la v4.
 
 **Validaciones que corren en cada build:** 23 filas en el archivo A; `codigo_divipola` único;
 792 filas en el archivo B; exactamente 36 meses consecutivos por ciudad sin huecos; orden
@@ -518,7 +534,7 @@ ascendente; y que el promedio simple de `indice_base100` sea 100,00.
 **Nivel de confianza: Medio-alto en los datos, Medio en el constructo.**
 Procedencia: alta. Cada cifra viene de un PDF o un anexo oficial del DANE; las líneas de pobreza
 de 2023 y 2024 se contrastaron contra dos publicaciones independientes, y el encadenamiento del
-IPC se validó contra la variación anual publicada con una desviación máxima de 0,03 pp en las 22
+IPC se validó contra la variación anual publicada con una desviación máxima de 0,02 pp en las 22
 ciudades. Validez de constructo: media. La sección 6 muestra que el índice elegido dispersa el
 triple que las dos mediciones colombianas que sí son de precio puro, y eso no lo arregla ningún
 anexo — es una propiedad de la fuente.
@@ -537,8 +553,7 @@ anexo — es una propiedad de la fuente.
 **Acción recomendada**
 
 1. Rotular `ipc_indice_base2018` como serie reconstruida, no como índice publicado (§4).
-2. Confirmar si `anex-IPC-Indices-ago2026.xlsx` trae índice por ciudad; si lo trae, sustituir
-   la columna derivada.
+2. Actualizar el IPC cada mes con `tools/actualizar_ipc.py` (§11).
 3. Si el mapa entra al portafolio `jaforero/dashboards`, falta la capa bilingüe ES/EN que los
    otros tablero ya tienen.
 4. La salvedad de la sección 6 ya está en la interfaz del mapa; mantenerla en cualquier
