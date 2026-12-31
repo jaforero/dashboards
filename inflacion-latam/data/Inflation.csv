@@ -1,7 +1,7 @@
 ﻿País,Año,Link,Fuentes,Inflación Anual
 Ecuador ,2025,https://www.ecuadorencifras.gob.ec/indice-de-precios-al-consumidor/,Instituto Nacional de Estadística y Censos (INEC) de Ecuador,1.91%
 El Salvador,2025,https://estadisticas.bcr.gob.sv/,Banco Central de Reserva de El Salvador,0.91%
-Panamá,2025,https://www.inec.gob.pa/avance/Default2.aspx,Instituto Nacional de Estadística y Censo (INEC) de Panamá,-0.20%
+Panamá,2025,https://www.inec.gob.pa/avance/Default2.aspx,Instituto Nacional de Estadística y Censo (INEC) de Panamá,0.37%
 Rep. Dominicana,2025,http://www.bancentral.gov.do/,Banco Central de la República Dominicana (BCRD),4.95%
 Bolivia,2025,https://www.bcb.gob.bo/?q=indicadores_inflacion,Banco Central de Bolivia,20.40%
 Costa Rica,2025,https://inec.cr/indicadores/indice-precios-al-consumidor,Instituto Nacional de Estadística y Censos (INEC) de Costa Rica,-1.23%
@@ -19,7 +19,7 @@ Argentina ,2025,https://www.indec.gob.ar/uploads/informesdeprensa/ipc_01_266741F
 Venezuela,2025,http://www.bcv.org.ve/estadisticas/consumidor,Banco Central de Venezuela (BCV),475.30%
 Ecuador ,2024,https://www.ecuadorencifras.gob.ec//indice-de-precios-al-consumidor/,Banco Ecuador,0.53%
 El Salvador,2024,https://estadisticas.bcr.gob.sv/serie/indice-de-precios-al-consumidor-ipc,Banco del Salvador,0.29%
-Panamá,2024,https://www.inec.gob.pa/avance/Default2.aspx?ID_CATEGORIA=2&ID_CIFRAS=10&ID_IDIOMA=1,INEC,0.70%
+Panamá,2024,https://www.inec.gob.pa/avance/Default2.aspx?ID_CATEGORIA=2&ID_CIFRAS=10&ID_IDIOMA=1,INEC,-0.19%
 Rep. Dominicana,2024,http://www.bancentral.gov.do/,Banco Central,3.35%
 Bolivia,2024,https://www.bcb.gob.bo/?q=indicadores_inflacion,Banco Central,9.97%
 Costa Rica,2024,https://inec.cr/indicadores/indice-precios-al-consumidor,Banco de Costa Rica,0.84%
@@ -37,7 +37,7 @@ Argentina ,2024,http://www.indec.gob.ar/,El Instituto Nacional de Estadísticas 
 Venezuela,2024,http://www.bcv.org.ve/estadisticas/consumidor,BCV,48.00%
 Ecuador ,2023,https://www.ecuadorencifras.gob.ec//indice-de-precios-al-consumidor/,Banco Ecuador,1.35%
 El Salvador,2023,https://estadisticas.bcr.gob.sv/serie/indice-de-precios-al-consumidor-ipc,Banco del Salvador,1.23%
-Panamá,2023,https://www.inec.gob.pa/avance/Default2.aspx?ID_CATEGORIA=2&ID_CIFRAS=10&ID_IDIOMA=1,INEC,1.50%
+Panamá,2023,https://www.inec.gob.pa/avance/Default2.aspx?ID_CATEGORIA=2&ID_CIFRAS=10&ID_IDIOMA=1,INEC,1.92%
 Rep. Dominicana,2023,http://www.bancentral.gov.do/,Banco Central,3.57%
 Bolivia,2023,https://www.bcb.gob.bo/?q=indicadores_inflacion,Banco Central,2.12%
 Costa Rica,2023,https://gee.bccr.fi.cr/indicadoreseconomicos/Cuadros/frmVerCatCuadro.aspx?idioma=1&CodCuadro=%202732,Banco de Costa Rica,-1.77%
@@ -55,7 +55,7 @@ Argentina ,2023,http://www.indec.gob.ar/,El Instituto Nacional de Estadísticas 
 Venezuela,2023,http://www.bcv.org.ve/estadisticas/consumidor,BCV,189.78%
 Ecuador ,2022,https://www.ecuadorencifras.gob.ec//indice-de-precios-al-consumidor/,Banco Ecuador,3.74%
 El Salvador,2022,http://www.bcr.gob.sv/bcrsite/?x21=73&lang=es,Banco del Salvador,7.32%
-Panamá,2022,http://www.contraloria.gob.pa/inec/,INEC,2.90%
+Panamá,2022,http://www.contraloria.gob.pa/inec/,INEC,2.07%
 Rep. Dominicana,2022,http://www.bancentral.gov.do/,Banco Central,7.83%
 Bolivia,2022,https://www.bcb.gob.bo/?q=indicadores_inflacion,Banco Central,3.12%
 Costa Rica,2022,https://gee.bccr.fi.cr/indicadoreseconomicos/Cuadros/frmVerCatCuadro.aspx?idioma=1&CodCuadro=%202732,Banco de Costa Rica,7.88%
@@ -73,7 +73,7 @@ Argentina ,2022,http://www.indec.gob.ar/,El Instituto Nacional de Estadísticas 
 Venezuela,2022,http://www.bcv.org.ve/estadisticas/consumidor,BCV,234.08%
 Ecuador ,2021,https://www.ecuadorencifras.gob.ec//indice-de-precios-al-consumidor/,Banco Ecuador,1.94%
 El Salvador,2021,http://www.bcr.gob.sv/bcrsite/?x21=73&lang=es,Banco del Salvador,6.11%
-Panamá,2021,http://www.contraloria.gob.pa/inec/,INEC,2.60%
+Panamá,2021,http://www.contraloria.gob.pa/inec/,INEC,2.62%
 Rep. Dominicana,2021,http://www.bancentral.gov.do/,Banco Central,8.50%
 Bolivia,2021,https://www.bcb.gob.bo/?q=indicadores_inflacion,Banco Central,0.90%
 Costa Rica,2021,https://gee.bccr.fi.cr/indicadoreseconomicos/Cuadros/frmVerCatCuadro.aspx?idioma=1&CodCuadro=%202732,Banco de Costa Rica,3.30%
@@ -91,7 +91,7 @@ Argentina ,2021,http://www.indec.gob.ar/,El Instituto Nacional de Estadísticas 
 Venezuela,2021,http://www.bcv.org.ve/estadisticas/consumidor,BCV,686.40%
 Ecuador ,2020,https://www.ecuadorencifras.gob.ec//indice-de-precios-al-consumidor/,Banco Ecuador,-0.93%
 El Salvador,2020,http://www.bcr.gob.sv/bcrsite/?x21=73&lang=es,Banco del Salvador,-0.09%
-Panamá,2020,http://www.contraloria.gob.pa/inec/,INEC,-1.55%
+Panamá,2020,http://www.contraloria.gob.pa/inec/,INEC,-1.57%
 Rep. Dominicana,2020,http://www.bancentral.gov.do/,Banco Central,5.55%
 Bolivia,2020,https://www.bcb.gob.bo/?q=indicadores_inflacion,Banco Central,0.70%
 Costa Rica,2020,https://gee.bccr.fi.cr/indicadoreseconomicos/Cuadros/frmVerCatCuadro.aspx?idioma=1&CodCuadro=%202732,Banco de Costa Rica,0.89%
@@ -109,7 +109,7 @@ Argentina ,2020,http://www.indec.gob.ar/,El Instituto Nacional de Estadísticas 
 Venezuela,2020,http://www.ine.gov.ve/index.php?option=com_content&view=category&id=108&Itemid=62,BCV,2959.80%
 Ecuador ,2019,https://www.bce.fin.ec/index.php/informacioneconomica/,Banco Ecuador,-0.07%
 El Salvador,2019,http://www.bcr.gob.sv/bcrsite/?x21=73&lang=es,Banco del Salvador,0.01%
-Panamá,2019,http://www.contraloria.gob.pa/inec/,INEC,-0.36%
+Panamá,2019,http://www.contraloria.gob.pa/inec/,INEC,-0.06%
 Rep. Dominicana,2019,http://www.bancentral.gov.do/,Banco Central,3.66%
 Bolivia,2019,https://www.bcb.gob.bo/?q=indicadores_inflacion,Banco Central,1.47%
 Costa Rica,2019,https://gee.bccr.fi.cr/indicadoreseconomicos/Cuadros/frmVerCatCuadro.aspx?idioma=1&CodCuadro=%202732,Banco de Costa Rica,1.52%
@@ -127,7 +127,7 @@ Argentina ,2019,http://www.indec.gob.ar/,El Instituto Nacional de Estadísticas 
 Venezuela,2019,http://www.ine.gov.ve/index.php?option=com_content&view=category&id=108&Itemid=62,BCV,9585.50%
 Ecuador ,2018,https://www.bce.fin.ec/index.php/informacioneconomica/,Banco Ecuador,0.27%
 El Salvador,2018,http://www.bcr.gob.sv/bcrsite/?x21=73&lang=es,Banco del Salvador,0.43%
-Panamá,2018,http://www.contraloria.gob.pa/inec/,INEC,0.80%
+Panamá,2018,http://www.contraloria.gob.pa/inec/,INEC,0.16%
 Rep. Dominicana,2018,http://www.bancentral.gov.do/,Banco Central,1.17%
 Bolivia,2018,https://www.bcb.gob.bo/?q=indicadores_inflacion,Banco Central,1.51%
 Costa Rica,2018,http://indicadoreseconomicos.bccr.fi.cr/indicadoreseconomicos/Cuadros/frmVerCatCuadro.aspx?idioma=1&CodCuadro=2732,Banco de Costa Rica,2.03%
@@ -144,7 +144,7 @@ Uruguay ,2018,http://www.ine.gub.uy,INE,7.96%
 Argentina ,2018,http://www.indec.gob.ar/,"El Instituto Nacional de Estadísticas y Censos de Argentina (INDEC) estimó que la inflación del 2015 se sitúo en torno a 30%, mientras espera un indicador único que será divulgado en unos ocho meses",47.60%
 Venezuela,2018,http://www.ine.gov.ve/index.php?option=com_content&view=category&id=108&Itemid=62,BCV,130060.24%
 Ecuador ,2017,http://www.bce.fin.ec/index.php/indicadores-economicos,Banco Ecuador,-0.20%
-Panamá,2017,http://www.contraloria.gob.pa/inec/,INEC,0.90%
+Panamá,2017,http://www.contraloria.gob.pa/inec/,INEC,0.48%
 Perú ,2017,http://www.inei.gob.pe/,INEI,1.50%
 El Salvador,2017,http://www.bcr.gob.sv/bcrsite/?x21=73&lang=es,Banco del Salvador,2.04%
 Chile ,2017,http://www.ine.cl/,INE,2.30%
@@ -180,7 +180,7 @@ Brasil ,2016,http://www.ine.gub.uy/web/guest/ipc-indice-de-precios-al-consumo,Ba
 Argentina ,2016,http://www.indec.gob.ar/,"El Instituto Nacional de Estadísticas y Censos de Argentina (INDEC) estimó que la inflación del 2015 se sitúo en torno a 30%, mientras espera un indicador único que será divulgado en unos ocho meses",36.00%
 Venezuela,2016,http://www.bcv.org.ve/,BCV,274.40%
 Costa Rica,2015,http://indicadoreseconomicos.bccr.fi.cr/indicadoreseconomicos/Cuadros/frmVerCatCuadro.aspx?idioma=1&CodCuadro=2732,Banco de Costa Rica,-0.81%
-Panamá,2015,http://www.contraloria.gob.pa/inec/,INEC,0.20%
+Panamá,2015,http://www.contraloria.gob.pa/inec/,INEC,0.30%
 El Salvador,2015,http://www.bcr.gob.sv/bcrsite/?x21=73&lang=es,Banco del Salvador,1.02%
 México ,2015,http://www.banxico.org.mx/portal-inflacion/index.html,Banco de Mexico,2.13%
 Rep. Dominicana,2015,http://www.bancentral.gov.do/,Banco Central,2.34%
@@ -216,7 +216,7 @@ Brasil ,2014,http://www.bcb.gov.br/pec/metas/tabelametaseresultados.pdf,Banco de
 Argentina ,2014,http://www.indec.mecon.ar/nivel4_default.asp?id_tema_1=3&id_tema_2=5&id_tema_3=31,INDEC,23.90%
 Venezuela,2014,http://www.ine.gov.ve/index.php?option=com_content&view=category&id=108&Itemid=62,INE,68.50%
 Costa Rica,2013,http://indicadoreseconomicos.bccr.fi.cr/indicadoreseconomicos/Cuadros/frmVerCatCuadro.aspx?idioma=1&CodCuadro=2732,Banco de Costa Rica,3.68%
-Panamá,2013,http://www.contraloria.gob.pa/inec/,INEC,4.00%
+Panamá,2013,http://www.contraloria.gob.pa/inec/,INEC,3.70%
 El Salvador,2013,http://www.bcr.gob.sv/bcrsite/?x21=73&lang=es,Banco del Salvador,0.79%
 México ,2013,http://www.banxico.org.mx/portal-inflacion/index.html,Banco de Mexico,3.97%
 Rep. Dominicana,2013,http://www.bancentral.gov.do/,Banco Central,3.88%
@@ -252,7 +252,7 @@ Brasil ,2012,http://www.bcb.gov.br/pec/metas/tabelametaseresultados.pdf,Banco de
 Argentina ,2012,http://www.indec.mecon.ar/nivel4_default.asp?id_tema_1=3&id_tema_2=5&id_tema_3=31,INDEC,10.80%
 Venezuela,2012,http://www.ine.gov.ve/index.php?option=com_content&view=category&id=108&Itemid=62,INE,20.10%
 Costa Rica,2011,http://indicadoreseconomicos.bccr.fi.cr/indicadoreseconomicos/Cuadros/frmVerCatCuadro.aspx?idioma=1&CodCuadro=2732,Banco de Costa Rica,4.74%
-Panamá,2011,http://www.contraloria.gob.pa/inec/,INEC,5.90%
+Panamá,2011,http://www.contraloria.gob.pa/inec/,INEC,6.30%
 El Salvador,2011,http://www.bcr.gob.sv/bcrsite/?x21=73&lang=es,Banco del Salvador,5.06%
 México ,2011,http://www.banxico.org.mx/portal-inflacion/index.html,Banco de Mexico,3.82%
 Rep. Dominicana,2011,http://www.bancentral.gov.do/,Banco Central,7.76%
@@ -270,9 +270,9 @@ Brasil ,2011,http://www.bcb.gov.br/pec/metas/tabelametaseresultados.pdf,Banco de
 Argentina ,2011,http://www.indec.mecon.ar/nivel4_default.asp?id_tema_1=3&id_tema_2=5&id_tema_3=31,INDEC,9.50%
 Venezuela,2011,http://www.ine.gov.ve/index.php?option=com_content&view=category&id=108&Itemid=62,INE,27.60%
 Costa Rica,2010,http://indicadoreseconomicos.bccr.fi.cr/indicadoreseconomicos/Cuadros/frmVerCatCuadro.aspx?idioma=1&CodCuadro=2732,Banco de Costa Rica,5.82%
-Panamá,2010,http://www.contraloria.gob.pa/inec/,INEC,3.50%
+Panamá,2010,http://www.contraloria.gob.pa/inec/,INEC,4.90%
 El Salvador,2010,http://www.bcr.gob.sv/bcrsite/?x21=73&lang=es,Banco del Salvador,2.13%
-México ,2010,http://www.banxico.org.mx/portal-inflacion/index.html,Banco de Mexico,3.50%
+México ,2010,http://www.banxico.org.mx/portal-inflacion/index.html,Banco de Mexico,4.40%
 Rep. Dominicana,2010,http://www.bancentral.gov.do/,Banco Central,6.24%
 Honduras,2010,http://www.bch.hn/indice_precios_pub.php,Banco de Honduras,6.50%
 Bolivia,2010,http://www.bcb.gob.bo/,Banco Central,7.17%
@@ -290,7 +290,7 @@ Venezuela,2010,http://www.ine.gov.ve/index.php?option=com_content&view=category&
 Costa Rica,2009,http://indicadoreseconomicos.bccr.fi.cr/indicadoreseconomicos/Cuadros/frmVerCatCuadro.aspx?idioma=1&CodCuadro=2732,Banco de Costa Rica,4.05%
 Panamá,2009,http://www.contraloria.gob.pa/inec/,INEC,1.89%
 El Salvador,2009,http://www.bcr.gob.sv/bcrsite/?x21=73&lang=es,Banco del Salvador,-0.19%
-México ,2009,http://www.banxico.org.mx/portal-inflacion/index.html,Banco de Mexico,1.89%
+México ,2009,http://www.banxico.org.mx/portal-inflacion/index.html,Banco de Mexico,3.57%
 Rep. Dominicana,2009,http://www.bancentral.gov.do/,Banco Central,5.76%
 Honduras,2009,http://www.bch.hn/indice_precios_pub.php,Banco de Honduras,11.40%
 Bolivia,2009,http://www.bcb.gob.bo/,Banco Central,0.26%
@@ -308,7 +308,7 @@ Venezuela,2009,http://www.ine.gov.ve/index.php?option=com_content&view=category&
 Costa Rica,2008,http://indicadoreseconomicos.bccr.fi.cr/indicadoreseconomicos/Cuadros/frmVerCatCuadro.aspx?idioma=1&CodCuadro=2732,Banco de Costa Rica,13.90%
 Panamá,2008,http://www.contraloria.gob.pa/inec/,INEC,6.77%
 El Salvador,2008,http://www.bcr.gob.sv/bcrsite/?x21=73&lang=es,Banco del Salvador,5.47%
-México ,2008,http://www.banxico.org.mx/portal-inflacion/index.html,Banco de Mexico,6.77%
+México ,2008,http://www.banxico.org.mx/portal-inflacion/index.html,Banco de Mexico,6.53%
 Honduras,2008,http://www.bch.hn/indice_precios_pub.php,Banco de Honduras,10.83%
 Bolivia,2008,http://www.bcb.gob.bo/,Banco Central,11.85%
 Guatemala ,2008,http://www.banguat.gob.gt/inc/ver.asp?id=/estaeco/sr/sr005,Banco de Guatemala,9.40%
@@ -324,7 +324,7 @@ Venezuela,2008,http://www.ine.gov.ve/index.php?option=com_content&view=category&
 Costa Rica,2007,http://indicadoreseconomicos.bccr.fi.cr/indicadoreseconomicos/Cuadros/frmVerCatCuadro.aspx?idioma=1&CodCuadro=2732,Banco de Costa Rica,10.81%
 Panamá,2007,http://www.contraloria.gob.pa/inec/,INEC,6.36%
 El Salvador,2007,http://www.bcr.gob.sv/bcrsite/?x21=73&lang=es,Banco del Salvador,4.86%
-México ,2007,http://www.banxico.org.mx/portal-inflacion/index.html,Banco de Mexico,6.36%
+México ,2007,http://www.banxico.org.mx/portal-inflacion/index.html,Banco de Mexico,3.76%
 Honduras,2007,http://www.bch.hn/indice_precios_pub.php,Banco de Honduras,8.87%
 Bolivia,2007,http://www.bcb.gob.bo/,Banco Central,11.73%
 Guatemala ,2007,http://www.banguat.gob.gt/inc/ver.asp?id=/estaeco/sr/sr005,Banco de Guatemala,8.75%

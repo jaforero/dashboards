@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pasa el dataset de Kaggle al formato que lee el navegador.
 
-Entrada: data/Inflation.csv   el archivo publicado en Kaggle (versión 16), sin tocar. Es la única fuente de cifras.
+Entrada: data/Inflation.csv   el archivo publicado en Kaggle (versión 17), sin tocar. Es la única fuente de cifras.
 Salida:  inflation-data.js            window.INFL
 
 Regla: ningún valor se corrige, se completa ni se mezcla con otra fuente. Si una cifra debe cambiar,
