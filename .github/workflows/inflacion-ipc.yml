@@ -86,7 +86,7 @@ jobs:
 
       - name: Guardar el CSV, el registro y los documentos leídos
         if: always() && steps.estado.outputs.seguir == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: inflacion-ipc
           path: ${{ runner.temp }}/salida
@@ -118,7 +118,7 @@ jobs:
 
       - name: Guardar el registro y los documentos leídos
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: inflacion-ipc-retrospectiva
           path: ${{ runner.temp }}/salida
