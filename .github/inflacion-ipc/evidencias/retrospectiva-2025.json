@@ -1,0 +1,431 @@
+{
+  "anio": 2025,
+  "cuenta": {
+    "coincide": 17,
+    "DISCREPANCIA": 0,
+    "sin verificar": 1
+  },
+  "resultados": [
+    {
+      "pais": "Ecuador",
+      "anio": 2025,
+      "estado": "validado",
+      "consultado": "2026-12-31T14:39:11+00:00",
+      "valor": "1.91%",
+      "cita": "DECON_01_IPC_ind_var_general_2026_11.xlsx · cuadro 3, variación anual nacional · diciembre 2025",
+      "link": null,
+      "controles": {
+        "el cociente de índices": "1.9149",
+        "la acumulada enero-diciembre": "1.9149"
+      },
+      "documentos": [
+        {
+          "documento": "https://www.ecuadorencifras.gob.ec/indice-de-precios-al-consumidor-ipc/",
+          "sha256": "1ed39899f171f756855188642ee1cd6f9d353623f5852a996df5b1746dffcb36",
+          "bytes": 73487
+        },
+        {
+          "documento": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Inflacion/2026/noviembre/Tabulados_y_series_historicas_Excel.zip",
+          "sha256": "98aec8bba4f8179e3f75a4aa688b54253637750f805a2a749c7c3c2433acfd8d",
+          "bytes": 5677946
+        }
+      ],
+      "csv": "1.91%",
+      "comparacion": "coincide"
+    },
+    {
+      "pais": "El Salvador",
+      "anio": 2025,
+      "estado": "validado",
+      "consultado": "2026-12-31T14:39:11+00:00",
+      "valor": "0.91%",
+      "cita": "IPC, índice general · tasa de crecimiento anual · diciembre 2025: 0.91",
+      "link": null,
+      "controles": {
+        "el cociente de índices 130.89/129.71": "0.9097"
+      },
+      "documentos": [
+        {
+          "documento": "https://estadisticas.bcr.gob.sv/api/rangos/48",
+          "sha256": "41012a464558a3ab2a90f9cecfdbff21ee182eaf784a7a78ae78e80d71f7008b",
+          "bytes": 3103
+        },
+        {
+          "documento": "https://estadisticas.bcr.gob.sv/serie/indice-de-precios-al-consumidor-ipc",
+          "sha256": "5e7a322a71f633c8211a3f86d245ff834350f3ce91d70fb2c451d9ae28e61af3",
+          "bytes": 535769
+        },
+        {
+          "documento": "https://estadisticas.bcr.gob.sv/livewire/message/vista-serie",
+          "sha256": "baab231a156a5cc88d03196c13b16ec508102241f4226820006e6014ca735f59",
+          "bytes": 253074
+        },
+        {
+          "documento": "https://estadisticas.bcr.gob.sv/livewire/message/vista-serie",
+          "sha256": "93242893b029eff099dc9d22da07f2f78c915b05605d9d5c4ac93b1e81916e74",
+          "bytes": 291770
+        }
+      ],
+      "csv": "0.91%",
+      "comparacion": "coincide"
+    },
+    {
+      "pais": "Panamá",
+      "anio": 2025,
+      "estado": "validado",
+      "consultado": "2026-12-31T14:39:11+00:00",
+      "valor": "0.37%",
+      "cita": "Anexo 4 · IPC nacional urbano · diciembre 2025 · variación interanual",
+      "link": null,
+      "controles": {
+        "el cociente de índices 99.84981655/99.4815518938919": "0.3702"
+      },
+      "documentos": [
+        {
+          "documento": "https://www.inec.gob.pa/avance/Default2.aspx?ID_CATEGORIA=2&ID_CIFRAS=10&ID_IDIOMA=1",
+          "sha256": "3a32a2e42f8e045c7d00e706929c8c94f62a89bcfa30b5bb547e8ad706721838",
+          "bytes": 116825
+        },
+        {
+          "documento": "https://www.inec.gob.pa/archivos/A053342420261215093547Anexo%204.xlsx",
+          "sha256": "b7d9e9ec25b0466457b19fd2ea5c9c0d83001c81f18ed0536e233df9ed8d64df",
+          "bytes": 21621
+        }
+      ],
+      "csv": "0.37%",
+      "comparacion": "coincide"
+    },
+    {
+      "pais": "Rep. Dominicana",
+      "anio": 2025,
+      "estado": "validado",
+      "consultado": "2026-12-31T14:39:11+00:00",
+      "valor": "4.95%",
+      "cita": "ipc_base_2019-2020.xls · diciembre 2025 · variación a 12 meses",
+      "link": null,
+      "controles": {
+        "el cociente de índices 137.1955/130.722": "4.9521",
+        "la acumulada enero-diciembre": "4.9521"
+      },
+      "documentos": [
+        {
+          "documento": "https://cdn.bancentral.gov.do/documents/estadisticas/precios/documents/ipc_base_2019-2020.xls",
+          "sha256": "950d728c4ef51d2e11e8a2c4890aae41b98a446ba5f6334b5ade1cf7c48cca87",
+          "bytes": 117248
+        }
+      ],
+      "csv": "4.95%",
+      "comparacion": "coincide"
+    },
+    {
+      "pais": "Bolivia",
+      "anio": 2025,
+      "estado": "validado",
+      "consultado": "2026-12-31T14:39:11+00:00",
+      "valor": "20.40%",
+      "cita": "tabla anual · 31 Diciembre 2025 · inflación 12 meses 20.40%",
+      "link": null,
+      "controles": {
+        "la tabla mensual": "20.4000",
+        "la acumulada enero-diciembre": "20.4000"
+      },
+      "documentos": [
+        {
+          "documento": "https://www.bcb.gob.bo/?q=indicadores_inflacion",
+          "sha256": "aac8905f7e09b1346ca271472c2609d737e11a22441f6796ba31264dc22d4291",
+          "bytes": 123831
+        }
+      ],
+      "csv": "20.40%",
+      "comparacion": "coincide"
+    },
+    {
+      "pais": "Costa Rica",
+      "anio": 2025,
+      "estado": "validado",
+      "consultado": "2026-12-31T14:39:11+00:00",
+      "valor": "-1.23%",
+      "cita": "coEconomIPC122025-01.pdf · fila Diciembre · 2025: mensual 0.08, acumulada -1.23, interanual -1.23",
+      "link": null,
+      "controles": {
+        "la acumulada enero-diciembre": "-1.2300"
+      },
+      "documentos": [
+        {
+          "documento": "https://admin.inec.cr/sites/default/files/2026-01/coEconomIPC122025-01.pdf",
+          "sha256": "6f0019fec0dff17ed0ffa573ecd2aa9de4a08895348f06b9102fffb46199b189",
+          "bytes": 306940
+        }
+      ],
+      "csv": "-1.23%",
+      "comparacion": "coincide"
+    },
+    {
+      "pais": "Perú",
+      "anio": 2025,
+      "estado": "validado",
+      "consultado": "2026-12-31T14:39:12+00:00",
+      "valor": "1.30%",
+      "cita": "n02_indice-precios_al_consumidor-nivel_nacional_nov26.xlsx · Base Dic.2021 · nivel nacional · diciembre 2025 · anual",
+      "link": "https://www.inei.gob.pe/estadisticas/indice-tematico/price-indexes/",
+      "controles": {
+        "el cociente de índices 115.8826/114.3963": "1.2993",
+        "la acumulada enero-diciembre": "1.3000"
+      },
+      "documentos": [
+        {
+          "documento": "https://www.inei.gob.pe/estadisticas/indice-tematico/price-indexes/",
+          "sha256": "021cee73798b49973d39488a58ec02e09a4c16f043698c429ea56e5df8f77fe5",
+          "bytes": 37517
+        },
+        {
+          "documento": "https://www.inei.gob.pe/media/MenuRecursivo/indices_tematicos/n02_indice-precios_al_consumidor-nivel_nacional_nov26.xlsx",
+          "sha256": "c6840a2db3a815b30aa8dc1dc62abd6422b891b8839668c3de83d5f6d9b1ef0c",
+          "bytes": 25818
+        }
+      ],
+      "csv": "1.30%",
+      "comparacion": "coincide"
+    },
+    {
+      "pais": "Guatemala",
+      "anio": 2025,
+      "estado": "validado",
+      "consultado": "2026-12-31T14:39:12+00:00",
+      "valor": "1.65%",
+      "cita": "Inflación total, ritmo inflacionario · Diciembre 2025: 1.65",
+      "link": null,
+      "controles": {},
+      "documentos": [
+        {
+          "documento": "https://www.banguat.gob.gt/sites/default/files/banguat/imm/imm01.htm",
+          "sha256": "e16591c6ffcc52642eb3a241aca64085bed38ebd1a09ca985b522cb94e12107d",
+          "bytes": 64501
+        }
+      ],
+      "csv": "1.65%",
+      "comparacion": "coincide"
+    },
+    {
+      "pais": "Chile",
+      "anio": 2025,
+      "estado": "validado",
+      "consultado": "2026-12-31T14:39:12+00:00",
+      "valor": "3.50%",
+      "cita": "En diciembre de 2025, el´Indice de Precios al Consumidor (IPC) anot´o una variaci´on mensual de -0,2%, acumulando 3,5% en el an˜o y 3,5% a doce meses",
+      "link": null,
+      "controles": {
+        "la acumulada en el año": "3.5000"
+      },
+      "documentos": [
+        {
+          "documento": "https://www.ine.gob.cl/docs/default-source/%C3%ADndice-de-precios-al-consumidor/boletines/espa%C3%B1ol/2025/boletin-%C3%ADndice-de-precios-al-consumidor-diciembre-2025.pdf",
+          "sha256": "3770a6d69c470911076498c4e186b721e8e9d972000cd3b2a95a4a55ab75e30d",
+          "bytes": 850050
+        }
+      ],
+      "csv": "3.50%",
+      "comparacion": "coincide"
+    },
+    {
+      "pais": "Colombia",
+      "anio": 2025,
+      "estado": "validado",
+      "consultado": "2026-12-31T14:39:12+00:00",
+      "valor": "5.10%",
+      "cita": "anex-IPC-dic2025.xlsx · hoja 1 · 2025 (Diciembre) · variación anual 5.1",
+      "link": null,
+      "controles": {
+        "la variación año corrido": "5.1000",
+        "el total de la hoja 6": "5.1000"
+      },
+      "documentos": [
+        {
+          "documento": "https://www.dane.gov.co/files/operaciones/IPC/dic2025/anex-IPC-dic2025.xlsx",
+          "sha256": "d238b2e692f43d6a4c4e0592f0c14ef4aceea33e06eb76021e631c72c7d0d695",
+          "bytes": 330637
+        }
+      ],
+      "csv": "5.10%",
+      "comparacion": "coincide"
+    },
+    {
+      "pais": "Paraguay",
+      "anio": 2025,
+      "estado": "error",
+      "consultado": "2026-12-31T14:39:13+00:00",
+      "detalle": "ErrorFuente: acceso rechazado (HTTP 403): https://www.bcp.gov.py/web/institucional/w/informe-de-inflaci%C3%B3n-diciembre-2025",
+      "documentos": [],
+      "csv": "3.10%",
+      "comparacion": "sin verificar"
+    },
+    {
+      "pais": "Brasil",
+      "anio": 2025,
+      "estado": "validado",
+      "consultado": "2026-12-31T14:39:14+00:00",
+      "valor": "4.26%",
+      "cita": "SGS 13522 · 01/12/2025 · IPCA acumulado en 12 meses",
+      "link": null,
+      "controles": {
+        "las 12 variaciones mensuales encadenadas": "4.2644"
+      },
+      "documentos": [
+        {
+          "documento": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.13522/dados?formato=json&dataInicial=01/01/2025&dataFinal=31/12/2025",
+          "sha256": "d4f034419123766bfd93f23e2c5729404c6d3f820fe5470120e488f36646551d",
+          "bytes": 445
+        },
+        {
+          "documento": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2025&dataFinal=31/12/2025",
+          "sha256": "edb41f451ba121bbee8af8d90493a237d05968ca8a654da4568d523603050761",
+          "bytes": 446
+        }
+      ],
+      "csv": "4.26%",
+      "comparacion": "coincide"
+    },
+    {
+      "pais": "Nicaragua",
+      "anio": 2025,
+      "estado": "validado",
+      "consultado": "2026-12-31T14:39:14+00:00",
+      "valor": "2.70%",
+      "cita": "Cuadros_Estadisticos_IPC_noviembre_2026.xls · cuadro II-1-06 · IPC nacional · diciembre 2025 · interanual",
+      "link": null,
+      "controles": {
+        "el cociente de índices 319.452789/311.04830499999997": "2.7020",
+        "la acumulada enero-diciembre": "2.7020"
+      },
+      "documentos": [
+        {
+          "documento": "https://www.inide.gob.ni/home/ipc",
+          "sha256": "3e8dd109554dfe2048b60eb530efb67576fb0ad88d43f25d668b9b929f82b6c5",
+          "bytes": 231972
+        },
+        {
+          "documento": "https://www.inide.gob.ni/docs/ipc/ipc_2026/ipc_nov26/Cuadros_Estadisticos_IPC_noviembre_2026.xls",
+          "sha256": "b11f675be5c2b5c516134ebcc38ad413ccf8542cdb55007e4c1c67a43624c9b6",
+          "bytes": 418304
+        }
+      ],
+      "csv": "2.70%",
+      "comparacion": "coincide"
+    },
+    {
+      "pais": "Honduras",
+      "anio": 2025,
+      "estado": "validado",
+      "consultado": "2026-12-31T14:39:14+00:00",
+      "valor": "4.98%",
+      "cita": "Cuadro No.1 · Diciembre 2025 · interanual 4.98",
+      "link": "https://www.bch.hn/estadisticos/GIE/LIBIPC/%C3%8Dndice%20de%20Precios%20al%20Consumidor%20Diciembre%202025.pdf",
+      "controles": {
+        "el cociente de índices": "4.9762"
+      },
+      "documentos": [
+        {
+          "documento": "https://www.bch.hn/estadisticos/GIE/LIBIPC/%C3%8Dndice%20de%20Precios%20al%20Consumidor%20Diciembre%202025.pdf",
+          "sha256": "3fdedd3ed1cce6987326462f82b633675cb759936b0426023193ae88efa7de2a",
+          "bytes": 912423
+        }
+      ],
+      "csv": "4.98%",
+      "comparacion": "coincide"
+    },
+    {
+      "pais": "México",
+      "anio": 2025,
+      "estado": "validado",
+      "consultado": "2026-12-31T14:39:14+00:00",
+      "valor": "3.69%",
+      "cita": "Portal de inflación · INPC general · diciembre 2025 · anual (SP30578) 3.69",
+      "link": null,
+      "controles": {
+        "la acumulada en el año (SP30579)": "3.6900"
+      },
+      "documentos": [
+        {
+          "documento": "https://www.banxico.org.mx/tipcamb/datosieajax?accion=dato&idSeries=SP30577,SP30578,SP30579,SP74660,SP74661,SP74662,SP74663,SP74664,SP74665&decimales=2,2,2,2,2,2,2,2,2&fecha=01/12/2025",
+          "sha256": "49ed300edf4bf315eddcaecdfb5d13608968ad9baf560b8263ca8ec7674e387b",
+          "bytes": 325
+        }
+      ],
+      "csv": "3.69%",
+      "comparacion": "coincide"
+    },
+    {
+      "pais": "Uruguay",
+      "anio": 2025,
+      "estado": "validado",
+      "consultado": "2026-12-31T14:39:14+00:00",
+      "valor": "3.65%",
+      "cita": "El IPC de Diciembre 2025 registró una variación mensual de -0,09%, acumulada en el año 3,65% y en los últimos 12 meses de 3,65%",
+      "link": null,
+      "controles": {
+        "la acumulada en el año": "3.6500"
+      },
+      "documentos": [
+        {
+          "documento": "https://www.gub.uy/instituto-nacional-estadistica/comunicacion/publicaciones/indice-precios-del-consumo-ipc-diciembre-2025",
+          "sha256": "72857bfaf2fa49f050dd563d5d5af3efe030a8c10b68e316b7c900eb45145dcc",
+          "bytes": 38760
+        }
+      ],
+      "csv": "3.65%",
+      "comparacion": "coincide"
+    },
+    {
+      "pais": "Argentina",
+      "anio": 2025,
+      "estado": "validado",
+      "consultado": "2026-12-31T14:39:15+00:00",
+      "valor": "31.50%",
+      "cita": "serie_ipc_divisiones.csv · nivel general nacional · 202512 · v_i_a_IPC",
+      "link": "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-5-31",
+      "controles": {
+        "el cociente de índices 10121.3715/7694.0075": "31.5488"
+      },
+      "documentos": [
+        {
+          "documento": "https://www.indec.gob.ar/ftp/cuadros/economia/serie_ipc_divisiones.csv",
+          "sha256": "8fdf71435a53c4f0cc62a70287ba3a67c7e7f2adbfa9d4bfcc2fc3c059dc5a6a",
+          "bytes": 1263534
+        }
+      ],
+      "csv": "31.50%",
+      "comparacion": "coincide"
+    },
+    {
+      "pais": "Venezuela",
+      "anio": 2025,
+      "estado": "validado",
+      "consultado": "2026-12-31T14:39:15+00:00",
+      "valor": "475.30%",
+      "cita": "4_5_1_variaciones_acumuladas_por_agrupaciones_2025.xls · índice general nacional · variación acumulada 2025: 475.3",
+      "link": null,
+      "controles": {
+        "el cociente de índices del INPC": "475.2811"
+      },
+      "documentos": [
+        {
+          "documento": "https://www.bcv.org.ve/estadisticas/consumidor",
+          "sha256": "923d002b8c77ceb936513234545fa5fbf87abebcf26b5d8bddd3d9367a0fcf48",
+          "bytes": 148644
+        },
+        {
+          "documento": "https://www.bcv.org.ve/sites/default/files/precios_consumidor/4_5_7.xls",
+          "sha256": "43c3fb38c727994f0b03a42dd211490c348f167bb83129a49587b0ded4bfdbd2",
+          "bytes": 60416
+        },
+        {
+          "documento": "https://www.bcv.org.ve/sites/default/files/precios_consumidor/4_5_1_variaciones_acumuladas_por_agrupaciones_2025.xls",
+          "sha256": "e85a81d4305bb4b3c036fb2d1b15ce7f8874c192a6ba374b6399e8d87bcf82ac",
+          "bytes": 61440
+        }
+      ],
+      "csv": "475.30%",
+      "comparacion": "coincide"
+    }
+  ]
+}
