@@ -40,13 +40,18 @@ python3 -m pytest tests
 
 ## Paraguay
 
-El portal del Banco Central del Paraguay rechaza clientes automáticos (HTTP 403), y el proceso no intenta eludirlo. Lo
-consulta cada día por si cambia. Mientras tanto hay dos caminos:
+El portal del Banco Central del Paraguay rechaza clientes automáticos (HTTP 403), también al pedir el Excel directamente,
+y el proceso no intenta eludirlo. Lo consulta cada día por si cambia. Mientras tanto hay dos caminos:
 
-- Descargar el informe de inflación de diciembre y subirlo como `entrada/<año>/Paraguay.pdf`. La siguiente ejecución lo
-  lee, comprueba que sea del BCP y de diciembre, y toma la cifra de «la inflación del año … asciende a …». Esa frase
-  se tomó de extractos de buscador de las páginas del BCP; no se ha probado con un PDF real.
+- Descargar de la [página del IPC](https://www.bcp.gov.py/web/institucional/indice-precios-al-consumidor-ipc) el Excel
+  «IPC desde 1950, empalmada» y subirlo como `entrada/<año>/Paraguay.xlsx`. La siguiente ejecución toma la variación
+  interanual de diciembre y la contrasta con la acumulada y con los índices. El lector sigue las columnas del Excel
+  de diciembre de 2026, pero solo se ha probado con una réplica.
 - Agregar la fila directamente en Kaggle, con el mismo formato.
+
+El BCP mide el Área Metropolitana de Asunción y publica sus variaciones con un decimal, igual que en los años anteriores
+del CSV. El 2.90% de 2026 se registró con la validación manual del Excel oficial
+([evidencia](evidencias/2026/Paraguay.json)).
 
 ## Fuentes
 
@@ -68,7 +73,7 @@ redirección, así que ningún agregador puede entrar.
 | México | INEGI, en el portal del Banco de México | INPC general |
 | Nicaragua | INIDE | Cuadros estadísticos (XLS) |
 | Panamá | INEC | Anexo 4 (XLSX) |
-| Paraguay | Banco Central | Informe de inflación |
+| Paraguay | Banco Central | IPC desde 1950, serie empalmada (XLSX) |
 | Perú | INEI | IPC nacional (XLSX) |
 | Rep. Dominicana | Banco Central | Serie del IPC (XLS) |
 | Uruguay | INE | Comunicado del IPC |
@@ -77,7 +82,8 @@ redirección, así que ningún agregador puede entrar.
 ## Prueba retrospectiva
 
 Con los documentos oficiales de diciembre de 2025, 17 de los 18 valores coinciden con el CSV
-([detalle](evidencias/retrospectiva-2025.json)). Paraguay quedó sin verificar.
+([detalle](evidencias/retrospectiva-2025.json)). El de Paraguay (3.10%) no se pudo leer
+automáticamente; coincide con el 3.1 que muestra el Excel del BCP en una captura aportada por el responsable del dataset.
 
 En una revisión adicional de 2023 apareció una diferencia, que no se corrigió: Venezuela tiene 189.78% en el CSV y el BCV
 publica 189,8%. El CSV parece calculado con los índices y no copiado de la variación publicada.

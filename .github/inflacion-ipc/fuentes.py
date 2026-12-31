@@ -21,6 +21,7 @@ from lxml import html as lhtml
 from red import ErrorFuente
 
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+ABREVIADOS = {m[:3]: i for i, m in enumerate(MESES, 1)} | {"sept": 9, "set": 9, "setiembre": 9}
 N = r"[-−–]?\d+(?:[.,]\d+)?"                       # número con signo, coma o punto decimal
 ENTRADA = Path(__file__).parent / "entrada"
 
@@ -79,7 +80,7 @@ def enlace(t, base, patron):
     """Primer enlace cuya dirección o texto cumple el patrón."""
     for a in t.xpath("//a[@href]"):
         if re.search(patron, a.get("href"), re.I) or re.search(patron, plano(a), re.I):
-            return urljoin(base, quote(a.get("href"), safe="/:?=&%.,()"))
+            return urljoin(base, quote(a.get("href"), safe="/:?=&%.,()+"))
     return None
 
 
@@ -102,6 +103,12 @@ def texto_pdf(contenido):
         return "\n".join(pg.extract_text() or "" for pg in p.pages)
 
 
+def mes(s):
+    """Número del mes a partir de «Diciembre», «Setiembre», «DIC» o «SEPT». None si no es un mes."""
+    s = s.lower().strip(" .")
+    return MESES.index(s) + 1 if s in MESES else ABREVIADOS.get(s)
+
+
 def mensual(filas):
     """{(año, mes): fila} de una hoja donde el año encabeza sus meses, en la misma columna o en la anterior."""
     r, anio = {}, None
@@ -111,8 +118,8 @@ def mensual(filas):
             a = re.fullmatch(r"((?:19|20)\d\d)(?:\.0)?\s*(?:\(\*\)|\*)?", s)
             if a:
                 anio = int(a.group(1))
-            elif anio and s.lower().replace("setiembre", "septiembre") in MESES:
-                r[anio, MESES.index(s.lower().replace("setiembre", "septiembre")) + 1] = f
+            elif anio and mes(s):
+                r[anio, mes(s)] = f
     if not r:
         raise ErrorFuente("no reconozco la serie mensual de la hoja")
     return r
@@ -368,25 +375,34 @@ def panama(anio, c):
 
 
 def paraguay(anio, c):
-    """El portal del BCP suele rechazar clientes automáticos. Alternativa: el PDF oficial en entrada/<año>/Paraguay.pdf."""
-    local = ENTRADA / str(anio) / "Paraguay.pdf"
+    """El portal del BCP rechaza clientes automáticos. Alternativa: su Excel del IPC en entrada/<año>/Paraguay.xlsx."""
+    local = ENTRADA / str(anio) / "Paraguay.xlsx"
     if local.exists():
         b = local.read_bytes()
-        c.anotar(f"entrada/{anio}/Paraguay.pdf (aportado a mano)", b)
-        t = plano(texto_pdf(b))
+        c.anotar(f"entrada/{anio}/Paraguay.xlsx (aportado a mano)", b)
     else:
-        b = c.pedir("https://www.bcp.gov.py/web/institucional/w/" + quote(f"informe-de-inflación-diciembre-{anio}"), ausente_ok=True)
-        if b is None:
-            return None
-        t = plano(pagina(b))
-    return informe_bcp(t, anio)
-
-
-def informe_bcp(t, anio):
-    buscar(r"Banco Central del Paraguay", t, "la firma del BCP")
-    buscar(rf"diciembre (?:del año |de |del )?{anio}", t, f"la mención a diciembre de {anio}")
-    m = buscar(rf"la inflación del año {anio} asciende (?:a|al) ({N})\s?%", t, f"la inflación del año {anio}")
-    return Dato(num(m.group(1)), m.group(0))
+        base = "https://www.bcp.gov.py/web/institucional/indice-precios-al-consumidor-ipc"
+        u = enlace(pagina(c.pedir(base)), base, r"IPC_desde_1950.*\.xlsx")
+        if not u:
+            raise ErrorFuente("el BCP ya no enlaza la serie empalmada del IPC")
+        b = c.pedir(u)
+    for hoja, fs in libro(b).items():
+        cab = [[plano(str(x or "")).upper() for x in f] for f in fs[:20]]
+        col = {n: next((f.index(n) for f in cab if n in f), None) for n in ("GENERAL", "ACUMULADO", "INTERANUAL")}
+        if None not in col.values() and any("PRECIOS AL CONSUMIDOR" in x for f in cab for x in f):
+            break
+    else:
+        raise ErrorFuente("no reconozco las columnas de la serie empalmada del IPC")
+    s = mensual(fs)
+    act, prev = s.get((anio, 12)), s.get((anio - 1, 12))
+    if not prev:
+        raise ErrorFuente(f"la serie del IPC no trae diciembre de {anio - 1}")
+    if not act or num(act[col["INTERANUAL"]]) is None:
+        return None
+    un_decimal = lambda f, n: num(f[col[n]]).quantize(Decimal("0.1"), ROUND_HALF_UP)       # así publica el BCP sus cifras
+    v, i1, i0 = un_decimal(act, "INTERANUAL"), num(act[col["GENERAL"]]), num(prev[col["GENERAL"]])
+    return Dato(v, f"IPC, serie empalmada, base diciembre 2017 · hoja {hoja} · DIC {anio} · interanual {v}",
+                {"la acumulada enero-diciembre": (un_decimal(act, "ACUMULADO"), "0.1"), f"el cociente de índices {i1}/{i0}": (cociente(i1, i0), "0.12")})
 
 
 def peru(anio, c):
