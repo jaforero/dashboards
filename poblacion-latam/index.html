@@ -217,6 +217,7 @@
   details{margin-top:12px}
   summary{cursor:pointer;font-size:.85rem;font-weight:600;color:var(--blue);min-height:32px}
   .matrix td.iso{font-weight:700;color:var(--heading);white-space:nowrap}
+  #matrix .src{overflow-wrap:anywhere}   /* los avisos de fuente caída traen direcciones largas sin espacios, que estiraban la tabla */
   @media(max-width:759px){
     table.matrix thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
     table.matrix tr{display:block;border:1px solid var(--border-soft);border-radius:12px;margin-bottom:8px;padding:6px}
