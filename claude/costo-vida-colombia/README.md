@@ -12,7 +12,7 @@ Tamaño del círculo = población urbana del dominio. El color cubre el territor
 
 ![Vista del mapa](screenshot.png)
 
-**Fecha de corte:** 18 de septiembre de 2026 · archivo único: la tipografía y los datos van
+**Fecha de corte:** 30 de diciembre de 2026 · archivo único: la tipografía y los datos van
 embebidos; la única llamada externa es la analítica (GA4), que no hace falta para que funcione.
 Español e inglés, tema claro y oscuro.
 
@@ -37,9 +37,20 @@ magnitud.**
 | `data/fuentes_inventario.csv` | Inventario de fuentes con veredicto y URL |
 | `data/notas_metodologicas.md` | Supuestos, límites y fecha de corte |
 
+## Cómo se actualiza el IPC
+
+Cada mes, con los dos anexos que publica el DANE (requiere `openpyxl`):
+
+```
+python3 claude/costo-vida-colombia/tools/actualizar_ipc.py anex-IPC-CiudadesMensuales-<mes>.xlsx anex-IPC-<mes>.xlsx
+```
+
+El script valida contra la variación anual oficial, actualiza datos, textos y fechas, y se detiene
+sin guardar si algo no cuadra. Con `--revisar` solo comprueba.
+
 ## Fuentes
 
 DANE — Pobreza monetaria 2021-2025 · Proyecciones de población municipal por área (CNPV 2018) ·
-IPC anexo de ciudades, agosto 2026 · DIVIPOLA · Marco Geoestadístico Nacional 2018 (simplificado
+IPC anexo de ciudades, noviembre 2026 · DIVIPOLA · Marco Geoestadístico Nacional 2018 (simplificado
 y republicado por el repositorio `caticoa3/colombia_mapa`) · nota metodológica de la GEIH para la
 composición de las áreas metropolitanas.

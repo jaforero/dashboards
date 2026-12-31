@@ -11,7 +11,7 @@ dot marks the capital. A year filter covers 2021-2025.
 
 ![Map view](screenshot.png)
 
-**Cut-off date:** 18 September 2026 · single file: the typeface and the data are embedded;
+**Cut-off date:** 30 December 2026 · single file: the typeface and the data are embedded;
 the only external call is analytics (GA4), which it does not need to work. Spanish and
 English, light and dark theme.
 
@@ -36,9 +36,20 @@ not the magnitude.**
 | `data/fuentes_inventario.csv` | Source inventory with verdict and URL |
 | `data/notas_metodologicas.md` | Assumptions, limits and cut-off date (Spanish) |
 
+## Updating the CPI
+
+Every month, with the two annexes DANE publishes (requires `openpyxl`):
+
+```
+python3 claude/costo-vida-colombia/tools/actualizar_ipc.py anex-IPC-CiudadesMensuales-<month>.xlsx anex-IPC-<month>.xlsx
+```
+
+The script validates against the official annual change, updates data, text and dates, and stops
+without saving if anything does not match. With `--revisar` it only checks.
+
 ## Sources
 
 DANE — Monetary poverty 2021-2025 · Municipal population projections by area (2018 census) ·
-CPI city annex, August 2026 · DIVIPOLA · National Geostatistical Framework 2018 (simplified
+CPI city annex, November 2026 · DIVIPOLA · National Geostatistical Framework 2018 (simplified
 and republished by the `caticoa3/colombia_mapa` repository) · GEIH methodological note for
 metro-area composition.
